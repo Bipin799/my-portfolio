@@ -128,7 +128,7 @@ const Home = () => {
               gutterBottom 
               sx={{ fontWeight: 500 }}
             >
-              Senior Frontend Developer | React Specialist
+              Frontend Developer | React Specialist
             </Typography>
           </motion.div>
           
@@ -142,7 +142,7 @@ const Home = () => {
                 lineHeight: 1.6
               }}
             >
-              I'm a passionate frontend developer with 5+ years of experience building exceptional digital experiences. 
+              I'm a passionate frontend developer with 1+ years of experience building exceptional digital experiences. 
               I specialize in React, TypeScript, and modern web technologies to create beautiful, responsive, 
               and user-friendly web applications that drive business results.
             </Typography>
@@ -304,11 +304,11 @@ const Home = () => {
           <Grid container spacing={4}>
             <Grid item xs={12} md={6}>
               <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
-                Senior Frontend Developer @ TechCompany Inc.
+                Frontend Developer @ TechCompany Inc.
               </Typography>
               <Chip label="2021 - Present" size="small" sx={{ mb: 2 }} />
               <Typography variant="body1" sx={{ mb: 2 }}>
-                Leading the frontend development team to build scalable React applications with TypeScript and Redux.
+                Developing the frontend development team to build scalable React applications with TypeScript and Redux.
               </Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                 <Chip label="React" size="small" />
