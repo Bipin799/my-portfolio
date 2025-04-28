@@ -27,15 +27,16 @@ import {
 import { motion } from 'framer-motion';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
-
+import login from '../../assets/images/login.png';
+import edit_user from '../../assets/images/edit_users.png';
 // Sample project data with metadata
 const projects = [
   {
     id: 1,
     title: 'E-Commerce Platform',
     images: [
-      // { src: img1, alt: 'Homepage' },
-      // { src: img2, alt: 'Product Page' },
+      { src: login, alt: 'login page' },
+      { src: edit_user, alt: 'edit users' },
       // { src: img3, alt: 'Checkout Flow' }
     ],
     description: 'A full-featured e-commerce solution with React, Node.js, and Stripe integration.',
@@ -142,7 +143,7 @@ const Gallery = () => {
                     }}
                     onClick={() => handleOpen(project)}
                   >
-                    {/* <LazyLoadImage
+                    <LazyLoadImage
                       src={project.images[0].src}
                       alt={project.images[0].alt}
                       effect="blur"
@@ -168,7 +169,7 @@ const Gallery = () => {
                           <CircularProgress />
                         </Box>
                       }
-                    /> */}
+                    />
                     <Box
                       className="overlay"
                       sx={{

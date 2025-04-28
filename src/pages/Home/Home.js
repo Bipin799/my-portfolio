@@ -25,6 +25,7 @@ import {
   Twitter,
   Email 
 } from '@mui/icons-material';
+import { Api, Security, Build } from '@mui/icons-material';
 
 // Animation variants
 const containerVariants = {
@@ -61,20 +62,31 @@ const skills = [
 
 const services = [
   {
-    icon: <DesignServices fontSize="large" />,
-    title: 'UI/UX Design',
-    description: 'Creating intuitive and beautiful user interfaces with a focus on user experience.'
+    icon: <Code fontSize="large" />,
+    title: 'React Development',
+    description: 'I specialize in building dynamic and interactive web applications using React.js. With a focus on creating seamless user experiences, I utilize React’s component-based architecture to ensure your app is highly maintainable and scalable. From implementing state management with tools like Redux to integrating RESTful APIs and handling complex UI interactions, I provide solutions that not only look great but function smoothly across all platforms. I also optimize performance with techniques like lazy loading and memoization to ensure a fast, responsive app for your users.'
   },
   {
-    icon: <Code fontSize="large" />,
-    title: 'Web Development',
-    description: 'Building responsive, performant web applications using modern technologies.'
+    icon: <Build fontSize="large" />,
+    title: 'MERN Stack Development',
+    description: 'I develop full-stack web applications using the powerful MERN stack (MongoDB, Express.js, React, and Node.js). I handle both the backend and frontend development to deliver cohesive, scalable solutions that meet your business needs. On the backend, I build efficient RESTful APIs with Node.js and Express, and use MongoDB for data storage, ensuring smooth data operations. On the frontend, I create interactive UIs with React, providing a seamless and responsive user experience. I prioritize performance, security, and scalability, ensuring the application evolves with your business.'
   },
   {
     icon: <Devices fontSize="large" />,
-    title: 'Mobile Responsive',
-    description: 'Ensuring your application looks and works perfectly on all devices.'
+    title: 'Mobile-Responsive Web Design',
+    description: 'I ensure that your web applications are fully responsive and provide optimal performance on all devices, from desktops to smartphones. With a mobile-first design approach, I focus on creating flexible layouts, adaptive images, and touch-friendly interfaces. I use CSS frameworks like Bootstrap and Material UI, as well as custom media queries, to ensure that your web app looks stunning and functions flawlessly across various screen sizes and resolutions. By prioritizing mobile responsiveness, I help your business reach a wider audience, increasing user engagement and satisfaction.'
+  },
+  {
+    icon: <Api fontSize="large" />,
+    title: 'API Integration',
+    description: 'I integrate third-party APIs and build custom APIs to extend the functionality of your web applications. Whether it’s payment gateways, social media, or data services, I ensure seamless and secure connections to external services. I also design and implement custom RESTful APIs or GraphQL endpoints, tailored to your business needs. By ensuring efficient data exchange, scalability, and robust error handling, I help your application interact with other systems and services effectively, providing a richer experience for your users.'
+  },
+  {
+    icon: <Security fontSize="large" />,
+    title: 'Security Best Practices',
+    description: 'I implement comprehensive security measures to protect your web applications from common vulnerabilities and attacks, such as cross-site scripting (XSS), SQL injection, and cross-site request forgery (CSRF). By integrating secure authentication methods (JWT, OAuth), encrypting sensitive data, and using HTTPS, I ensure your users’ data remains safe and protected. Regular security audits, vulnerability assessments, and best practices such as data validation and sanitization are part of my development process, keeping your application secure and trustworthy.'
   }
+   
 ];
 
 const Home = () => {
@@ -105,33 +117,55 @@ const Home = () => {
               whileHover={{ scale: 1.05 }}
             />
           </motion.div>
-          
-          <motion.div variants={itemVariants}>
+          <motion.div 
+            variants={itemVariants}
+            sx={{
+              display: 'flex',
+              justifyContent: 'center', 
+              alignItems: 'center', 
+              height: '50vh', 
+              width: '100%', 
+              position: 'relative',
+            }}
+          >
             <Typography 
               variant={isMobile ? 'h4' : 'h3'} 
               gutterBottom 
-              sx={{ 
+              sx={{
                 fontWeight: 700,
                 background: `linear-gradient(45deg, ${theme.palette.primary.main} 30%, ${theme.palette.secondary.main} 90%)`,
                 WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent'
+                WebkitTextFillColor: 'transparent',
+                textAlign: 'center', 
               }}
             >
               Hi, I'm Bipin Prajapati
             </Typography>
           </motion.div>
-          
-          <motion.div variants={itemVariants}>
+
+          <motion.div 
+            variants={itemVariants} 
+            sx={{
+              display: 'flex', 
+              justifyContent: 'center', 
+              alignItems: 'center', 
+              height: 'auto', 
+              width: '100%',
+              paddingTop: '20px',
+            }}
+          >
             <Typography 
               variant={isMobile ? 'h6' : 'h5'} 
               color="text.secondary" 
               gutterBottom 
-              sx={{ fontWeight: 500 }}
+              sx={{ 
+                fontWeight: 500, 
+                textAlign: 'center'
+              }}
             >
-              Frontend Developer | React Specialist
+              Frontend Developer | React Developer
             </Typography>
-          </motion.div>
-          
+          </motion.div>     
           <motion.div variants={itemVariants}>
             <Typography 
               variant="body1" 
@@ -142,9 +176,31 @@ const Home = () => {
                 lineHeight: 1.6
               }}
             >
-              I'm a passionate frontend developer with 1+ years of experience building exceptional digital experiences. 
-              I specialize in React, TypeScript, and modern web technologies to create beautiful, responsive, 
-              and user-friendly web applications that drive business results.
+            I'm a passionate frontend developer with 6 months of experience building digital experiences. I specialize in React, TypeScript, and modern web technologies, crafting responsive and user-friendly applications. My journey in web development started with a focus on creating scalable, high-performance websites that deliver an exceptional user experience.
+            </Typography>
+             <Box sx={{ my: 2 }} />
+            <Typography 
+              variant="body1" 
+              sx={{ 
+                maxWidth: '800px', 
+                margin: '0 auto',
+                fontSize: isMobile ? '1rem' : '1.1rem',
+                lineHeight: 1.6
+              }}
+            >
+              During my short but impactful career, I've gained valuable experience in building and optimizing front-end applications, collaborating closely with designers and backend teams to deliver seamless digital solutions. I’ve learned the importance of writing clean, maintainable code and following industry best practices to ensure that every project meets the highest standards.
+            </Typography>
+            <Box sx={{ my: 2 }} />
+            <Typography 
+              variant="body1" 
+              sx={{ 
+                maxWidth: '800px', 
+                margin: '0 auto',
+                fontSize: isMobile ? '1rem' : '1.1rem',
+                lineHeight: 1.6
+              }}
+            >
+             I’m driven by the desire to create intuitive interfaces and problem-solving through technology. I am always eager to learn new tools, techniques, and frameworks to stay ahead of the curve. With a growth mindset, I look forward to continuing my journey in frontend development and contributing to innovative projects.
             </Typography>
           </motion.div>
           
@@ -192,13 +248,13 @@ const Home = () => {
           
           <motion.div variants={itemVariants}>
             <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
-              <IconButton href="https://github.com/yourusername" target="_blank">
+              <IconButton href="https://github.com/Bipin799/" target="_blank">
                 <GitHub fontSize="large" />
               </IconButton>
-              <IconButton href="https://linkedin.com/in/yourusername" target="_blank">
+              <IconButton href="https://www.linkedin.com/in/bipin-prajapati-79au" target="_blank">
                 <LinkedIn fontSize="large" />
               </IconButton>
-              <IconButton href="https://twitter.com/yourusername" target="_blank">
+              <IconButton href="https://x.com/BipinPra710?t=p8HvxLU0Tzj__-56j_H_Nw&s=08" target="_blank">
                 <Twitter fontSize="large" />
               </IconButton>
             </Box>
@@ -304,11 +360,11 @@ const Home = () => {
           <Grid container spacing={4}>
             <Grid item xs={12} md={6}>
               <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
-                Frontend Developer @ TechCompany Inc.
+                React JS Intern @ IT Idol Technologies - Valsad
               </Typography>
-              <Chip label="2021 - Present" size="small" sx={{ mb: 2 }} />
+              <Chip label="Jun 2025 - Apr 2025" size="small" sx={{ mb: 2 }} />
               <Typography variant="body1" sx={{ mb: 2 }}>
-                Developing the frontend development team to build scalable React applications with TypeScript and Redux.
+                During my internship at IT Idol Technologies,I gained hands-on experience with React.js, working on building dynamic and responsive web applications. I collaborated closely with senior developers to implement best practices and improve code quality. I learned to work with React hooks, state management, and routing. Additionally, I developed UI components using Material UI and integrated them into the app. I was also involved in debugging and optimizing existing code for better performance. Throughout the internship, I received valuable feedback on my work and continuously improved my skills in front-end development.
               </Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                 <Chip label="React" size="small" />
@@ -319,11 +375,11 @@ const Home = () => {
             </Grid>
             <Grid item xs={12} md={6}>
               <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
-                Frontend Developer @ StartupSolutions
+                MERN Stack Trainee @ Websycode IT Consulting & Service - Ankleshwar
               </Typography>
-              <Chip label="2019 - 2021" size="small" sx={{ mb: 2 }} />
+              <Chip label="Apr 2024 - May 2024" size="small" sx={{ mb: 2 }} />
               <Typography variant="body1" sx={{ mb: 2 }}>
-                Developed and maintained multiple React applications, improving performance by 40%.
+                As a MERN Stack Trainee, I gained hands-on experience in React, Node.js, Express, and basic MySQL databases. I worked on building full-stack applications, collaborating with teams, and learning best practices for both front-end and back-end development.
               </Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                 <Chip label="React" size="small" />

@@ -56,13 +56,13 @@ const Footer = () => {
     {
       icon: <GitHub />,
       label: 'GitHub',
-      href: 'https://github.com/yourusername',
+      href: 'https://github.com/Bipin799/',
       color: '#181717'
     },
     {
       icon: <LinkedIn />,
       label: 'LinkedIn',
-      href: 'https://linkedin.com/in/yourusername',
+      href: 'https://www.linkedin.com/in/bipin-prajapati-79au',
       color: '#0A66C2'
     }
   ];

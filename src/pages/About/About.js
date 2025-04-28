@@ -57,17 +57,18 @@ const skills = [
 
 const experience = [
   {
-    role: 'Frontend Developer',
-    company: 'Tech Solutions Inc.',
-    period: '2021 - Present',
-    description: 'Developing and maintaining React applications with TypeScript and Redux.'
-  },
+    role: 'React JS Intern',
+    company: 'IT Idol Technologies - Valsad',
+    period: 'Jun 2025 - Apr 2025',
+    description: 'During my internship at IT Idol Technologies,I gained hands-on experience with React.js, working on building dynamic and responsive web applications. I collaborated closely with senior developers to implement best practices and improve code quality. I learned to work with React hooks, state management, and routing. Additionally, I developed UI components using Material UI and integrated them into the app. I was also involved in debugging and optimizing existing code for better performance. Throughout the internship, I received valuable feedback on my work and continuously improved my skills in front-end development.'
+  },  
   {
-    role: 'Junior Web Developer',
-    company: 'Digital Creations',
-    period: '2019 - 2021',
-    description: 'Built responsive UIs and collaborated with backend teams on REST APIs.'
+    role: 'MERN Stack Trainee',
+    company: 'Websycode IT Consulting & Service - Ankleshwar',
+    period: 'Apr 2024 - May 2024',
+    description: 'As a MERN Stack Trainee, I gained hands-on experience in React, Node.js, Express, and basic MySQL databases. I worked on building full-stack applications, collaborating with teams, and learning best practices for both front-end and back-end development.'
   }
+  
 ];
 
 const About = () => {
@@ -113,15 +114,19 @@ const About = () => {
           
           <Grid container spacing={4}>
             <Grid item xs={12} md={6}>
-              <Typography variant="body1" paragraph sx={{ fontSize: '1.1rem', lineHeight: 1.7 }}>
-                I'm a frontend developer with 3+ years of professional experience building scalable web applications. 
-                My journey began in college where I discovered my passion for creating intuitive digital experiences.
-              </Typography>
-              
-              <Typography variant="body1" paragraph sx={{ fontSize: '1.1rem', lineHeight: 1.7 }}>
-                I specialize in <strong>React</strong> ecosystem and modern JavaScript, with extensive experience in 
-                state management, performance optimization, and component architecture.
-              </Typography>
+            <Typography variant="body1" paragraph sx={{ fontSize: '1.1rem', lineHeight: 1.7 }}>
+              I'm a frontend developer with 6 months of professional experience building web applications. 
+              My journey began in college, where I discovered my passion for creating intuitive digital experiences. 
+              Over the past few months, I've honed my skills in React, JavaScript, and front-end technologies, 
+              working on live projects to gain hands-on experience in building dynamic user interfaces. 
+              I'm eager to continue learning and contributing to projects that make an impact.
+            </Typography>   
+            <Typography variant="body1" paragraph sx={{ fontSize: '1.1rem', lineHeight: 1.7 }}>
+                I specialize in <strong>React</strong> ecosystem and modern JavaScript, with 6 months of hands-on experience in 
+                state management, performance optimization, and component architecture. 
+                During this time, I have worked on building scalable web applications, 
+                focusing on efficient state handling and delivering optimized performance for smooth user experiences.
+            </Typography>
             </Grid>
             
             <Grid item xs={12} md={6}>
@@ -228,13 +233,47 @@ const About = () => {
                 }}
               >
                 <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                  Bachelor of Science in Computer Science
+                  Bachelor of Technology (B.Tech) in Information Technology (IT)
                 </Typography>
                 <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 2 }}>
-                  University of Technology • 2015-2019
+                   PP Savani University, Surat • 2021-2025
                 </Typography>
                 <Typography variant="body2">
-                  Graduated with honors. Specialized in Web Technologies and Human-Computer Interaction.
+                  Graduated with a focus on Web Technologies and Human-Computer Interaction.
+                   During my studies, I developed a deep understanding of front-end and 
+                   back-end web development, including React, Node.js, and databases.
+                   I also explored the design principles behind creating intuitive user 
+                   interfaces and enhancing user experience (UX). As part of my coursework,
+                   I worked on several projects that involved designing and developing responsive websites and web applications.
+                   My education has equipped me with strong problem-solving skills, and I am passionate about creating seamless digital experiences.
+                </Typography>
+                <Box sx={{ my: 4 }} />
+                <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                  HSC with Science Stream (A Group)
+                </Typography>
+                <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 2 }}>
+                  Shaswat Academy, Ankleshwar • 2019-2021
+                </Typography>
+                <Typography variant="body2">
+                  I completed my Higher Secondary Certificate (HSC) in the Science stream with a focus on subjects such as Physics, Chemistry, and Mathematics. 
+                  This academic journey laid a strong foundation for my interest in technology and problem-solving. 
+                  During these two years, I developed a keen interest in digital technologies, which ultimately led me to pursue web development. 
+                  Through various projects and coursework, I honed my analytical skills and learned the importance of logical thinking and precision. 
+                  My HSC education helped me understand the value of interdisciplinary knowledge, which I continue to apply in my development work today.
+                </Typography>
+                <Box sx={{ my: 4 }} />
+                <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                   Secondary School Certificate (SSC)
+                </Typography>
+                <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 2 }}>
+                  Shaswat Academy, Ankleshwar • 2018-2019
+                </Typography>
+                <Typography variant="body2">
+                    I completed my Secondary School Certificate (SSC) in 10th grade from Shaswat Academy, Ankleshwar. 
+                    During my time in school, I focused on developing a strong foundation in core subjects, including Mathematics, Science, and English. 
+                    This education helped me build analytical and problem-solving skills that I apply today in my work as a web developer. 
+                    My schooling experience taught me the importance of discipline, time management, and collaboration, all of which have contributed to my growth as a developer. 
+                    It was during this period that I first started developing an interest in technology and computers, which eventually led me to pursue web development as a career. 
                 </Typography>
               </Paper>
             </Grid>
@@ -252,13 +291,13 @@ const About = () => {
                   Certifications
                 </Typography>
                 <Typography variant="body2" sx={{ mt: 2 }}>
-                  • Advanced React (Meta, 2023)
+                  • Full stack web development course from Infosys springboard.
                 </Typography>
                 <Typography variant="body2">
-                  • JavaScript Algorithms (freeCodeCamp, 2022)
+                  • Completed the web development course from Coursera.
                 </Typography>
                 <Typography variant="body2">
-                  • UX Design Principles (Google, 2021)
+                  • Completed Principles of Crash Course on Python course from Coursera.
                 </Typography>
               </Paper>
             </Grid>

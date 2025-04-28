@@ -129,10 +129,10 @@ const Contact = () => {
   ];
 
   const socialLinks = [
-    { icon: <GitHub />, url: "https://github.com" },
-    { icon: <LinkedIn />, url: "https://linkedin.com" },
-    { icon: <Twitter />, url: "https://twitter.com" },
-    { icon: <Instagram />, url: "https://instagram.com" }
+    { icon: <GitHub />, url: "https://github.com/Bipin799/" },
+    { icon: <LinkedIn />, url: "https://www.linkedin.com/in/bipin-prajapati-79au" },
+    { icon: <Twitter />, url: "https://x.com/BipinPra710?t=p8HvxLU0Tzj__-56j_H_Nw&s=08" },
+    { icon: <Instagram />, url: "https://www.instagram.com/bipin.prajapati__?igsh=Y2hiM20wdXFscnM4" }
   ];
 
   return (
