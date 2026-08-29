@@ -1,4 +1,4 @@
-name: npm Build
+name: npm run Build
 
 # Controls when the action will run.
 on:
