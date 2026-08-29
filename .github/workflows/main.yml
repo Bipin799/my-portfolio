@@ -1,4 +1,4 @@
-name: npm run Build
+name: Production Build
 
 # Controls when the action will run.
 on:
