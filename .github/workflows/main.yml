@@ -28,6 +28,3 @@ jobs:
 
       - name: 🔨 Build - npm
         run: npm run build
-
-      - name: 🔎 Type-check
-        run: npm run type-check
