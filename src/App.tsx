@@ -1,32 +1,25 @@
 import React from 'react';
-import { ThemeProvider } from '@mui/material/styles';
-import { darkTheme } from '@/components/ThemeToggle/theme';
-import { CssBaseline } from '@mui/material';
-import Navbar from '@/components/Navbar/Navbar';
-import Footer from '@/components/Footer/Footer';
-import Home from '@/pages/Home/Home';
-import About from '@/pages/About/About';
-import Skills from '@/pages/Skills/Skills';
-import Gallery from '@/pages/Gallery/Gallery';
-import Contact from '@/pages/Contact/Contact';
-import { Routes, Route } from 'react-router-dom'; // ✅ Keep Routes/Route only
+
+// material-ui
+import CssBaseline from '@mui/material/CssBaseline';
+import ThemeProvider from '@mui/material/ThemeProvider';
+
+// projects-imports
+import { AppThemeProvider } from './contexts/theme-context';
+import { StoreProvider } from './providers/store-provider';
+import { AppRoutes } from './routes/app-routes';
+import { theme } from './theme/theme';
 
 function App() {
   return (
-    <ThemeProvider theme={darkTheme}>
-      <CssBaseline />
-      <div className="App">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-        <Footer />
-      </div>
-    </ThemeProvider>
+    <StoreProvider>
+      <AppThemeProvider>
+        <ThemeProvider theme={theme} disableTransitionOnChange>
+          <CssBaseline />
+          <AppRoutes />
+        </ThemeProvider>
+      </AppThemeProvider>
+    </StoreProvider>
   );
 }
 

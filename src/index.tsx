@@ -1,13 +1,15 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client'; // 👈 NOTE the change here
-import { BrowserRouter } from 'react-router-dom';
-import App from '@/App';
+import ReactDOM from 'react-dom/client';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <BrowserRouter>
+// projects-imports
+import App from './App';
+
+const rootElement = document.getElementById('root');
+if (rootElement) {
+  const root = ReactDOM.createRoot(rootElement);
+  root.render(
+    <React.StrictMode>
       <App />
-    </BrowserRouter>
-  </React.StrictMode>
-);
+    </React.StrictMode>
+  );
+}

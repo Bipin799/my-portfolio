@@ -1,15 +1,20 @@
 import React from 'react';
-import {
-  Box,
-  Typography,
-  IconButton,
-  Link,
-  Grid,
-  Divider,
-  Tooltip,
-  useTheme,
-  Container,
-} from '@mui/material';
+
+// third-party
+import { motion } from 'framer-motion';
+
+// material-ui
+import { useTheme } from '@mui/material';
+import Container from '@mui/material/Container';
+import Divider from '@mui/material/Divider';
+import Grid from '@mui/material/Grid';
+import IconButton from '@mui/material/IconButton';
+import Link from '@mui/material/Link';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+
+// assets
 import {
   Facebook,
   Instagram,
@@ -20,7 +25,6 @@ import {
   Code,
   Favorite,
 } from '@mui/icons-material';
-import { motion } from 'framer-motion';
 
 const Footer = () => {
   const theme = useTheme();

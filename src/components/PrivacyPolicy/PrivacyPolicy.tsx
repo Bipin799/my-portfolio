@@ -1,5 +1,12 @@
 import React from 'react';
-import { Container, Typography, Box, List, ListItem, ListItemText } from '@mui/material';
+
+// material-ui
+import Container from '@mui/material/Container';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemText from '@mui/material/ListItemText';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
 
 const PrivacyPolicy = () => {
   return (

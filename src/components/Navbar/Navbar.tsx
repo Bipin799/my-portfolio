@@ -1,18 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import {
-  AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  Container,
-  Box,
-  IconButton,
-  Menu,
-  MenuItem,
-  useTheme,
-  useMediaQuery,
-} from '@mui/material';
 import { Link } from 'react-router-dom';
+
+// third-party
+import { motion } from 'framer-motion';
+
+// material-ui
+import { useTheme, useMediaQuery } from '@mui/material';
+import AppBar from '@mui/material/AppBar';
+import Button from '@mui/material/Button';
+import Container from '@mui/material/Container';
+import IconButton from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+
+// assets
 import {
   Menu as MenuIcon,
   Home as HomeIcon,
@@ -21,7 +25,6 @@ import {
   Collections as GalleryIcon,
   Email as ContactIcon,
 } from '@mui/icons-material';
-import { motion } from 'framer-motion';
 
 const Navbar = () => {
   const theme = useTheme();

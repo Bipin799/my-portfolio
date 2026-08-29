@@ -7,10 +7,12 @@
     "plugin:prettier/recommended"
   ],
   "plugins": [
-    "@typescript-eslint"
+    "@typescript-eslint",
+    "eslint-plugin-local-rules"
   ],
   "rules": {
-    "no-console": "warn",
+    "local-rules/sort-imports-with-comments": "error",
+    "no-console": "off",
     "no-unused-vars": "warn",
     "@typescript-eslint/no-unused-vars": [
       "warn",
