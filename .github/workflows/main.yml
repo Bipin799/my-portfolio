@@ -26,5 +26,8 @@ jobs:
       - name: 🧹 Lint
         run: npm run lint
 
+      - name: 🔎 TypeScript Check
+        run: npx tsc --noEmit
+
       - name: 🔨 Build - npm
         run: npm run build
