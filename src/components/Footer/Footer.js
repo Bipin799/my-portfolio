@@ -17,7 +17,6 @@ import {
   Email,
   GitHub,
   LinkedIn,
-  Twitter,
   Code,
   Favorite
 } from '@mui/icons-material';

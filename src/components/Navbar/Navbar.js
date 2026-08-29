@@ -9,7 +9,6 @@ import {
   IconButton,
   Menu,
   MenuItem,
-  useScrollTrigger,
   useTheme,
   useMediaQuery,
   Fade

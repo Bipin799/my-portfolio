@@ -8,7 +8,6 @@ import {
   Grid,
   Divider,
   Chip,
-  Avatar,
   useTheme,
   useMediaQuery
 } from '@mui/material';
@@ -18,8 +17,7 @@ import {
   Work, 
   Code, 
   DesignServices, 
-  Terminal,
-  Book
+  Terminal
 } from '@mui/icons-material';
 
 // Animation variants

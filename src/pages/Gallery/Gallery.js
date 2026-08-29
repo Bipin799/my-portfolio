@@ -4,8 +4,6 @@ import {
   Typography,
   Paper,
   Grid,
-  ImageList,
-  ImageListItem,
   Box,
   IconButton,
   Dialog,

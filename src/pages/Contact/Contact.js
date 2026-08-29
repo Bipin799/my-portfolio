@@ -8,7 +8,6 @@ import {
   Grid, 
   IconButton,
   useTheme,
-  useMediaQuery,
   CircularProgress,
   Snackbar,
   Alert
@@ -25,11 +24,9 @@ import {
   Instagram
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [formData, setFormData] = useState({
     name: '',
     email: '',

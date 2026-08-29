@@ -8,7 +8,6 @@ import {
   Paper,
   Grid,
   Chip,
-  Divider,
   useTheme,
   useMediaQuery
 } from '@mui/material';
@@ -18,7 +17,6 @@ import resume from '../../assets/resume.pdf';
 import photo from '../../assets/images/photo.jpg';
 import {
   Code,
-  DesignServices,
   Devices,
   GitHub,
   LinkedIn,

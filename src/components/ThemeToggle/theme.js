@@ -33,7 +33,6 @@
 
 
 import { createTheme } from '@mui/material/styles';
-import { deepPurple, amber } from '@mui/material/colors';
 
 export const darkTheme = createTheme({
   palette: {
