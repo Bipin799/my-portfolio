@@ -25,6 +25,7 @@ import {
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 
+// contact
 const Contact = () => {
   const theme = useTheme();
   const [formData, setFormData] = useState({
