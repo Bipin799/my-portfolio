@@ -137,7 +137,7 @@ const Home = () => {
                 textAlign: 'center',
               }}
             >
-              Hi, I'm Bipin
+              Hi, I'm Bipin Prajapati
             </Typography>
           </motion.div>
 
