@@ -9,11 +9,13 @@ jobs:
   deploy-to-vercel:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - name: Deploy to Production
         uses: amondnet/vercel-action@v25
         with:
@@ -21,4 +23,4 @@ jobs:
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           scope: ${{ secrets.VERCEL_SCOPE_ID }}
-          vercel-args: '--prod'
+          vercel-args: '--prod --force'
