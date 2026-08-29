@@ -1,20 +1,20 @@
 import React from 'react';
-import { 
-  Box, 
-  Typography, 
-  IconButton, 
-  Link, 
+import {
+  Box,
+  Typography,
+  IconButton,
+  Link,
   Grid,
   Divider,
   Tooltip,
   useTheme,
   Container
 } from '@mui/material';
-import { 
-  Facebook, 
-  Instagram, 
-  WhatsApp, 
-  Email, 
+import {
+  Facebook,
+  Instagram,
+  WhatsApp,
+  Email,
   GitHub,
   LinkedIn,
   Twitter,
@@ -93,7 +93,7 @@ const Footer = () => {
           {/* About Section */}
           <Grid item xs={12} md={4}>
             <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
-              Bipin Prajapati
+              Bipin
             </Typography>
             <Typography variant="body2" sx={{ mb: 2 }}>
               Frontend Developer specializing in React, JavaScript, and modern web technologies.
@@ -109,9 +109,9 @@ const Footer = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      sx={{ 
+                      sx={{
                         color: 'text.primary',
-                        '&:hover': { 
+                        '&:hover': {
                           backgroundColor: social.color,
                           color: '#fff'
                         }
@@ -136,7 +136,7 @@ const Footer = () => {
                 href={link.href}
                 color="inherit"
                 underline="hover"
-                sx={{ 
+                sx={{
                   display: 'block',
                   mb: 1,
                   transition: 'all 0.3s ease',
@@ -162,7 +162,7 @@ const Footer = () => {
                 href={link.href}
                 color="inherit"
                 underline="hover"
-                sx={{ 
+                sx={{
                   display: 'block',
                   mb: 1,
                   transition: 'all 0.3s ease',
@@ -200,7 +200,7 @@ const Footer = () => {
 
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <Typography variant="body2" align="center">
-            © {currentYear} Bipin Prajapati. All rights reserved.
+            © {currentYear} Bipin. All rights reserved.
           </Typography>
           <Typography variant="body2" align="center" sx={{ mt: 1 }}>
             Made with <Favorite fontSize="small" color="error" /> and <Code fontSize="small" /> using React & Material-UI

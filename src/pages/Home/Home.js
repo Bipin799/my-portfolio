@@ -1,11 +1,11 @@
 import React from 'react';
-import { 
-  Container, 
-  Typography, 
-  Button, 
-  Box, 
-  Avatar, 
-  Paper, 
+import {
+  Container,
+  Typography,
+  Button,
+  Box,
+  Avatar,
+  Paper,
   Grid,
   Chip,
   Divider,
@@ -16,14 +16,14 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import resume from '../../assets/resume.pdf';
 import photo from '../../assets/images/photo.jpg';
-import { 
-  Code, 
-  DesignServices, 
-  Devices, 
-  GitHub, 
-  LinkedIn, 
+import {
+  Code,
+  DesignServices,
+  Devices,
+  GitHub,
+  LinkedIn,
   Twitter,
-  Email 
+  Email
 } from '@mui/icons-material';
 import { Api, Security, Build } from '@mui/icons-material';
 
@@ -86,7 +86,7 @@ const services = [
     title: 'Security Best Practices',
     description: 'I implement comprehensive security measures to protect your web applications from common vulnerabilities and attacks, such as cross-site scripting (XSS), SQL injection, and cross-site request forgery (CSRF). By integrating secure authentication methods (JWT, OAuth), encrypting sensitive data, and using HTTPS, I ensure your users’ data remains safe and protected. Regular security audits, vulnerability assessments, and best practices such as data validation and sanitization are part of my development process, keeping your application secure and trustworthy.'
   }
-   
+
 ];
 
 const Home = () => {
@@ -104,11 +104,11 @@ const Home = () => {
         <Paper elevation={isMobile ? 0 : 3} sx={{ p: { xs: 2, md: 6 }, mb: 6, borderRadius: 4 }}>
           <motion.div variants={itemVariants}>
             <Avatar
-              alt="Bipin Prajapati"
+              alt="Bipin"
               src={photo}
-              sx={{ 
-                width: 150, 
-                height: 150, 
+              sx={{
+                width: 150,
+                height: 150,
                 margin: '0 auto 20px',
                 border: `4px solid ${theme.palette.primary.main}`,
                 boxShadow: theme.shadows[4]
@@ -117,72 +117,72 @@ const Home = () => {
               whileHover={{ scale: 1.05 }}
             />
           </motion.div>
-          <motion.div 
+          <motion.div
             variants={itemVariants}
             sx={{
               display: 'flex',
-              justifyContent: 'center', 
-              alignItems: 'center', 
-              height: '50vh', 
-              width: '100%', 
+              justifyContent: 'center',
+              alignItems: 'center',
+              height: '50vh',
+              width: '100%',
               position: 'relative',
             }}
           >
-            <Typography 
-              variant={isMobile ? 'h4' : 'h3'} 
-              gutterBottom 
+            <Typography
+              variant={isMobile ? 'h4' : 'h3'}
+              gutterBottom
               sx={{
                 fontWeight: 700,
                 background: `linear-gradient(45deg, ${theme.palette.primary.main} 30%, ${theme.palette.secondary.main} 90%)`,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                textAlign: 'center', 
+                textAlign: 'center',
               }}
             >
-              Hi, I'm Bipin Prajapati
+              Hi, I'm Bipin
             </Typography>
           </motion.div>
 
-          <motion.div 
-            variants={itemVariants} 
+          <motion.div
+            variants={itemVariants}
             sx={{
-              display: 'flex', 
-              justifyContent: 'center', 
-              alignItems: 'center', 
-              height: 'auto', 
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              height: 'auto',
               width: '100%',
               paddingTop: '20px',
             }}
           >
-            <Typography 
-              variant={isMobile ? 'h6' : 'h5'} 
-              color="text.secondary" 
-              gutterBottom 
-              sx={{ 
-                fontWeight: 500, 
+            <Typography
+              variant={isMobile ? 'h6' : 'h5'}
+              color="text.secondary"
+              gutterBottom
+              sx={{
+                fontWeight: 500,
                 textAlign: 'center'
               }}
             >
               Frontend Developer | React Developer
             </Typography>
-          </motion.div>     
+          </motion.div>
           <motion.div variants={itemVariants}>
-            <Typography 
-              variant="body1" 
-              sx={{ 
-                maxWidth: '800px', 
+            <Typography
+              variant="body1"
+              sx={{
+                maxWidth: '800px',
                 margin: '0 auto',
                 fontSize: isMobile ? '1rem' : '1.1rem',
                 lineHeight: 1.6
               }}
             >
-            I'm a passionate frontend developer with 6 months of experience building digital experiences. I specialize in React, TypeScript, and modern web technologies, crafting responsive and user-friendly applications. My journey in web development started with a focus on creating scalable, high-performance websites that deliver an exceptional user experience.
+              I'm a passionate frontend developer with 6 months of experience building digital experiences. I specialize in React, TypeScript, and modern web technologies, crafting responsive and user-friendly applications. My journey in web development started with a focus on creating scalable, high-performance websites that deliver an exceptional user experience.
             </Typography>
-             <Box sx={{ my: 2 }} />
-            <Typography 
-              variant="body1" 
-              sx={{ 
-                maxWidth: '800px', 
+            <Box sx={{ my: 2 }} />
+            <Typography
+              variant="body1"
+              sx={{
+                maxWidth: '800px',
                 margin: '0 auto',
                 fontSize: isMobile ? '1rem' : '1.1rem',
                 lineHeight: 1.6
@@ -191,19 +191,19 @@ const Home = () => {
               During my short but impactful career, I've gained valuable experience in building and optimizing front-end applications, collaborating closely with designers and backend teams to deliver seamless digital solutions. I’ve learned the importance of writing clean, maintainable code and following industry best practices to ensure that every project meets the highest standards.
             </Typography>
             <Box sx={{ my: 2 }} />
-            <Typography 
-              variant="body1" 
-              sx={{ 
-                maxWidth: '800px', 
+            <Typography
+              variant="body1"
+              sx={{
+                maxWidth: '800px',
                 margin: '0 auto',
                 fontSize: isMobile ? '1rem' : '1.1rem',
                 lineHeight: 1.6
               }}
             >
-             I’m driven by the desire to create intuitive interfaces and problem-solving through technology. I am always eager to learn new tools, techniques, and frameworks to stay ahead of the curve. With a growth mindset, I look forward to continuing my journey in frontend development and contributing to innovative projects.
+              I’m driven by the desire to create intuitive interfaces and problem-solving through technology. I am always eager to learn new tools, techniques, and frameworks to stay ahead of the curve. With a growth mindset, I look forward to continuing my journey in frontend development and contributing to innovative projects.
             </Typography>
           </motion.div>
-          
+
           <motion.div variants={itemVariants}>
             <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}>
               <Button
@@ -213,7 +213,7 @@ const Home = () => {
                 download="Bipin_Prajapati_Resume.pdf"
                 size="large"
                 startIcon={<Email />}
-                sx={{ 
+                sx={{
                   px: 4,
                   py: 1.5,
                   borderRadius: 2,
@@ -231,7 +231,7 @@ const Home = () => {
                 component={Link}
                 to="/contact"
                 size="large"
-                sx={{ 
+                sx={{
                   px: 4,
                   py: 1.5,
                   borderRadius: 2,
@@ -245,7 +245,7 @@ const Home = () => {
               </Button>
             </Box>
           </motion.div>
-          
+
           <motion.div variants={itemVariants}>
             <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
               <IconButton href="https://github.com/Bipin799/" target="_blank">
@@ -285,15 +285,15 @@ const Home = () => {
                       {skill.level}%
                     </Typography>
                   </Box>
-                  <Box sx={{ 
-                    height: 8, 
-                    bgcolor: 'divider', 
+                  <Box sx={{
+                    height: 8,
+                    bgcolor: 'divider',
                     borderRadius: 4,
                     overflow: 'hidden'
                   }}>
-                    <Box 
-                      sx={{ 
-                        height: '100%', 
+                    <Box
+                      sx={{
+                        height: '100%',
                         bgcolor: 'primary.main',
                         width: `${skill.level}%`
                       }}
@@ -320,9 +320,9 @@ const Home = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Paper elevation={3} sx={{ 
-                  p: 4, 
-                  borderRadius: 3, 
+                <Paper elevation={3} sx={{
+                  p: 4,
+                  borderRadius: 3,
                   height: '100%',
                   transition: 'transform 0.3s, box-shadow 0.3s',
                   '&:hover': {
@@ -330,9 +330,9 @@ const Home = () => {
                     boxShadow: theme.shadows[8]
                   }
                 }}>
-                  <Box sx={{ 
-                    display: 'flex', 
-                    justifyContent: 'center', 
+                  <Box sx={{
+                    display: 'flex',
+                    justifyContent: 'center',
                     mb: 3,
                     color: 'primary.main'
                   }}>
@@ -406,7 +406,7 @@ const Home = () => {
           component={Link}
           to="/contact"
           size="large"
-          sx={{ 
+          sx={{
             px: 6,
             py: 1.5,
             borderRadius: 2,
@@ -430,7 +430,7 @@ const IconButton = ({ href, children }) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    sx={{ 
+    sx={{
       minWidth: 0,
       p: 1.5,
       borderRadius: '50%',
