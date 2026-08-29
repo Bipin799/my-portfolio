@@ -1,4 +1,4 @@
-name: Production Build
+name: npm Build
 
 # Controls when the action will run.
 on:
@@ -7,7 +7,7 @@ on:
     branches: [master]
 
 jobs:
-  Production-Build:
+  SFTP-deploy:
     name: 🪛 Build
     runs-on: ubuntu-latest
 
