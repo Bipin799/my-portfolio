@@ -14,11 +14,13 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import Stack from '@mui/material/Stack';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
 // projects-imports
+import { useAppTheme } from '../../../contexts/theme-context';
 import { useAuth } from '../../../hooks/use-auth';
 
 // assets
@@ -30,7 +32,8 @@ import PeopleIcon from '@mui/icons-material/People';
 import PersonIcon from '@mui/icons-material/Person';
 import SettingsIcon from '@mui/icons-material/Settings';
 
-const drawerWidth = 240;
+const defaultDrawerWidth = 240;
+const miniDrawerWidth = 80;
 
 const menuItems = [
   { text: 'Overview', icon: <DashboardIcon />, path: '/dashboard' },
@@ -39,7 +42,7 @@ const menuItems = [
   { text: 'Settings', icon: <SettingsIcon />, path: '/dashboard/settings' },
 ];
 
-//----------------------------------------- DashboardLayout ------------------------------------------
+//--------------------- DashboardLayout ---------------------
 
 export function DashboardLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -47,6 +50,10 @@ export function DashboardLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const { performLogout } = useAuth();
+  const { drawerType, setDrawerType } = useAppTheme();
+
+  const isMini = drawerType === 'mini';
+  const drawerWidth = isMini ? miniDrawerWidth : defaultDrawerWidth;
 
   const handleDrawerToggle = () => setMobileOpen(!mobileOpen);
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
@@ -64,10 +71,33 @@ export function DashboardLayout() {
 
   const drawer = (
     <div>
-      <Toolbar>
-        <Typography variant="h6" noWrap sx={{ fontWeight: 'bold', color: '#1976d2' }}>
+      <Toolbar
+        sx={{
+          justifyContent: isMini ? 'center' : 'space-between',
+          px: isMini ? 0 : 2,
+          overflow: 'hidden',
+        }}
+      >
+        <Typography
+          variant="h6"
+          noWrap
+          sx={{
+            fontWeight: 'bold',
+            color: 'primary.main',
+            opacity: isMini ? 0 : 1,
+            transition: 'opacity 0.3s ease-in-out, width 0.3s ease-in-out',
+            width: isMini ? 0 : 'auto',
+            display: 'block',
+          }}
+        >
           MyApp
         </Typography>
+        <IconButton
+          onClick={() => setDrawerType(isMini ? 'default' : 'mini')}
+          edge={isMini ? false : 'end'}
+        >
+          <MenuIcon />
+        </IconButton>
       </Toolbar>
       <Divider />
       <List>
@@ -76,12 +106,29 @@ export function DashboardLayout() {
             <ListItemButton
               onClick={() => handleNavigate(item.path)}
               selected={location.pathname === item.path}
-              sx={{ '&.Mui-selected': { backgroundColor: '#e3f2fd' } }}
+              sx={{ '&.Mui-selected': { bgcolor: 'action.selected' } }}
             >
-              <ListItemIcon sx={{ color: location.pathname === item.path ? '#1976d2' : 'inherit' }}>
+              <ListItemIcon
+                sx={{
+                  color: location.pathname === item.path ? 'primary.main' : 'inherit',
+                  minWidth: isMini ? 40 : 56,
+                  justifyContent: 'center',
+                  transition: 'min-width 0.3s ease-in-out',
+                }}
+              >
                 {item.icon}
               </ListItemIcon>
-              <ListItemText primary={item.text} />
+              <ListItemText
+                primary={item.text}
+                sx={{
+                  opacity: isMini ? 0 : 1,
+                  transition: 'opacity 0.3s ease-in-out, width 0.3s ease-in-out',
+                  width: isMini ? 0 : 'auto',
+                  overflow: 'hidden',
+                  whiteSpace: 'nowrap',
+                  m: 0,
+                }}
+              />
             </ListItemButton>
           </ListItem>
         ))}
@@ -90,14 +137,14 @@ export function DashboardLayout() {
   );
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f4f6f8' }}>
+    <Stack direction="row" sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
       <AppBar
         position="fixed"
         sx={{
           width: { sm: `calc(100% - ${drawerWidth}px)` },
           ml: { sm: `${drawerWidth}px` },
-          backgroundColor: '#fff',
-          color: '#333',
+          bgcolor: 'background.paper',
+          color: 'text.primary',
           boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
         }}
       >
@@ -112,7 +159,7 @@ export function DashboardLayout() {
           </IconButton>
           <Box sx={{ flexGrow: 1 }} />
           <IconButton onClick={handleMenuOpen} size="small">
-            <Avatar sx={{ width: 32, height: 32, bgcolor: '#1976d2' }}>A</Avatar>
+            <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main' }}>A</Avatar>
           </IconButton>
           <Menu
             anchorEl={anchorEl}
@@ -158,7 +205,16 @@ export function DashboardLayout() {
           variant="permanent"
           sx={{
             display: { xs: 'none', sm: 'block' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
+            '& .MuiDrawer-paper': {
+              boxSizing: 'border-box',
+              width: drawerWidth,
+              transition: (theme) =>
+                theme.transitions.create('width', {
+                  easing: theme.transitions.easing.sharp,
+                  duration: theme.transitions.duration.enteringScreen,
+                }),
+              overflowX: 'hidden',
+            },
           }}
           open
         >
@@ -167,12 +223,17 @@ export function DashboardLayout() {
       </Box>
       <Box
         component="main"
-        sx={{ flexGrow: 1, p: 3, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
+        sx={{
+          flexGrow: 1,
+          py: 3,
+          width: { sm: `calc(100% - ${drawerWidth}px)` },
+          overflowX: 'hidden',
+        }}
       >
         <Toolbar />
         <Outlet />
       </Box>
-    </Box>
+    </Stack>
   );
 }
 

@@ -1,11 +1,22 @@
 import React, { createContext, useContext, useState, useMemo, useEffect, ReactNode } from 'react';
 
 type ThemeMode = 'light' | 'dark';
+type ColorPreset = 'default' | 'purple' | 'cyan' | 'green' | 'orange' | 'red';
+
+type ThemeWidth = 'fluid' | 'boxed';
+type DrawerType = 'default' | 'mini';
 
 interface ThemeContextType {
   mode: ThemeMode;
   toggleTheme: () => void;
   setMode: (mode: ThemeMode) => void;
+  colorPreset: ColorPreset;
+  setColorPreset: (preset: ColorPreset) => void;
+  themeWidth: ThemeWidth;
+  setThemeWidth: (width: ThemeWidth) => void;
+  drawerType: DrawerType;
+  setDrawerType: (type: DrawerType) => void;
+  resetTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -16,13 +27,50 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     return savedMode === 'light' || savedMode === 'dark' ? savedMode : 'light';
   });
 
+  const [colorPreset, setColorPreset] = useState<ColorPreset>(() => {
+    const savedColor = localStorage.getItem('themeColorPreset');
+    const validColors: ColorPreset[] = ['default', 'purple', 'cyan', 'green', 'orange', 'red'];
+    return validColors.includes(savedColor as ColorPreset)
+      ? (savedColor as ColorPreset)
+      : 'default';
+  });
+
+  const [themeWidth, setThemeWidth] = useState<ThemeWidth>(() => {
+    const savedWidth = localStorage.getItem('themeWidth');
+    return savedWidth === 'fluid' || savedWidth === 'boxed' ? savedWidth : 'boxed';
+  });
+
+  const [drawerType, setDrawerType] = useState<DrawerType>(() => {
+    const savedDrawer = localStorage.getItem('drawerType');
+    return savedDrawer === 'mini' || savedDrawer === 'default' ? savedDrawer : 'default';
+  });
+
   useEffect(() => {
     localStorage.setItem('themeMode', mode);
     document.documentElement.setAttribute('data-color-scheme', mode);
   }, [mode]);
 
+  useEffect(() => {
+    localStorage.setItem('themeColorPreset', colorPreset);
+  }, [colorPreset]);
+
+  useEffect(() => {
+    localStorage.setItem('themeWidth', themeWidth);
+  }, [themeWidth]);
+
+  useEffect(() => {
+    localStorage.setItem('drawerType', drawerType);
+  }, [drawerType]);
+
   const toggleTheme = () => {
     setMode((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  const resetTheme = () => {
+    setMode('light');
+    setColorPreset('default');
+    setThemeWidth('boxed');
+    setDrawerType('default');
   };
 
   const value = useMemo(
@@ -30,8 +78,15 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       mode,
       toggleTheme,
       setMode,
+      colorPreset,
+      setColorPreset,
+      themeWidth,
+      setThemeWidth,
+      drawerType,
+      setDrawerType,
+      resetTheme,
     }),
-    [mode]
+    [mode, colorPreset, themeWidth, drawerType]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

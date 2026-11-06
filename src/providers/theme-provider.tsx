@@ -1,6 +1,6 @@
 import React from 'react';
 
-//------------------------------------------ ThemeProvider -------------------------------------------
+//--------------------- ThemeProvider ---------------------
 
 export function ThemeProvider() {
   return (

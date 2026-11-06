@@ -9,7 +9,7 @@ export const useAuth = () => {
   const dispatch = useDispatch<AppDispatch>();
   const auth = useSelector((state: RootState) => state.auth);
 
-  const login = async (credentials: Record<string, unknown>) => {
+  const login = async (credentials: Record<string, string>) => {
     dispatch(loginStart());
     try {
       const response: { data: { token: string } } = (await authApi.login(credentials)) as {

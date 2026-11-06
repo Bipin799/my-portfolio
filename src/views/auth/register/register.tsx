@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 // material-ui
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -25,13 +26,13 @@ const Register = () => {
   };
 
   return (
-    <Box
+    <Stack
+      direction="column"
       sx={{
-        minHeight: '100vh',
-        display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: '#f4f6f8',
+        minHeight: '100vh',
+        bgcolor: 'background.default',
         p: 2,
       }}
     >
@@ -74,13 +75,19 @@ const Register = () => {
 
           <Typography variant="body2" sx={{ textAlign: 'center', mt: 2 }}>
             Already have an account?{' '}
-            <Link to="/login" style={{ color: '#1976d2', textDecoration: 'none' }}>
-              Login here
+            <Link to="/login" style={{ color: 'inherit', textDecoration: 'none' }}>
+              <Typography
+                component="span"
+                color="primary.main"
+                sx={{ '&:hover': { textDecoration: 'underline' } }}
+              >
+                Login here
+              </Typography>
             </Link>
           </Typography>
         </Paper>
       </motion.div>
-    </Box>
+    </Stack>
   );
 };
 

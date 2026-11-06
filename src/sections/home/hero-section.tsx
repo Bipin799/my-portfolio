@@ -1,6 +1,6 @@
 import React from 'react';
 
-//------------------------------------------- HeroSection --------------------------------------------
+//--------------------- HeroSection ---------------------
 
 export function HeroSection() {
   return (

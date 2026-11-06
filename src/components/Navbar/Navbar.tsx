@@ -12,6 +12,7 @@ import Container from '@mui/material/Container';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import Stack from '@mui/material/Stack';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -75,7 +76,7 @@ const Navbar = () => {
     >
       <Container maxWidth="xl">
         <Toolbar disableGutters>
-          <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center' }}>
+          <Stack direction="row" sx={{ flexGrow: 1, alignItems: 'center' }}>
             <Typography
               variant="h6"
               component={Link}
@@ -87,6 +88,7 @@ const Navbar = () => {
                 color: 'text.primary',
                 display: 'flex',
                 alignItems: 'center',
+                gap: 1,
               }}
             >
               <motion.span
@@ -114,10 +116,10 @@ const Navbar = () => {
                 Portfolio
               </motion.span>
             </Typography>
-          </Box>
+          </Stack>
 
           {!isMobile && (
-            <Box sx={{ display: 'flex' }}>
+            <Stack direction="row">
               {navItems.map((item, index) => (
                 <Button
                   key={item.label}
@@ -143,7 +145,7 @@ const Navbar = () => {
                   </motion.div>
                 </Button>
               ))}
-            </Box>
+            </Stack>
           )}
 
           {isMobile && (
@@ -187,10 +189,10 @@ const Navbar = () => {
                       },
                     }}
                   >
-                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <Stack direction="row" sx={{ alignItems: 'center' }}>
                       <Box sx={{ mr: 2, color: 'primary.main' }}>{item.icon}</Box>
                       {item.label}
-                    </Box>
+                    </Stack>
                   </MenuItem>
                 ))}
               </Menu>

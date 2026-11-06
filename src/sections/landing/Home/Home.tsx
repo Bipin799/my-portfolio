@@ -2,8 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 // third-party
-import resume from '@/assets/resume.pdf';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
 // material-ui
 import { useTheme, useMediaQuery } from '@mui/material';
@@ -13,450 +12,447 @@ import Chip from '@mui/material/Chip';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
-import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { Theme } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 
+// projects-imports
+import resume from '../../../assets/resume.pdf';
+
 // assets
-import photo from '@/assets/images/photo.jpg';
-import { Code, Devices, GitHub, LinkedIn, Twitter, Email } from '@mui/icons-material';
-import { Api, Security, Build } from '@mui/icons-material';
+import photo from '../../../assets/images/photo.jpg';
+import {
+  Code,
+  Devices,
+  GitHub,
+  LinkedIn,
+  Twitter,
+  Email,
+  Api,
+  Security,
+  Speed,
+  ArrowForward,
+} from '@mui/icons-material';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.5,
-    },
-  },
-};
-
+// --------------------- Data ---------------------
 const skills = [
   { name: 'React', level: 90 },
-  { name: 'JavaScript', level: 95 },
   { name: 'TypeScript', level: 85 },
-  { name: 'HTML/CSS', level: 95 },
-  { name: 'Material-UI', level: 90 },
-  { name: 'Redux', level: 85 },
-  { name: 'Node.js', level: 75 },
-  { name: 'Git', level: 85 },
+  { name: 'Material UI', level: 85 },
+  { name: 'Redux Toolkit', level: 80 },
 ];
 
 const services = [
   {
-    icon: <Code fontSize="large" />,
-    title: 'React Development',
+    title: 'Frontend Development',
     description:
-      'I specialize in building dynamic and interactive web applications using React.js. With a focus on creating seamless user experiences, I utilize React’s component-based architecture to ensure your app is highly maintainable and scalable. From implementing state management with tools like Redux to integrating RESTful APIs and handling complex UI interactions, I provide solutions that not only look great but function smoothly across all platforms. I also optimize performance with techniques like lazy loading and memoization to ensure a fast, responsive app for your users.',
-  },
-  {
-    icon: <Build fontSize="large" />,
-    title: 'MERN Stack Development',
-    description:
-      'I develop full-stack web applications using the powerful MERN stack (MongoDB, Express.js, React, and Node.js). I handle both the backend and frontend development to deliver cohesive, scalable solutions that meet your business needs. On the backend, I build efficient RESTful APIs with Node.js and Express, and use MongoDB for data storage, ensuring smooth data operations. On the frontend, I create interactive UIs with React, providing a seamless and responsive user experience. I prioritize performance, security, and scalability, ensuring the application evolves with your business.',
-  },
-  {
+      'Building responsive, performant, and accessible web applications using modern React ecosystems.',
     icon: <Devices fontSize="large" />,
-    title: 'Mobile-Responsive Web Design',
-    description:
-      'I ensure that your web applications are fully responsive and provide optimal performance on all devices, from desktops to smartphones. With a mobile-first design approach, I focus on creating flexible layouts, adaptive images, and touch-friendly interfaces. I use CSS frameworks like Bootstrap and Material UI, as well as custom media queries, to ensure that your web app looks stunning and functions flawlessly across various screen sizes and resolutions. By prioritizing mobile responsiveness, I help your business reach a wider audience, increasing user engagement and satisfaction.',
   },
   {
-    icon: <Api fontSize="large" />,
     title: 'API Integration',
-    description:
-      'I integrate third-party APIs and build custom APIs to extend the functionality of your web applications. Whether it’s payment gateways, social media, or data services, I ensure seamless and secure connections to external services. I also design and implement custom RESTful APIs or GraphQL endpoints, tailored to your business needs. By ensuring efficient data exchange, scalability, and robust error handling, I help your application interact with other systems and services effectively, providing a richer experience for your users.',
+    description: 'Connecting frontend interfaces with robust backend services and RESTful APIs.',
+    icon: <Api fontSize="large" />,
   },
   {
-    icon: <Security fontSize="large" />,
-    title: 'Security Best Practices',
+    title: 'Performance Optimization',
     description:
-      'I implement comprehensive security measures to protect your web applications from common vulnerabilities and attacks, such as cross-site scripting (XSS), SQL injection, and cross-site request forgery (CSRF). By integrating secure authentication methods (JWT, OAuth), encrypting sensitive data, and using HTTPS, I ensure your users’ data remains safe and protected. Regular security audits, vulnerability assessments, and best practices such as data validation and sanitization are part of my development process, keeping your application secure and trustworthy.',
+      'Ensuring lightning-fast load times and smooth animations for the best user experience.',
+    icon: <Speed fontSize="large" />,
   },
 ];
+
+// --------------------- Animations ---------------------
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 100, damping: 12 },
+  },
+};
+
+// --------------------- Components ---------------------
+const getGlassStyles = (theme: Theme) => ({
+  background: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.6)' : 'rgba(255, 255, 255, 0.7)',
+  backdropFilter: 'blur(20px)',
+  WebkitBackdropFilter: 'blur(20px)',
+  border: `1px solid ${
+    theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.5)'
+  }`,
+  boxShadow:
+    theme.palette.mode === 'dark'
+      ? '0 20px 40px -10px rgba(0, 0, 0, 0.5)'
+      : '0 20px 40px -10px rgba(0, 0, 0, 0.05)',
+  borderRadius: 4,
+});
 
 const Home = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const glassStyles = getGlassStyles(theme);
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
-      <motion.div initial="hidden" animate="visible" variants={containerVariants}>
-        <Paper elevation={isMobile ? 0 : 3} sx={{ p: { xs: 2, md: 6 }, mb: 6, borderRadius: 4 }}>
-          <motion.div variants={itemVariants}>
+    <Container maxWidth="lg" sx={{ mt: 2, mb: 12 }}>
+      {/* ----------------- HERO SECTION ----------------- */}
+      <Stack
+        component={motion.div as any}
+        initial="hidden"
+        animate="visible"
+        variants={containerVariants}
+        direction="column"
+        sx={{
+          alignItems: 'center',
+          ...glassStyles,
+          p: { xs: 4, md: 10 },
+          mb: 12,
+          textAlign: 'center',
+          position: 'relative',
+          overflow: 'hidden',
+          borderRadius: 8,
+        }}
+      >
+        {/* Decorative Grid Background */}
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 0,
+            opacity: theme.palette.mode === 'dark' ? 0.05 : 0.03,
+            backgroundImage: `linear-gradient(${theme.palette.text.primary} 1px, transparent 1px), linear-gradient(90deg, ${theme.palette.text.primary} 1px, transparent 1px)`,
+            backgroundSize: '40px 40px',
+            maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)',
+          }}
+        />
+
+        {/* Avatar */}
+        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
+          <Box sx={{ position: 'relative', display: 'inline-block', mb: 5 }}>
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
+              style={{
+                position: 'absolute',
+                top: -15,
+                left: -15,
+                right: -15,
+                bottom: -15,
+                borderRadius: '50%',
+                background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+                opacity: 0.5,
+                filter: 'blur(20px)',
+                zIndex: 0,
+              }}
+            />
             <Avatar
-              alt="Bipin"
+              alt="Bipin Prajapati"
               src={photo}
               sx={{
-                width: 150,
-                height: 150,
-                margin: '0 auto 20px',
-                border: `4px solid ${theme.palette.primary.main}`,
-                boxShadow: theme.shadows[4],
+                width: { xs: 150, md: 200 },
+                height: { xs: 150, md: 200 },
+                border: `4px solid ${theme.palette.background.paper}`,
+                boxShadow: theme.shadows[10],
+                position: 'relative',
+                zIndex: 1,
               }}
               component={motion.div}
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.05, rotate: 2 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
             />
-          </motion.div>
-          <motion.div
-            variants={itemVariants}
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: '50vh',
-              width: '100%',
-              position: 'relative',
+          </Box>
+        </motion.div>
+
+        {/* Headlines */}
+        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
+          <Typography
+            variant={isMobile ? 'h3' : 'h1'}
+            gutterBottom
+            sx={{
+              fontWeight: 800,
+              background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              mb: 2,
             }}
           >
-            <Typography
-              variant={isMobile ? 'h4' : 'h3'}
-              gutterBottom
+            Bipin Prajapati
+          </Typography>
+        </motion.div>
+
+        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
+          <Typography
+            variant={isMobile ? 'h6' : 'h5'}
+            color="text.secondary"
+            sx={{ fontWeight: 600, mb: 4, letterSpacing: '2px', textTransform: 'uppercase' }}
+          >
+            Frontend & React Developer
+          </Typography>
+        </motion.div>
+
+        {/* Description */}
+        <motion.div variants={itemVariants} style={{ maxWidth: '750px', zIndex: 1 }}>
+          <Typography
+            variant="body1"
+            sx={{
+              fontSize: { xs: '1rem', md: '1.2rem' },
+              lineHeight: 1.8,
+              color: 'text.primary',
+              mb: 5,
+              opacity: 0.9,
+            }}
+          >
+            I craft responsive, accessible, and highly interactive digital experiences. Specializing
+            in the modern React ecosystem and striking UI design to bring ideas to life.
+          </Typography>
+        </motion.div>
+
+        {/* Actions */}
+        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
+          <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 3, mb: 6 }}>
+            <Button
+              variant="contained"
+              href={resume}
+              download="Bipin_Prajapati_Resume.pdf"
+              size="large"
+              endIcon={<ArrowForward />}
               sx={{
+                px: 5,
+                py: 1.8,
+                borderRadius: 8,
+                fontSize: '1.1rem',
                 fontWeight: 700,
-                background: `linear-gradient(45deg, ${theme.palette.primary.main} 30%, ${theme.palette.secondary.main} 90%)`,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                textAlign: 'center',
+                background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+                boxShadow: `0 10px 20px -5px ${theme.palette.primary.main}80`,
+                '&:hover': {
+                  transform: 'translateY(-3px)',
+                  boxShadow: `0 15px 25px -5px ${theme.palette.primary.main}90`,
+                },
+                transition: 'all 0.3s ease',
               }}
             >
-              Hi, I'm Bipin Prajapati
-            </Typography>
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: 'auto',
-              width: '100%',
-              paddingTop: '20px',
-            }}
-          >
-            <Typography
-              variant={isMobile ? 'h6' : 'h5'}
-              color="text.secondary"
-              gutterBottom
+              Download Resume
+            </Button>
+            <Button
+              variant="outlined"
+              component={Link}
+              to="/contact"
+              size="large"
               sx={{
-                fontWeight: 500,
-                textAlign: 'center',
-              }}
-            >
-              Frontend Developer | React Developer
-            </Typography>
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <Typography
-              variant="body1"
-              sx={{
-                maxWidth: '800px',
-                margin: '0 auto',
-                fontSize: isMobile ? '1rem' : '1.1rem',
-                lineHeight: 1.6,
-              }}
-            >
-              I'm a passionate frontend developer with 6 months of experience building digital
-              experiences. I specialize in React, TypeScript, and modern web technologies, crafting
-              responsive and user-friendly applications. My journey in web development started with
-              a focus on creating scalable, high-performance websites that deliver an exceptional
-              user experience.
-            </Typography>
-            <Box sx={{ my: 2 }} />
-            <Typography
-              variant="body1"
-              sx={{
-                maxWidth: '800px',
-                margin: '0 auto',
-                fontSize: isMobile ? '1rem' : '1.1rem',
-                lineHeight: 1.6,
-              }}
-            >
-              During my short but impactful career, I've gained valuable experience in building and
-              optimizing front-end applications, collaborating closely with designers and backend
-              teams to deliver seamless digital solutions. I’ve learned the importance of writing
-              clean, maintainable code and following industry best practices to ensure that every
-              project meets the highest standards.
-            </Typography>
-            <Box sx={{ my: 2 }} />
-            <Typography
-              variant="body1"
-              sx={{
-                maxWidth: '800px',
-                margin: '0 auto',
-                fontSize: isMobile ? '1rem' : '1.1rem',
-                lineHeight: 1.6,
-              }}
-            >
-              I’m driven by the desire to create intuitive interfaces and problem-solving through
-              technology. I am always eager to learn new tools, techniques, and frameworks to stay
-              ahead of the curve. With a growth mindset, I look forward to continuing my journey in
-              frontend development and contributing to innovative projects.
-            </Typography>
-          </motion.div>
-
-          <motion.div variants={itemVariants}>
-            <Box
-              sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap' }}
-            >
-              <Button
-                variant="contained"
-                color="primary"
-                href={resume}
-                download="Bipin_Prajapati_Resume.pdf"
-                size="large"
-                startIcon={<Email />}
-                sx={{
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: 2,
-                  boxShadow: theme.shadows[4],
-                  '&:hover': {
-                    boxShadow: theme.shadows[8],
-                  },
-                }}
-              >
-                Download Resume
-              </Button>
-              <Button
-                variant="outlined"
-                color="secondary"
-                component={Link}
-                to="/contact"
-                size="large"
-                sx={{
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: 2,
+                px: 5,
+                py: 1.8,
+                borderRadius: 8,
+                fontSize: '1.1rem',
+                fontWeight: 700,
+                borderWidth: 2,
+                borderColor: theme.palette.primary.main,
+                color: theme.palette.primary.main,
+                '&:hover': {
                   borderWidth: 2,
+                  transform: 'translateY(-3px)',
+                  background: `${theme.palette.primary.main}10`,
+                },
+                transition: 'all 0.3s ease',
+              }}
+            >
+              Contact Me
+            </Button>
+          </Stack>
+        </motion.div>
+
+        {/* Socials */}
+        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
+          <Stack direction="row" sx={{ gap: 2 }}>
+            {[
+              { icon: <GitHub />, link: 'https://github.com/Bipin799/' },
+              { icon: <LinkedIn />, link: 'https://www.linkedin.com/in/bipin-prajapati-79au' },
+              { icon: <Twitter />, link: 'https://x.com/BipinPra710' },
+            ].map((social, i) => (
+              <IconButton
+                key={i}
+                href={social.link}
+                target="_blank"
+                sx={{
+                  bgcolor: 'action.hover',
+                  color: 'text.primary',
+                  p: 2,
                   '&:hover': {
-                    borderWidth: 2,
+                    bgcolor: 'primary.main',
+                    color: 'common.white',
+                    transform: 'translateY(-5px) scale(1.1)',
+                    borderColor: 'transparent',
+                    boxShadow: `0 10px 25px -5px ${theme.palette.primary.main}80`,
+                    '&::before': {
+                      opacity: 1,
+                    },
                   },
+                  '& svg': {
+                    position: 'relative',
+                    zIndex: 1,
+                    fontSize: '1.8rem',
+                  },
+                  transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                 }}
               >
-                Contact Me
-              </Button>
-            </Box>
-          </motion.div>
+                {social.icon}
+              </IconButton>
+            ))}
+          </Stack>
+        </motion.div>
+      </Stack>
 
-          <motion.div variants={itemVariants}>
-            <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
-              <a href="https://github.com/Bipin799/" target="_blank" rel="noreferrer">
-                <IconButton>
-                  <GitHub fontSize="large" />
-                </IconButton>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/bipin-prajapati-79au"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <IconButton>
-                  <LinkedIn fontSize="large" />
-                </IconButton>
-              </a>
-              <a
-                href="https://x.com/BipinPra710?t=p8HvxLU0Tzj__-56j_H_Nw&s=08"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <IconButton>
-                  <Twitter fontSize="large" />
-                </IconButton>
-              </a>
-            </Box>
-          </motion.div>
-        </Paper>
-      </motion.div>
-
-      <Box sx={{ mb: 8 }}>
-        <Typography variant="h4" align="center" sx={{ mb: 4, fontWeight: 700 }}>
-          My Skills
-        </Typography>
-        <Grid container spacing={3}>
-          {skills.map((skill, index) => (
-            <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Paper elevation={3} sx={{ p: 3, borderRadius: 3, height: '100%' }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                      {skill.name}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {skill.level}%
-                    </Typography>
-                  </Box>
-                  <Box
-                    sx={{
-                      height: 8,
-                      bgcolor: 'divider',
-                      borderRadius: 4,
-                      overflow: 'hidden',
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        height: '100%',
-                        bgcolor: 'primary.main',
-                        width: `${skill.level}%`,
-                      }}
-                    />
-                  </Box>
-                </Paper>
-              </motion.div>
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
-
-      <Box sx={{ mb: 8 }}>
-        <Typography variant="h4" align="center" sx={{ mb: 4, fontWeight: 700 }}>
+      {/* ----------------- SERVICES SECTION ----------------- */}
+      <Box sx={{ mb: 12 }}>
+        <Typography variant="h3" align="center" sx={{ mb: 8, fontWeight: 800 }}>
           What I Do
         </Typography>
         <Grid container spacing={4}>
           {services.map((service, index) => (
             <Grid size={{ xs: 12, md: 4 }} key={index}>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                style={{ height: '100%' }}
               >
-                <Paper
-                  elevation={3}
+                <Stack
+                  direction="column"
                   sx={{
-                    p: 4,
-                    borderRadius: 3,
+                    alignItems: 'center',
+                    ...glassStyles,
+                    p: 5,
                     height: '100%',
-                    transition: 'transform 0.3s, box-shadow 0.3s',
+                    textAlign: 'center',
+                    transition: 'all 0.4s ease',
                     '&:hover': {
-                      transform: 'translateY(-5px)',
-                      boxShadow: theme.shadows[8],
+                      transform: 'translateY(-10px)',
+                      borderColor: 'primary.main',
+                      boxShadow:
+                        theme.palette.mode === 'dark'
+                          ? `0 15px 35px -10px rgba(0,0,0,0.8)`
+                          : `0 15px 35px -10px ${theme.palette.primary.main}40`,
+                    },
+                    '&:hover .icon-box': {
+                      transform: 'scale(1.1) rotate(5deg)',
+                      background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+                      color: 'common.white',
                     },
                   }}
                 >
-                  <Box
+                  <Stack
+                    className="icon-box"
                     sx={{
-                      display: 'flex',
+                      alignItems: 'center',
                       justifyContent: 'center',
-                      mb: 3,
+                      width: 80,
+                      height: 80,
+                      mb: 4,
+                      borderRadius: '24px',
                       color: 'primary.main',
+                      bgcolor:
+                        theme.palette.mode === 'dark'
+                          ? 'rgba(255,255,255,0.05)'
+                          : 'rgba(0,0,0,0.03)',
+                      transition: 'all 0.4s ease',
                     }}
                   >
                     {service.icon}
-                  </Box>
-                  <Typography variant="h6" align="center" sx={{ mb: 2, fontWeight: 600 }}>
+                  </Stack>
+                  <Typography variant="h5" sx={{ mb: 2, fontWeight: 700 }}>
                     {service.title}
                   </Typography>
-                  <Typography variant="body1" align="center" color="text.secondary">
+                  <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7 }}>
                     {service.description}
                   </Typography>
-                </Paper>
+                </Stack>
               </motion.div>
             </Grid>
           ))}
         </Grid>
       </Box>
 
-      <Box sx={{ mb: 8 }}>
-        <Typography variant="h4" align="center" sx={{ mb: 4, fontWeight: 700 }}>
-          Recent Experience
-        </Typography>
-        <Paper elevation={3} sx={{ p: 4, borderRadius: 3 }}>
-          <Grid container spacing={4}>
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
-                React JS Intern @ IT Idol Technologies - Valsad
-              </Typography>
-              <Chip label="Jun 2025 - Apr 2025" size="small" sx={{ mb: 2 }} />
-              <Typography variant="body1" sx={{ mb: 2 }}>
-                During my internship at IT Idol Technologies,I gained hands-on experience with
-                React.js, working on building dynamic and responsive web applications. I
-                collaborated closely with senior developers to implement best practices and improve
-                code quality. I learned to work with React hooks, state management, and routing.
-                Additionally, I developed UI components using Material UI and integrated them into
-                the app. I was also involved in debugging and optimizing existing code for better
-                performance. Throughout the internship, I received valuable feedback on my work and
-                continuously improved my skills in front-end development.
-              </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                <Chip label="React" size="small" />
-                <Chip label="TypeScript" size="small" />
-                <Chip label="Redux Toolkit" size="small" />
-                <Chip label="Material-UI" size="small" />
-              </Box>
-            </Grid>
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
-                MERN Stack Trainee @ Websycode IT Consulting & Service - Ankleshwar
-              </Typography>
-              <Chip label="Apr 2024 - May 2024" size="small" sx={{ mb: 2 }} />
-              <Typography variant="body1" sx={{ mb: 2 }}>
-                As a MERN Stack Trainee, I gained hands-on experience in React, Node.js, Express,
-                and basic MySQL databases. I worked on building full-stack applications,
-                collaborating with teams, and learning best practices for both front-end and
-                back-end development.
-              </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                <Chip label="React" size="small" />
-                <Chip label="JavaScript" size="small" />
-                <Chip label="CSS-in-JS" size="small" />
-                <Chip label="REST APIs" size="small" />
-              </Box>
-            </Grid>
-          </Grid>
-        </Paper>
-      </Box>
-
+      {/* ----------------- CTA SECTION ----------------- */}
       <Box sx={{ textAlign: 'center' }}>
-        <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
-          Interested in working together?
-        </Typography>
-        <Typography
-          variant="body1"
-          color="text.secondary"
-          sx={{ mb: 4, maxWidth: 600, mx: 'auto' }}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
         >
-          I'm currently available for freelance work and full-time positions. Let's discuss how I
-          can help bring your project to life.
-        </Typography>
-        <Button
-          variant="contained"
-          color="primary"
-          component={Link}
-          to="/contact"
-          size="large"
-          sx={{
-            px: 6,
-            py: 1.5,
-            borderRadius: 2,
-            fontSize: '1.1rem',
-            boxShadow: theme.shadows[4],
-            '&:hover': {
-              boxShadow: theme.shadows[8],
-            },
-          }}
-        >
-          Get In Touch
-        </Button>
+          <Box
+            sx={{
+              ...glassStyles,
+              p: { xs: 5, md: 10 },
+              position: 'relative',
+              overflow: 'hidden',
+              borderRadius: 8,
+            }}
+          >
+            <Box
+              sx={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                zIndex: 0,
+                background: `linear-gradient(45deg, ${theme.palette.primary.main}15, ${theme.palette.secondary.main}15)`,
+              }}
+            />
+            <Box sx={{ position: 'relative', zIndex: 1 }}>
+              <Typography variant="h2" sx={{ mb: 3, fontWeight: 800 }}>
+                Let's Build Something Amazing.
+              </Typography>
+              <Typography
+                variant="body1"
+                sx={{
+                  mb: 6,
+                  maxWidth: 600,
+                  mx: 'auto',
+                  fontSize: '1.2rem',
+                  color: 'text.secondary',
+                }}
+              >
+                I'm currently available for freelance work and full-time positions. Let's discuss
+                how I can help bring your project to life.
+              </Typography>
+              <Button
+                variant="contained"
+                component={Link}
+                to="/contact"
+                size="large"
+                sx={{
+                  px: 8,
+                  py: 2.5,
+                  borderRadius: 8,
+                  fontSize: '1.2rem',
+                  fontWeight: 800,
+                  background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
+                  boxShadow: `0 10px 25px -5px ${theme.palette.primary.main}80`,
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    boxShadow: `0 15px 35px -5px ${theme.palette.primary.main}99`,
+                  },
+                  transition: 'all 0.3s ease',
+                }}
+              >
+                Get In Touch Today
+              </Button>
+            </Box>
+          </Box>
+        </motion.div>
       </Box>
     </Container>
   );

@@ -4,7 +4,7 @@ import { PaletteOptions } from '@mui/material/styles';
 // projects-imports
 import { primary, secondary, info, success, warning, error, grey, common } from './colors';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 export const darkPalette: PaletteOptions = {
   mode: 'dark',
@@ -24,7 +24,7 @@ export const darkPalette: PaletteOptions = {
   background: {
     paper: grey[800],
     default: grey[900],
-    neutral: '#28323D',
+    neutral: grey[700],
   },
   action: {
     active: grey[500],

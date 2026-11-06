@@ -8,13 +8,17 @@ import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
+// projects-imports
+import { MainCard } from '../../../components/MainCard';
+
 const Settings = () => {
   return (
-    <Box sx={{ maxWidth: '600px' }}>
+    <MainCard sx={{ maxWidth: '600px', minHeight: '100vh', p: { xs: 2, md: 4 } }}>
       <Typography variant="h4" sx={{ mb: 3, fontWeight: 'bold' }}>
         Settings
       </Typography>
@@ -45,14 +49,14 @@ const Settings = () => {
 
           <Divider sx={{ my: 3 }} />
 
-          <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
             <Button variant="contained" color="primary">
               Save Changes
             </Button>
-          </Box>
+          </Stack>
         </Paper>
       </motion.div>
-    </Box>
+    </MainCard>
   );
 };
 

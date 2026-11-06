@@ -1,6 +1,6 @@
 import React from 'react';
 
-//------------------------------------------- UserDetails --------------------------------------------
+//--------------------- UserDetails ---------------------
 
 export function UserDetails() {
   return (

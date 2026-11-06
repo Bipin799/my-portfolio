@@ -10,6 +10,7 @@ import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
+import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -99,7 +100,7 @@ const Footer = () => {
               Frontend Developer specializing in React, JavaScript, and modern web technologies.
               Creating beautiful, responsive, and user-friendly web applications.
             </Typography>
-            <Box sx={{ display: 'flex', gap: 1 }}>
+            <Stack direction="row" sx={{ gap: 1 }}>
               {socialLinks.map((social, index) => (
                 <Tooltip key={index} title={social.label} arrow>
                   <motion.div whileHover={{ y: -2 }}>
@@ -113,7 +114,7 @@ const Footer = () => {
                         color: 'text.primary',
                         '&:hover': {
                           backgroundColor: social.color,
-                          color: '#fff',
+                          color: 'common.white',
                         },
                       }}
                     >
@@ -122,7 +123,7 @@ const Footer = () => {
                   </motion.div>
                 </Tooltip>
               ))}
-            </Box>
+            </Stack>
           </Grid>
 
           <Grid size={{ xs: 6, md: 2 }}>
@@ -191,9 +192,9 @@ const Footer = () => {
           </Grid>
         </Grid>
 
-        <Divider sx={{ my: 4, borderColor: 'rgba(255, 255, 255, 0.12)' }} />
+        <Divider sx={{ my: 4, borderColor: 'divider' }} />
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <Stack sx={{ alignItems: 'center', gap: 0.5 }}>
           <Typography variant="body2" align="center">
             © {currentYear} Bipin. All rights reserved.
           </Typography>
@@ -204,7 +205,7 @@ const Footer = () => {
           <Typography variant="caption" align="center" sx={{ display: 'block', mt: 1 }}>
             Version {import.meta.env.VITE_APP_VERSION || '1.0.0'}
           </Typography>
-        </Box>
+        </Stack>
       </Container>
     </Box>
   );

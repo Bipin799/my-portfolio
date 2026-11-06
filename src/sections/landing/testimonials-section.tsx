@@ -8,6 +8,7 @@ import Avatar from '@mui/material/Avatar';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
@@ -24,11 +25,11 @@ const reviews = [
   },
 ];
 
-//--------------------------------------- TestimonialsSection ----------------------------------------
+//--------------------- TestimonialsSection ---------------------
 
 export function TestimonialsSection() {
   return (
-    <Box sx={{ py: 12, backgroundColor: '#f9fafb' }}>
+    <Box sx={{ py: 12, bgcolor: 'background.default' }}>
       <Container maxWidth="md">
         <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 'bold', mb: 8 }}>
           Trusted by Leaders
@@ -46,8 +47,8 @@ export function TestimonialsSection() {
                   <Typography variant="body1" sx={{ fontStyle: 'italic', mb: 4 }}>
                     "{review.text}"
                   </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                    <Avatar sx={{ mr: 2 }}>{review.name.charAt(0)}</Avatar>
+                  <Stack direction="row" sx={{ alignItems: 'center', gap: 2 }}>
+                    <Avatar>{review.name.charAt(0)}</Avatar>
                     <Box>
                       <Typography variant="subtitle1" sx={{ fontWeight: 'bold' }}>
                         {review.name}
@@ -56,7 +57,7 @@ export function TestimonialsSection() {
                         {review.role}
                       </Typography>
                     </Box>
-                  </Box>
+                  </Stack>
                 </Paper>
               </motion.div>
             </Grid>

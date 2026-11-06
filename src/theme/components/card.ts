@@ -1,7 +1,7 @@
 // material-ui
 import { Theme, Components, alpha } from '@mui/material/styles';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 export default function card(theme: Theme): Components['MuiCard'] {
   return {
@@ -22,7 +22,7 @@ export default function card(theme: Theme): Components['MuiCard'] {
       {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         props: { variant: 'glass' as any },
-        style: ({ theme }) => ({
+        style: ({ theme }: { theme: any }) => ({
           backgroundColor: alpha(theme.palette.background.paper, 0.72),
           backdropFilter: 'blur(10px)',
           border: `1px solid ${alpha(theme.palette.grey[500], 0.16)}`,

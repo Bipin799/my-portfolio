@@ -1,6 +1,6 @@
 import React from 'react';
 
-//----------------------------------------- FeaturesSection ------------------------------------------
+//--------------------- FeaturesSection ---------------------
 
 export function FeaturesSection() {
   return (

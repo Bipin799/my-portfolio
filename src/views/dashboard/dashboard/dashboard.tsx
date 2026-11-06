@@ -11,6 +11,7 @@ import Chip from '@mui/material/Chip';
 import CircularProgress from '@mui/material/CircularProgress';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -21,6 +22,7 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
 // projects-imports
+import { MainCard } from '../../../components/MainCard';
 import { fetchOrders } from '../../../store/slices/order-slice';
 import { AppDispatch, RootState } from '../../../store/store';
 
@@ -42,7 +44,7 @@ const getStatusColor = (status: string) => {
 const MotionCard = motion(Card);
 const MotionTableRow = motion(TableRow);
 
-//-------------------------------------------- Dashboard ---------------------------------------------
+//--------------------- Dashboard ---------------------
 
 export function Dashboard() {
   const dispatch = useDispatch<AppDispatch>();
@@ -67,16 +69,24 @@ export function Dashboard() {
   };
 
   return (
-    <Box sx={{ flexGrow: 1, p: 4, backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
-      <Typography variant="h4" sx={{ mb: 4, fontWeight: 'bold', color: '#333' }}>
+    <MainCard
+      sx={{
+        flexGrow: 1,
+        p: { xs: 2, md: 4 },
+        bgcolor: 'background.default',
+        minHeight: '100vh',
+        borderRadius: 3,
+      }}
+    >
+      <Typography variant="h4" sx={{ mb: 4, fontWeight: 'bold', color: 'text.primary' }}>
         Order Dashboard
       </Typography>
 
       <Grid container spacing={3} sx={{ mb: 4 }}>
         {[
-          { title: 'Total Revenue', value: `$${totalRevenue.toFixed(2)}`, color: '#4caf50' },
-          { title: 'Active Orders', value: activeOrders, color: '#2196f3' },
-          { title: 'Completed Orders', value: completedOrders, color: '#9c27b0' },
+          { title: 'Total Revenue', value: `$${totalRevenue.toFixed(2)}`, color: 'success.main' },
+          { title: 'Active Orders', value: activeOrders, color: 'primary.main' },
+          { title: 'Completed Orders', value: completedOrders, color: 'secondary.main' },
         ].map((stat, index) => (
           <Grid size={{ xs: 12, sm: 4 }} key={stat.title}>
             <MotionCard
@@ -104,14 +114,14 @@ export function Dashboard() {
         ))}
       </Grid>
 
-      <Typography variant="h5" sx={{ mb: 3, fontWeight: '600', color: '#444' }}>
+      <Typography variant="h5" sx={{ mb: 3, fontWeight: '600', color: 'text.primary' }}>
         Recent Orders
       </Typography>
 
       {loading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+        <Stack direction="row" sx={{ justifyContent: 'center', p: 4 }}>
           <CircularProgress />
-        </Box>
+        </Stack>
       ) : error ? (
         <Typography color="error">{error}</Typography>
       ) : (
@@ -120,7 +130,7 @@ export function Dashboard() {
           sx={{ borderRadius: 3, boxShadow: '0 8px 24px rgba(0,0,0,0.05)' }}
         >
           <Table sx={{ minWidth: 650 }} aria-label="orders table">
-            <TableHead sx={{ backgroundColor: '#fafafa' }}>
+            <TableHead sx={{ bgcolor: 'background.paper' }}>
               <TableRow>
                 <TableCell sx={{ fontWeight: 'bold' }}>Order ID</TableCell>
                 <TableCell sx={{ fontWeight: 'bold' }}>Customer</TableCell>
@@ -142,7 +152,7 @@ export function Dashboard() {
                   transition={{ delay: 0.2 + index * 0.05, duration: 0.4 }}
                   sx={{
                     '&:last-child td, &:last-child th': { border: 0 },
-                    '&:hover': { backgroundColor: '#f9f9f9' },
+                    '&:hover': { bgcolor: 'action.hover' },
                   }}
                 >
                   <TableCell component="th" scope="row" sx={{ fontWeight: '500' }}>
@@ -173,7 +183,7 @@ export function Dashboard() {
           </Table>
         </TableContainer>
       )}
-    </Box>
+    </MainCard>
   );
 }
 

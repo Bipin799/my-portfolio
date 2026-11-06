@@ -33,11 +33,11 @@ const features = [
   },
 ];
 
-//----------------------------------------- FeaturesSection ------------------------------------------
+//--------------------- FeaturesSection ---------------------
 
 export function FeaturesSection() {
   return (
-    <Box sx={{ py: 12, backgroundColor: '#fff' }}>
+    <Box sx={{ py: 12, bgcolor: 'background.paper' }}>
       <Container maxWidth="lg">
         <Typography variant="h3" sx={{ textAlign: 'center', fontWeight: 'bold', mb: 8 }}>
           Why Choose Us?
@@ -62,7 +62,7 @@ export function FeaturesSection() {
                     '&:hover': { transform: 'translateY(-10px)' },
                   }}
                 >
-                  <Box sx={{ mb: 3 }}>{feat.icon}</Box>
+                  <Box sx={{ mb: 3, display: 'flex', justifyContent: 'center' }}>{feat.icon}</Box>
                   <Typography variant="h5" sx={{ fontWeight: 'bold', mb: 2 }}>
                     {feat.title}
                   </Typography>

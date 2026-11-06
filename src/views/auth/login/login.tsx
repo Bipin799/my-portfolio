@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -15,7 +16,7 @@ import Box from '@mui/material/Box';
 // projects-imports
 import { useAuth } from '../../../hooks/use-auth';
 
-//---------------------------------------------- Login -----------------------------------------------
+//--------------------- Login ---------------------
 
 export function Login() {
   const { login, loading, error, isAuthenticated } = useAuth();
@@ -36,13 +37,13 @@ export function Login() {
   };
 
   return (
-    <Box
+    <Stack
+      direction="column"
       sx={{
-        minHeight: '100vh',
-        display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        bgcolor: '#f4f6f8',
+        minHeight: '100vh',
+        bgcolor: 'background.default',
         p: 2,
       }}
     >
@@ -70,8 +71,8 @@ export function Login() {
           {error && (
             <Box
               sx={{
-                bgcolor: '#ffebee',
-                color: '#c62828',
+                bgcolor: 'error.light',
+                color: 'error.main',
                 p: 2,
                 borderRadius: 1,
                 mb: 3,
@@ -117,13 +118,19 @@ export function Login() {
 
           <Typography variant="body2" sx={{ textAlign: 'center', mt: 2 }}>
             Don't have an account?{' '}
-            <Link to="/register" style={{ color: '#1976d2', textDecoration: 'none' }}>
-              Create one
+            <Link to="/register" style={{ color: 'inherit', textDecoration: 'none' }}>
+              <Typography
+                component="span"
+                color="primary.main"
+                sx={{ '&:hover': { textDecoration: 'underline' } }}
+              >
+                Create one
+              </Typography>
             </Link>
           </Typography>
         </Paper>
       </motion.div>
-    </Box>
+    </Stack>
   );
 }
 

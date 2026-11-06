@@ -1,12 +1,12 @@
 // material-ui
 import { Theme, Components, alpha } from '@mui/material/styles';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 export default function drawer(_theme: Theme): Components['MuiDrawer'] {
   return {
     styleOverrides: {
-      paper: ({ theme }) => ({
+      paper: ({ theme }: { theme: any }) => ({
         borderRight: `1px dashed ${alpha(theme.palette.grey[500], 0.24)}`,
         backgroundColor: theme.palette.background.default,
         boxShadow: `2px 0 24px ${alpha(theme.palette.common.black, 0.04)}`,

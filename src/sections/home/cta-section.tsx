@@ -1,6 +1,6 @@
 import React from 'react';
 
-//-------------------------------------------- CtaSection --------------------------------------------
+//--------------------- CtaSection ---------------------
 
 export function CtaSection() {
   return (

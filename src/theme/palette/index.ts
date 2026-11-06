@@ -1,12 +1,9 @@
-// material-ui
-import { ColorSystemOptions } from '@mui/material/styles';
-
 // projects-imports
 import * as colors from './colors';
 import { darkPalette } from './dark';
 import { lightPalette } from './light';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 // Module augmentation for MUI theme
 declare module '@mui/material/styles' {
@@ -49,13 +46,33 @@ export const themeConfig = {
   },
 };
 
-export default function colorSchemes(): Record<'light' | 'dark', ColorSystemOptions> {
+export type ColorPreset = 'default' | 'purple' | 'cyan' | 'green' | 'orange' | 'red';
+
+export function getPrimaryColors(preset: ColorPreset) {
+  switch (preset) {
+    case 'purple':
+      return colors.secondary;
+    case 'cyan':
+      return colors.info;
+    case 'green':
+      return colors.success;
+    case 'orange':
+      return colors.warning;
+    case 'red':
+      return colors.error;
+    case 'default':
+    default:
+      return colors.primary;
+  }
+}
+
+export function getPalette(preset: ColorPreset = 'default', mode: 'light' | 'dark' = 'light') {
+  const dynamicPrimary = getPrimaryColors(preset);
+  const basePalette = mode === 'light' ? lightPalette : darkPalette;
+
   return {
-    light: {
-      palette: lightPalette,
-    },
-    dark: {
-      palette: darkPalette,
-    },
+    ...basePalette,
+    primary: dynamicPrimary,
+    mode,
   };
 }

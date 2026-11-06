@@ -1,7 +1,7 @@
 // material-ui
 import { Theme } from '@mui/material/styles';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 export default function filledInput(_theme: Theme) {
   return {

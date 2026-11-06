@@ -10,13 +10,13 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
-//-------------------------------------------- CtaSection --------------------------------------------
+//--------------------- CtaSection ---------------------
 
 export function CtaSection() {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{ py: 12, backgroundColor: '#1976d2', color: '#fff', textAlign: 'center' }}>
+    <Box sx={{ py: 12, bgcolor: 'primary.main', color: 'common.white', textAlign: 'center' }}>
       <Container maxWidth="md">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -33,13 +33,13 @@ export function CtaSection() {
             variant="contained"
             size="large"
             sx={{
-              backgroundColor: '#fff',
-              color: '#1976d2',
+              bgcolor: 'common.white',
+              color: 'primary.main',
               px: 6,
               py: 1.5,
               fontSize: '1.2rem',
               borderRadius: 8,
-              '&:hover': { backgroundColor: '#f0f0f0' },
+              '&:hover': { bgcolor: 'grey.100' },
             }}
             onClick={() => navigate('/register')}
           >

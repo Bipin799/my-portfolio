@@ -5,24 +5,26 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 // material-ui
+import { useTheme } from '@mui/material';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
-//------------------------------------------- HeroSection --------------------------------------------
+//--------------------- HeroSection ---------------------
 
 export function HeroSection() {
   const navigate = useNavigate();
+  const theme = useTheme();
 
   return (
-    <Box
+    <Stack
       sx={{
         minHeight: '90vh',
-        display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #f4f6f8 0%, #e3f2fd 100%)',
+        background: `linear-gradient(135deg, ${theme.palette.background.default} 0%, ${theme.palette.action.hover} 100%)`,
         textAlign: 'center',
         pt: 10,
       }}
@@ -33,7 +35,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <Typography variant="h2" sx={{ fontWeight: 'bold', color: '#1976d2', mb: 3 }}>
+          <Typography variant="h2" sx={{ fontWeight: 'bold', color: 'primary.main', mb: 3 }}>
             Build Faster. Scale Smarter.
           </Typography>
         </motion.div>
@@ -72,6 +74,6 @@ export function HeroSection() {
           </Button>
         </motion.div>
       </Container>
-    </Box>
+    </Stack>
   );
 }

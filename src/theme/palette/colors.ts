@@ -1,7 +1,7 @@
 // material-ui
 import type { CommonColors } from '@mui/material/styles';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 export type PaletteColorExtended = {
   lighter: string;
@@ -13,20 +13,20 @@ export type PaletteColorExtended = {
 };
 
 export const primary: PaletteColorExtended = {
-  lighter: '#D0ECFE',
-  light: '#73BAFB',
-  main: '#1877F2',
-  dark: '#0C44AE',
-  darker: '#042174',
+  lighter: '#C7D2FE',
+  light: '#818CF8',
+  main: '#4F46E5', // Indigo 600
+  dark: '#3730A3',
+  darker: '#312E81',
   contrastText: '#FFFFFF',
 };
 
 export const secondary: PaletteColorExtended = {
-  lighter: '#EFD6FF',
-  light: '#C684FF',
-  main: '#8E33FF',
-  dark: '#5119B7',
-  darker: '#27097A',
+  lighter: '#CCFBF1',
+  light: '#5EEAD4',
+  main: '#0D9488', // Teal 600
+  dark: '#0F766E',
+  darker: '#115E59',
   contrastText: '#FFFFFF',
 };
 
@@ -67,16 +67,16 @@ export const error: PaletteColorExtended = {
 };
 
 export const grey = {
-  '50': '#FCFDFD',
-  '100': '#F9FAFB',
-  '200': '#F4F6F8',
-  '300': '#DFE3E8',
-  '400': '#C4CDD5',
-  '500': '#919EAB',
-  '600': '#637381',
-  '700': '#454F5B',
-  '800': '#1C252E',
-  '900': '#141A21',
+  '50': '#F8FAFC',
+  '100': '#F1F5F9',
+  '200': '#E2E8F0',
+  '300': '#CBD5E1',
+  '400': '#94A3B8',
+  '500': '#64748B',
+  '600': '#475569',
+  '700': '#334155',
+  '800': '#1E293B',
+  '900': '#0F172A',
 };
 
 export const common: Pick<CommonColors, 'black' | 'white'> = {

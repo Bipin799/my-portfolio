@@ -1,6 +1,6 @@
 import React from 'react';
 
-//------------------------------------------- PublicRoute --------------------------------------------
+//--------------------- PublicRoute ---------------------
 
 export function PublicRoute() {
   return (

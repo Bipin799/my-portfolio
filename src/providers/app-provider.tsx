@@ -1,6 +1,6 @@
 import React from 'react';
 
-//------------------------------------------- AppProvider --------------------------------------------
+//--------------------- AppProvider ---------------------
 
 export function AppProvider() {
   return (

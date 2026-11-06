@@ -1,7 +1,7 @@
 // material-ui
 import { Theme, Components, alpha } from '@mui/material/styles';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 export default function textField(theme: Theme): Components['MuiTextField'] {
   return {

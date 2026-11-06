@@ -8,13 +8,17 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
+// projects-imports
+import { MainCard } from '../../../components/MainCard';
+
 const Profile = () => {
   return (
-    <Box sx={{ maxWidth: '800px', mx: 'auto' }}>
+    <MainCard sx={{ maxWidth: '800px', mx: 'auto', minHeight: '100vh', p: { xs: 2, md: 4 } }}>
       <motion.div
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -35,7 +39,7 @@ const Profile = () => {
               height: 100,
               mx: 'auto',
               mb: 2,
-              bgcolor: '#1976d2',
+              bgcolor: 'primary.main',
               fontSize: '2.5rem',
             }}
           >
@@ -73,12 +77,12 @@ const Profile = () => {
               />
             </Grid>
           </Grid>
-          <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 3 }}>
+          <Stack direction="row" sx={{ justifyContent: 'flex-end', mt: 3 }}>
             <Button variant="contained">Update Profile</Button>
-          </Box>
+          </Stack>
         </Paper>
       </motion.div>
-    </Box>
+    </MainCard>
   );
 };
 

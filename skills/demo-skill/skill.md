@@ -1,3 +1,0 @@
-# Skill
-
-Documentation for Skill.

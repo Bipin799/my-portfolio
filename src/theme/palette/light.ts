@@ -4,7 +4,7 @@ import { PaletteOptions } from '@mui/material/styles';
 // projects-imports
 import { primary, secondary, info, success, warning, error, grey, common } from './colors';
 
-// ----------------------------------------------------------------------
+// ---------------------
 
 export const lightPalette: PaletteOptions = {
   mode: 'light',

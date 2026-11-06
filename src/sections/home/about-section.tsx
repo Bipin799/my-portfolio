@@ -1,6 +1,6 @@
 import React from 'react';
 
-//------------------------------------------- AboutSection -------------------------------------------
+//--------------------- AboutSection ---------------------
 
 export function AboutSection() {
   return (

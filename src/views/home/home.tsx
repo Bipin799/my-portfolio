@@ -3,7 +3,7 @@ import React from 'react';
 // projects-imports
 import { useAuth } from '../../hooks/use-auth';
 
-//----------------------------------------------- Home -----------------------------------------------
+//--------------------- Home ---------------------
 
 export function Home() {
   const { isAuthenticated, performLogout } = useAuth();
