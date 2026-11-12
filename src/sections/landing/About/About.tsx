@@ -1,43 +1,28 @@
 import React from 'react';
 
 // third-party
+import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
-
-// material-ui
-import { useTheme, useMediaQuery } from '@mui/material';
-import Chip from '@mui/material/Chip';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { Theme } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-
-// assets
-import { School, Work, Code, DesignServices, Terminal } from '@mui/icons-material';
-
-const getGlassStyles = (theme: Theme) => ({
-  background: theme.palette.mode === 'dark' ? 'rgba(18, 18, 18, 0.4)' : 'rgba(255, 255, 255, 0.5)',
-  backdropFilter: 'blur(16px)',
-  WebkitBackdropFilter: 'blur(16px)',
-  border: `1px solid ${
-    theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.4)'
-  }`,
-  boxShadow: `0 8px 32px 0 ${
-    theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.3)' : 'rgba(31, 38, 135, 0.05)'
-  }`,
-  borderRadius: 4,
-});
+import {
+  Briefcase,
+  GraduationCap,
+  Code,
+  Terminal,
+  Layers,
+  Award,
+  Calendar,
+  Building,
+} from 'lucide-react';
 
 const skills = [
-  { name: 'React', icon: <Code /> },
-  { name: 'JavaScript', icon: <Code /> },
-  { name: 'TypeScript', icon: <Code /> },
-  { name: 'Material-UI', icon: <DesignServices /> },
-  { name: 'Redux', icon: <Terminal /> },
-  { name: 'Node.js', icon: <Terminal /> },
-  { name: 'HTML/CSS', icon: <DesignServices /> },
-  { name: 'Git', icon: <Terminal /> },
+  { name: 'React', icon: <Code className="w-4 h-4" /> },
+  { name: 'JavaScript', icon: <Code className="w-4 h-4" /> },
+  { name: 'TypeScript', icon: <Code className="w-4 h-4" /> },
+  { name: 'shadcn/ui', icon: <Layers className="w-4 h-4" /> },
+  { name: 'Tailwind CSS', icon: <Layers className="w-4 h-4" /> },
+  { name: 'Redux', icon: <Terminal className="w-4 h-4" /> },
+  { name: 'Node.js', icon: <Terminal className="w-4 h-4" /> },
+  { name: 'Git & GitHub', icon: <Terminal className="w-4 h-4" /> },
 ];
 
 const containerVariants = {
@@ -58,377 +43,216 @@ const experience = [
   {
     role: 'React JS Intern',
     company: 'IT Idol Technologies - Valsad',
-    period: 'Jun 2025 - Apr 2025',
+    period: 'Jun 2024 - Apr 2025',
     description:
-      'During my internship at IT Idol Technologies, I gained hands-on experience with React.js, working on building dynamic and responsive web applications. I collaborated closely with senior developers to implement best practices and improve code quality. I learned to work with React hooks, state management, and routing. Additionally, I developed UI components using Material UI and integrated them into the app. I was also involved in debugging and optimizing existing code for better performance. Throughout the internship, I received valuable feedback on my work and continuously improved my skills in front-end development.',
+      'Gained hands-on experience with React.js, building dynamic and responsive web applications. Implemented React hooks, state management with Redux, dynamic routing, and modular UI components. Collaborated with senior engineers on debugging, performance optimization, and clean architectural patterns.',
   },
   {
     role: 'MERN Stack Trainee',
     company: 'Websycode IT Consulting & Service - Ankleshwar',
     period: 'Apr 2024 - May 2024',
     description:
-      'As a MERN Stack Trainee, I gained hands-on experience in React, Node.js, Express, and basic MySQL databases. I worked on building full-stack applications, collaborating with teams, and learning best practices for both front-end and back-end development.',
+      'Hands-on experience in React, Node.js, Express, and SQL/NoSQL databases. Built full-stack applications with user authentication, RESTful APIs, and responsive layouts.',
   },
 ];
 
+const education = [
+  {
+    degree: 'B.Tech in Information Technology',
+    institution: 'PP Savani University, Surat',
+    period: '2021 - 2025',
+    description:
+      'Graduated with focus on Web Technologies, Software Engineering, and UI/UX. Explored responsive design, web performance, and scalable architectures.',
+  },
+  {
+    degree: 'HSC with Science Stream',
+    institution: 'Shaswat Academy, Ankleshwar',
+    period: '2019 - 2021',
+    description:
+      'Completed Higher Secondary Certificate in Science stream, establishing analytical thinking and technical foundations.',
+  },
+];
+
+const certifications = [
+  'Full stack web development - Infosys Springboard',
+  'Web development course - Coursera',
+  'Crash Course on Python - Coursera',
+];
+
 const About = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const glassStyles = getGlassStyles(theme);
-
   return (
-    <Container
-      maxWidth="lg"
-      sx={{
-        mt: { xs: 2, sm: 4 },
-        mb: 8,
-        px: { xs: 2, sm: 3 },
-      }}
-      component={motion.div}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-50px' }}
-      variants={containerVariants}
-    >
-      <Box
-        sx={{
-          ...glassStyles,
-          p: { xs: 3, sm: 8 },
-          borderRadius: 6,
-        }}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-50px' }}
+        variants={containerVariants}
+        className="glass-card rounded-3xl p-6 sm:p-10 md:p-14"
       >
-        <Box component={motion.div} variants={itemVariants} sx={{ mb: 10 }}>
-          <Typography
-            variant={isMobile ? 'h3' : 'h2'}
-            gutterBottom
-            sx={{
-              fontWeight: 800,
-              mb: 5,
-              background: `linear-gradient(45deg, ${theme.palette.primary.main} 30%, ${theme.palette.secondary.main} 90%)`,
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              textShadow: '0px 2px 10px rgba(0,0,0,0.1)',
-            }}
-          >
-            About Me
-          </Typography>
+        {/* Header & Bio Section */}
+        <motion.div variants={itemVariants} className="mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-8">
+            <span className="gradient-brand">About Me</span>
+          </h2>
 
-          <Grid container spacing={6}>
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="body1" sx={{ mb: 3, fontSize: '1.1rem', lineHeight: 1.8 }}>
-                I'm a frontend developer with 6 months of professional experience building web
-                applications. My journey began in college, where I discovered my passion for
-                creating intuitive digital experiences. Over the past few months, I've honed my
-                skills in React, JavaScript, and front-end technologies, working on live projects to
-                gain hands-on experience in building dynamic user interfaces. I'm eager to continue
-                learning and contributing to projects that make an impact.
-              </Typography>
-              <Typography variant="body1" sx={{ mb: 3, fontSize: '1.1rem', lineHeight: 1.8 }}>
-                I specialize in <strong>React</strong> ecosystem and modern JavaScript, with 6
-                months of hands-on experience in state management, performance optimization, and
-                component architecture. During this time, I have worked on building scalable web
-                applications, focusing on efficient state handling and delivering optimized
-                performance for smooth user experiences.
-              </Typography>
-            </Grid>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            <div className="space-y-4 text-muted-foreground text-base sm:text-lg leading-relaxed">
+              <p>
+                I'm a dedicated frontend engineer with hands-on professional experience building
+                modern web applications. My journey started in college, driven by curiosity for
+                crafting intuitive, beautiful, and accessible user interfaces.
+              </p>
+              <p>
+                I specialize in the{' '}
+                <span className="text-foreground font-semibold">React ecosystem</span>, TypeScript,
+                Tailwind CSS, and robust state management. I care deeply about clean code, component
+                modularity, and lightning-fast user experiences.
+              </p>
+            </div>
 
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="body1" sx={{ mb: 4, fontSize: '1.1rem', lineHeight: 1.8 }}>
-                Beyond coding, I actively contribute to <strong>open-source</strong> projects and
-                write technical articles to share knowledge with the developer community.
-              </Typography>
+            <div className="space-y-6">
+              <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+                Beyond day-to-day coding, I stay active in the developer ecosystem by building
+                open-source tools, exploring new frontend paradigms, and constantly refining my
+                craft.
+              </p>
 
-              <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 2, mt: 2 }}>
-                {skills.map((skill, index) => (
-                  <motion.div
-                    key={index}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Chip
-                      icon={skill.icon}
-                      label={skill.name}
-                      variant="outlined"
-                      sx={{
-                        px: 1,
-                        py: 2.5,
-                        borderRadius: 8,
-                        borderWidth: 2,
-                        fontSize: '1rem',
-                        fontWeight: 600,
-                        borderColor: 'primary.main',
-                        color: 'text.primary',
-                        bgcolor:
-                          theme.palette.mode === 'dark'
-                            ? 'rgba(0,0,0,0.2)'
-                            : 'rgba(255,255,255,0.4)',
-                        backdropFilter: 'blur(10px)',
-                        '& .MuiChip-icon': { color: 'primary.main' },
-                        '&:hover': {
-                          background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                          color: 'common.white',
-                          borderColor: 'transparent',
-                          boxShadow: `0 8px 20px -5px ${theme.palette.primary.main}`,
-                          '& .MuiChip-icon': { color: 'common.white' },
-                        },
-                        transition: 'all 0.3s ease',
-                      }}
-                    />
-                  </motion.div>
-                ))}
-              </Stack>
-            </Grid>
-          </Grid>
-        </Box>
+              <div>
+                <h4 className="text-sm font-semibold tracking-wider uppercase text-foreground mb-3">
+                  Core Technologies
+                </h4>
+                <div className="flex flex-wrap gap-2.5">
+                  {skills.map((skill, index) => (
+                    <motion.div
+                      key={index}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <Badge
+                        variant="glass"
+                        className="gap-2 px-3.5 py-1.5 rounded-full border-primary/30 text-sm font-medium hover:bg-primary hover:text-white transition-all cursor-default"
+                      >
+                        <span className="text-primary group-hover:text-white">{skill.icon}</span>
+                        {skill.name}
+                      </Badge>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
-        <Box component={motion.div} variants={itemVariants} sx={{ mb: 10 }}>
-          <Stack direction="row" sx={{ alignItems: 'center', gap: 2, mb: 6 }}>
-            <Work sx={{ fontSize: 40, color: 'primary.main' }} />
-            <Typography
-              variant="h3"
-              sx={{
-                fontWeight: 800,
-              }}
-            >
-              Professional Experience
-            </Typography>
-          </Stack>
+        {/* Experience Section */}
+        <motion.div variants={itemVariants} className="mb-16">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="p-3 rounded-2xl bg-primary/10 text-primary">
+              <Briefcase className="w-6 h-6" />
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold font-heading">Professional Experience</h3>
+          </div>
 
-          <Box sx={{ position: 'relative', ml: { xs: 2, md: 4 } }}>
-            {/* Vertical Line */}
-            <Box
-              sx={{
-                position: 'absolute',
-                left: 0,
-                top: 10,
-                bottom: 0,
-                width: 4,
-                background: `linear-gradient(to bottom, ${theme.palette.primary.main}, transparent)`,
-                borderRadius: 4,
-              }}
-            />
+          <div className="relative pl-6 sm:pl-8 border-l-2 border-primary/30 ml-4 space-y-8">
             {experience.map((exp, index) => (
-              <Box
+              <motion.div
                 key={index}
-                sx={{
-                  position: 'relative',
-                  pl: 5,
-                  pb: 6,
-                }}
+                whileHover={{ x: 6 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                className="relative"
               >
                 {/* Timeline Dot */}
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    left: -8,
-                    top: 10,
-                    width: 20,
-                    height: 20,
-                    borderRadius: '50%',
-                    background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                    boxShadow: `0 0 10px ${theme.palette.primary.main}`,
-                    zIndex: 1,
-                  }}
-                />
-                <motion.div whileHover={{ x: 10 }} transition={{ type: 'spring', stiffness: 300 }}>
-                  <Box
-                    sx={{
-                      ...glassStyles,
-                      p: 4,
-                      position: 'relative',
-                      overflow: 'hidden',
-                      '&:hover': {
-                        borderColor: 'primary.main',
-                        boxShadow: `0 10px 30px -10px ${theme.palette.primary.main}`,
-                      },
-                      transition: 'all 0.3s ease',
-                    }}
-                  >
-                    <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, color: 'primary.main' }}>
+                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-primary border-4 border-background shadow-md shadow-primary/50" />
+
+                <div className="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 border border-border/70">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                    <h4 className="text-lg sm:text-xl font-bold font-heading text-primary">
                       {exp.role}
-                    </Typography>
-                    <Typography
-                      variant="subtitle1"
-                      sx={{ fontWeight: 600, mb: 2, color: 'text.secondary' }}
-                    >
-                      {exp.company} • {exp.period}
-                    </Typography>
-                    <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
-                      {exp.description}
-                    </Typography>
-                  </Box>
-                </motion.div>
-              </Box>
+                    </h4>
+                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-muted-foreground bg-muted/60 px-3 py-1 rounded-full w-fit">
+                      <Calendar className="w-3.5 h-3.5" />
+                      {exp.period}
+                    </span>
+                  </div>
+
+                  <p className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-1.5">
+                    <Building className="w-4 h-4 text-primary/70" />
+                    {exp.company}
+                  </p>
+
+                  <p className="text-muted-foreground text-sm leading-relaxed">{exp.description}</p>
+                </div>
+              </motion.div>
             ))}
-          </Box>
-        </Box>
+          </div>
+        </motion.div>
 
-        <Box component={motion.div} variants={itemVariants}>
-          <Stack direction="row" sx={{ alignItems: 'center', gap: 2, mb: 6 }}>
-            <School sx={{ fontSize: 40, color: 'secondary.main' }} />
-            <Typography
-              variant="h3"
-              sx={{
-                fontWeight: 800,
-              }}
-            >
-              Education
-            </Typography>
-          </Stack>
+        {/* Education & Certifications */}
+        <motion.div variants={itemVariants}>
+          <div className="flex items-center gap-3 mb-8">
+            <div className="p-3 rounded-2xl bg-secondary/10 text-secondary">
+              <GraduationCap className="w-6 h-6" />
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold font-heading">
+              Education &amp; Credentials
+            </h3>
+          </div>
 
-          <Box sx={{ position: 'relative', ml: { xs: 2, md: 4 } }}>
-            {/* Vertical Line */}
-            <Box
-              sx={{
-                position: 'absolute',
-                left: 0,
-                top: 10,
-                bottom: 0,
-                width: 4,
-                background: `linear-gradient(to bottom, ${theme.palette.secondary.main}, transparent)`,
-                borderRadius: 4,
-              }}
-            />
+          <div className="relative pl-6 sm:pl-8 border-l-2 border-secondary/30 ml-4 space-y-8">
+            {education.map((edu, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ x: 6 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                className="relative"
+              >
+                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-secondary border-4 border-background shadow-md shadow-secondary/50" />
 
-            <Box sx={{ position: 'relative', pl: 5, pb: 6 }}>
-              {/* Timeline Dot */}
-              <Box
-                sx={{
-                  position: 'absolute',
-                  left: -8,
-                  top: 10,
-                  width: 20,
-                  height: 20,
-                  borderRadius: '50%',
-                  bgcolor: 'secondary.main',
-                  boxShadow: `0 0 10px ${theme.palette.secondary.main}`,
-                  zIndex: 1,
-                }}
-              />
-              <motion.div whileHover={{ x: 10 }} transition={{ type: 'spring', stiffness: 300 }}>
-                <Box
-                  sx={{
-                    ...glassStyles,
-                    p: 4,
-                    '&:hover': {
-                      borderColor: 'secondary.main',
-                      boxShadow: `0 10px 30px -10px ${theme.palette.secondary.main}`,
-                    },
-                    transition: 'all 0.3s ease',
-                  }}
-                >
-                  <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, color: 'secondary.main' }}>
-                    B.Tech in Information Technology
-                  </Typography>
-                  <Typography
-                    variant="subtitle1"
-                    sx={{ fontWeight: 600, mb: 2, color: 'text.secondary' }}
-                  >
-                    PP Savani University, Surat • 2021-2025
-                  </Typography>
-                  <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
-                    Graduated with a focus on Web Technologies and Human-Computer Interaction.
-                    Developed a deep understanding of front-end and back-end web development,
-                    including React, Node.js, and databases. Explored design principles for creating
-                    intuitive UI/UX.
-                  </Typography>
-                </Box>
+                <div className="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 border border-border/70">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                    <h4 className="text-lg sm:text-xl font-bold font-heading text-secondary">
+                      {edu.degree}
+                    </h4>
+                    <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-muted-foreground bg-muted/60 px-3 py-1 rounded-full w-fit">
+                      <Calendar className="w-3.5 h-3.5" />
+                      {edu.period}
+                    </span>
+                  </div>
+
+                  <p className="text-sm font-medium text-muted-foreground mb-3">
+                    {edu.institution}
+                  </p>
+
+                  <p className="text-muted-foreground text-sm leading-relaxed">{edu.description}</p>
+                </div>
               </motion.div>
-            </Box>
+            ))}
 
-            <Box sx={{ position: 'relative', pl: 5, pb: 6 }}>
-              <Box
-                sx={{
-                  position: 'absolute',
-                  left: -8,
-                  top: 10,
-                  width: 20,
-                  height: 20,
-                  borderRadius: '50%',
-                  bgcolor: 'secondary.main',
-                  boxShadow: `0 0 10px ${theme.palette.secondary.main}`,
-                  zIndex: 1,
-                }}
-              />
-              <motion.div whileHover={{ x: 10 }} transition={{ type: 'spring', stiffness: 300 }}>
-                <Box
-                  sx={{
-                    ...glassStyles,
-                    p: 4,
-                    '&:hover': {
-                      borderColor: 'secondary.main',
-                      boxShadow: `0 10px 30px -10px ${theme.palette.secondary.main}`,
-                    },
-                    transition: 'all 0.3s ease',
-                  }}
-                >
-                  <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, color: 'secondary.main' }}>
-                    HSC with Science Stream
-                  </Typography>
-                  <Typography
-                    variant="subtitle1"
-                    sx={{ fontWeight: 600, mb: 2, color: 'text.secondary' }}
-                  >
-                    Shaswat Academy, Ankleshwar • 2019-2021
-                  </Typography>
-                  <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
-                    Completed Higher Secondary Certificate in Science stream, laying a strong
-                    foundation for analytical skills and technology interest.
-                  </Typography>
-                </Box>
-              </motion.div>
-            </Box>
+            {/* Certifications Block */}
+            <div className="relative pt-2">
+              <div className="absolute -left-[31px] sm:-left-[39px] top-3.5 w-4 h-4 rounded-full bg-secondary border-4 border-background shadow-md shadow-secondary/50" />
 
-            <Box sx={{ position: 'relative', pl: 5 }}>
-              <Box
-                sx={{
-                  position: 'absolute',
-                  left: -8,
-                  top: 10,
-                  width: 20,
-                  height: 20,
-                  borderRadius: '50%',
-                  bgcolor: 'secondary.main',
-                  boxShadow: `0 0 10px ${theme.palette.secondary.main}`,
-                  zIndex: 1,
-                }}
-              />
-              <motion.div whileHover={{ x: 10 }} transition={{ type: 'spring', stiffness: 300 }}>
-                <Box
-                  sx={{
-                    ...glassStyles,
-                    p: 4,
-                    '&:hover': {
-                      borderColor: 'secondary.main',
-                      boxShadow: `0 10px 30px -10px ${theme.palette.secondary.main}`,
-                    },
-                    transition: 'all 0.3s ease',
-                  }}
-                >
-                  <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, color: 'secondary.main' }}>
-                    Certifications
-                  </Typography>
-                  <Stack direction="column" sx={{ gap: 1, mt: 2 }}>
-                    <Chip
-                      label="Full stack web development - Infosys Springboard"
-                      sx={{ alignSelf: 'flex-start', p: 1, fontWeight: 600 }}
-                    />
-                    <Chip
-                      label="Web development course - Coursera"
-                      sx={{ alignSelf: 'flex-start', p: 1, fontWeight: 600 }}
-                    />
-                    <Chip
-                      label="Crash Course on Python - Coursera"
-                      sx={{ alignSelf: 'flex-start', p: 1, fontWeight: 600 }}
-                    />
-                  </Stack>
-                </Box>
-              </motion.div>
-            </Box>
-          </Box>
-        </Box>
-      </Box>
-    </Container>
+              <div className="glass-card rounded-2xl p-6 sm:p-7 border border-border/70">
+                <div className="flex items-center gap-2 mb-4">
+                  <Award className="w-5 h-5 text-secondary" />
+                  <h4 className="text-lg font-bold font-heading">Certifications</h4>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  {certifications.map((cert, index) => (
+                    <Badge
+                      key={index}
+                      variant="outline"
+                      className="px-3.5 py-1.5 rounded-xl border-secondary/30 bg-secondary/5 text-xs sm:text-sm font-medium text-foreground"
+                    >
+                      {cert}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    </div>
   );
 };
 

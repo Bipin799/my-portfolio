@@ -1,333 +1,204 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 // third-party
+import { Badge } from '@/components/ui/badge';
+import { cn } from 'cn';
 import { motion, AnimatePresence } from 'framer-motion';
-
-// material-ui
-import { useTheme, useMediaQuery } from '@mui/material';
-import Avatar from '@mui/material/Avatar';
-import Chip from '@mui/material/Chip';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Stack from '@mui/material/Stack';
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
-import Typography from '@mui/material/Typography';
-import { Theme } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-
-// assets
 import {
+  Wrench,
   Code,
-  Build,
   Settings,
-  Language,
-  DataObject,
-  Storage,
-  DesignServices,
   Terminal,
-} from '@mui/icons-material';
-const skillsData = [
+  Layers,
+  Palette,
+  GitBranch,
+  Server,
+  FileCode,
+} from 'lucide-react';
+
+interface SkillItem {
+  name: string;
+  level: number;
+  category: 'languages' | 'frameworks' | 'tools';
+  description: string;
+  icon: React.ReactNode;
+}
+
+const skillsData: SkillItem[] = [
   {
     name: 'React',
     level: 90,
     category: 'frameworks',
-    description: 'Building scalable UI components.',
-    icon: <Settings />,
+    description: 'Building modular, performant, and reactive UI component architectures.',
+    icon: <Code className="w-5 h-5" />,
   },
   {
     name: 'TypeScript',
     level: 85,
     category: 'languages',
-    description: 'Static typing for robust code.',
-    icon: <Code />,
+    description: 'Strong static typing, interfaces, and scalable codebases.',
+    icon: <FileCode className="w-5 h-5" />,
   },
   {
-    name: 'JavaScript',
+    name: 'JavaScript (ES6+)',
     level: 95,
     category: 'languages',
-    description: 'Core web programming.',
-    icon: <Code />,
+    description: 'Modern asynchronous programming, DOM APIs, and functional patterns.',
+    icon: <Code className="w-5 h-5" />,
   },
   {
-    name: 'HTML & CSS',
+    name: 'Tailwind CSS & shadcn',
+    level: 92,
+    category: 'frameworks',
+    description: 'Utility-first styling, design token systems, and accessible primitives.',
+    icon: <Palette className="w-5 h-5" />,
+  },
+  {
+    name: 'HTML5 & CSS3',
     level: 95,
     category: 'languages',
-    description: 'Semantic markup and styling.',
-    icon: <Code />,
+    description: 'Semantic markup, modern layouts (Grid/Flexbox), and responsive UX.',
+    icon: <Layers className="w-5 h-5" />,
   },
   {
-    name: 'Node.js',
+    name: 'Node.js & Express',
     level: 70,
     category: 'frameworks',
-    description: 'Backend Javascript runtime.',
-    icon: <Settings />,
+    description: 'RESTful API endpoints, server-side logic, and middleware integrations.',
+    icon: <Server className="w-5 h-5" />,
   },
   {
-    name: 'Material UI',
+    name: 'Redux Toolkit',
     level: 85,
-    category: 'frameworks',
-    description: 'UI component library.',
-    icon: <DesignServices />,
+    category: 'tools',
+    description: 'Centralized global state, slices, and asynchronous thunks.',
+    icon: <Settings className="w-5 h-5" />,
   },
   {
     name: 'Git & GitHub',
-    level: 85,
+    level: 88,
     category: 'tools',
-    description: 'Version control systems.',
-    icon: <Terminal />,
+    description: 'Version control workflows, branching strategies, and collaboration.',
+    icon: <GitBranch className="w-5 h-5" />,
   },
 ];
 
-const getGlassStyles = (theme: Theme) => ({
-  background: theme.palette.mode === 'dark' ? 'rgba(18, 18, 18, 0.4)' : 'rgba(255, 255, 255, 0.5)',
-  backdropFilter: 'blur(16px)',
-  WebkitBackdropFilter: 'blur(16px)',
-  border: `1px solid ${
-    theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.4)'
-  }`,
-  boxShadow: `0 8px 32px 0 ${
-    theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.3)' : 'rgba(31, 38, 135, 0.05)'
-  }`,
-  borderRadius: 4,
-});
+const categories = [
+  { id: 'all', label: 'All Skills', icon: <Wrench className="w-4 h-4" /> },
+  { id: 'languages', label: 'Languages', icon: <Code className="w-4 h-4" /> },
+  { id: 'frameworks', label: 'Frameworks & UI', icon: <Layers className="w-4 h-4" /> },
+  { id: 'tools', label: 'Tools & State', icon: <Terminal className="w-4 h-4" /> },
+];
 
-const SkillCard = ({ skill, theme, index }: { skill: any; theme: Theme; index: number }) => {
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.8 }}
-      transition={{ duration: 0.3, delay: index * 0.05 }}
-      whileHover={{ y: -8, scale: 1.02 }}
-    >
-      <Stack
-        direction="column"
-        sx={{
-          ...getGlassStyles(theme),
-          p: 4,
-          height: '100%',
-          position: 'relative',
-          overflow: 'hidden',
-          transition: 'all 0.3s ease',
-          '&:hover': {
-            borderColor: 'primary.main',
-            boxShadow: `0 12px 28px -6px ${theme.palette.primary.main}`,
-          },
-          '&:hover .skill-icon': {
-            transform: 'scale(1.1) rotate(5deg)',
-            background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-            color: 'common.white',
-          },
-        }}
-      >
-        <Stack direction="row" sx={{ alignItems: 'center', gap: 2, mb: 2 }}>
-          <Avatar
-            className="skill-icon"
-            sx={{
-              bgcolor:
-                theme.palette.mode === 'dark'
-                  ? 'rgba(255,255,255,0.05)'
-                  : 'rgba(25, 118, 210, 0.08)',
-              color: 'primary.main',
-              width: 50,
-              height: 50,
-              transition: 'all 0.4s ease',
-            }}
-          >
-            {skill.icon}
-          </Avatar>
-          <Box>
-            <Typography variant="h6" sx={{ fontWeight: 800 }}>
-              {skill.name}
-            </Typography>
-            <Chip
-              label={skill.category}
-              size="small"
-              sx={{
-                mt: 0.5,
-                textTransform: 'capitalize',
-                bgcolor:
-                  theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
-                fontWeight: 600,
-                fontSize: '0.7rem',
-              }}
-            />
-          </Box>
-        </Stack>
+export const Skills = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
-        <Typography
-          variant="body2"
-          sx={{ mb: 3, color: 'text.secondary', flexGrow: 1, lineHeight: 1.6 }}
-        >
-          {skill.description}
-        </Typography>
-
-        <Box sx={{ mt: 'auto' }}>
-          <Stack direction="row" sx={{ justifyContent: 'space-between', mb: 1 }}>
-            <Typography variant="body2" sx={{ fontWeight: 700 }}>
-              Proficiency
-            </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 800, color: 'primary.main' }}>
-              {skill.level}%
-            </Typography>
-          </Stack>
-          <Box
-            sx={{
-              height: 8,
-              bgcolor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
-              borderRadius: 4,
-              overflow: 'hidden',
-            }}
-          >
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: `${skill.level}%` }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.2 + index * 0.1, ease: 'easeOut' }}
-              style={{
-                height: '100%',
-                background: `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                borderRadius: 4,
-              }}
-            />
-          </Box>
-        </Box>
-      </Stack>
-    </motion.div>
-  );
-};
-
-const Skills = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const [tabValue, setTabValue] = useState('all');
-  const [filteredSkills, setFilteredSkills] = useState(skillsData);
-  const glassStyles = getGlassStyles(theme);
-
-  useEffect(() => {
-    if (tabValue === 'all') {
-      setFilteredSkills(skillsData);
-    } else {
-      setFilteredSkills(skillsData.filter((skill) => skill.category === tabValue));
-    }
-  }, [tabValue]);
-
-  const categories = [
-    { id: 'all', label: 'All Skills', icon: <Build /> },
-    { id: 'languages', label: 'Languages', icon: <Code /> },
-    { id: 'frameworks', label: 'Frameworks', icon: <Settings /> },
-    { id: 'tools', label: 'Tools', icon: <Terminal /> },
-  ];
+  const filteredSkills =
+    selectedCategory === 'all'
+      ? skillsData
+      : skillsData.filter((s) => s.category === selectedCategory);
 
   return (
-    <Container maxWidth="lg" sx={{ mt: { xs: 2, md: 4 }, mb: 8 }}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
+        className="glass-card rounded-3xl p-6 sm:p-10 md:p-14"
       >
-        <Box
-          sx={{
-            ...glassStyles,
-            p: { xs: 3, md: 6 },
-            borderRadius: 6,
-          }}
-        >
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography
-              variant="h2"
-              gutterBottom
-              sx={{
-                fontWeight: 800,
-                background: `linear-gradient(45deg, ${theme.palette.primary.main} 30%, ${theme.palette.secondary.main} 90%)`,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                textShadow: '0px 2px 10px rgba(0,0,0,0.1)',
-              }}
-            >
-              My Skills
-            </Typography>
-            <Typography
-              variant="body1"
-              sx={{
-                maxWidth: 700,
-                mx: 'auto',
-                fontSize: '1.2rem',
-                lineHeight: 1.8,
-                color: 'text.secondary',
-              }}
-            >
-              A comprehensive overview of my technical skills and proficiency levels across various
-              technologies.
-            </Typography>
-          </Box>
+        {/* Section Heading */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+            <span className="gradient-brand">Technical Expertise</span>
+          </h2>
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
+            A comprehensive breakdown of technical proficiencies across frontend engineering, modern
+            styling, and full-stack development.
+          </p>
+        </div>
 
-          <Stack direction="row" sx={{ justifyContent: 'center', mb: 6 }}>
-            <Tabs
-              value={tabValue}
-              onChange={(e, newValue) => setTabValue(newValue)}
-              variant={isMobile ? 'scrollable' : 'standard'}
-              scrollButtons="auto"
-              allowScrollButtonsMobile
-              sx={{
-                bgcolor:
-                  theme.palette.mode === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.4)',
-                borderRadius: 8,
-                p: 0.5,
-                '& .MuiTabs-indicator': {
-                  height: '100%',
-                  borderRadius: 8,
-                  zIndex: 0,
-                  bgcolor:
-                    theme.palette.mode === 'dark'
-                      ? 'rgba(255,255,255,0.1)'
-                      : 'rgba(255,255,255,0.8)',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                },
-                '& .MuiTab-root': {
-                  zIndex: 1,
-                  minHeight: 48,
-                  textTransform: 'none',
-                  fontWeight: 700,
-                  fontSize: '1rem',
-                  borderRadius: 8,
-                  px: 3,
-                  transition: 'all 0.3s ease',
-                  '&.Mui-selected': {
-                    color: 'primary.main',
-                  },
-                },
-              }}
-            >
-              {categories.map((category) => (
-                <Tab
-                  key={category.id}
-                  value={category.id}
-                  label={category.label}
-                  icon={category.icon}
-                  iconPosition="start"
-                />
-              ))}
-            </Tabs>
-          </Stack>
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+          {categories.map((cat) => {
+            const isActive = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={cn(
+                  'flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 font-heading',
+                  isActive
+                    ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-105'
+                    : 'bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {cat.icon}
+                <span>{cat.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
-          <motion.div layout>
-            <Grid container spacing={4}>
-              <AnimatePresence>
-                {filteredSkills.map((skill, index) => (
-                  <Grid size={{ xs: 12, sm: 6, md: 4 }} key={skill.name}>
-                    <SkillCard skill={skill} theme={theme} index={index} />
-                  </Grid>
-                ))}
-              </AnimatePresence>
-            </Grid>
-          </motion.div>
-        </Box>
+        {/* Skills Grid */}
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <AnimatePresence>
+            {filteredSkills.map((skill, index) => (
+              <motion.div
+                key={skill.name}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+                whileHover={{ y: -6 }}
+                className="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between group border border-border/70"
+              >
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm">
+                      {skill.icon}
+                    </div>
+                    <div>
+                      <h3 className="font-bold font-heading text-base leading-tight">
+                        {skill.name}
+                      </h3>
+                      <Badge
+                        variant="secondary"
+                        className="mt-1 text-[10px] uppercase font-semibold tracking-wider px-2 py-0"
+                      >
+                        {skill.category}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-6">
+                    {skill.description}
+                  </p>
+                </div>
+
+                {/* Progress Bar */}
+                <div className="pt-2 border-t border-border/40">
+                  <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
+                    <span className="text-muted-foreground">Proficiency</span>
+                    <span className="text-primary font-bold">{skill.level}%</span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1, delay: 0.2 + index * 0.05, ease: 'easeOut' }}
+                      className="h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-400"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </motion.div>
-    </Container>
+    </div>
   );
 };
 

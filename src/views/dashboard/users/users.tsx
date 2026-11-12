@@ -1,23 +1,19 @@
 import React from 'react';
 
 // third-party
+import { MainCard } from '@/components/MainCard';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui/table';
 import { motion } from 'framer-motion';
-
-// material-ui
-import Avatar from '@mui/material/Avatar';
-import Chip from '@mui/material/Chip';
-import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Typography from '@mui/material/Typography';
-
-// projects-imports
-import { MainCard } from '../../../components/MainCard';
 
 const MOCK_USERS = [
   { id: 1, name: 'Alice Smith', email: 'alice@example.com', role: 'Admin', status: 'Active' },
@@ -25,57 +21,64 @@ const MOCK_USERS = [
   { id: 3, name: 'Charlie Day', email: 'charlie@example.com', role: 'Viewer', status: 'Active' },
 ];
 
-const Users = () => {
+export const Users = () => {
   return (
-    <MainCard sx={{ minHeight: '100vh', borderRadius: 3, p: { xs: 2, md: 4 } }}>
-      <Typography variant="h4" sx={{ mb: 3, fontWeight: 'bold' }}>
-        Users Management
-      </Typography>
+    <MainCard className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-extrabold font-heading tracking-tight">Users Management</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          Manage roles, permissions, and team member accounts.
+        </p>
+      </div>
+
       <motion.div
-        initial={{ y: 20, opacity: 0 }}
+        initial={{ y: 15, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.4 }}
       >
-        <TableContainer
-          component={Paper}
-          sx={{ borderRadius: 3, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
-        >
+        <Card className="glass-card overflow-hidden border-border/70 shadow-sm">
           <Table>
-            <TableHead sx={{ bgcolor: 'background.paper' }}>
+            <TableHeader className="bg-muted/40">
               <TableRow>
-                <TableCell>User</TableCell>
-                <TableCell>Email</TableCell>
-                <TableCell>Role</TableCell>
-                <TableCell>Status</TableCell>
+                <TableHead className="font-bold">User</TableHead>
+                <TableHead className="font-bold">Email</TableHead>
+                <TableHead className="font-bold">Role</TableHead>
+                <TableHead className="font-bold">Status</TableHead>
               </TableRow>
-            </TableHead>
+            </TableHeader>
             <TableBody>
               {MOCK_USERS.map((user) => (
-                <TableRow key={user.id} hover>
+                <TableRow key={user.id} className="hover:bg-muted/40 transition-colors">
                   <TableCell>
-                    <Stack direction="row" sx={{ alignItems: 'center', gap: 2 }}>
-                      <Avatar>{user.name.charAt(0)}</Avatar>
-                      <Typography variant="body2" sx={{ fontWeight: '500' }}>
-                        {user.name}
-                      </Typography>
-                    </Stack>
+                    <div className="flex items-center gap-3">
+                      <Avatar className="h-9 w-9">
+                        <AvatarFallback className="bg-primary/10 text-primary font-bold text-xs">
+                          {user.name.charAt(0)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className="font-semibold text-sm">{user.name}</span>
+                    </div>
                   </TableCell>
-                  <TableCell>{user.email}</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">{user.email}</TableCell>
                   <TableCell>
-                    <Chip label={user.role} size="small" variant="outlined" />
+                    <Badge variant="outline" className="font-medium">
+                      {user.role}
+                    </Badge>
                   </TableCell>
                   <TableCell>
-                    <Chip
-                      label={user.status}
-                      size="small"
-                      color={user.status === 'Active' ? 'success' : 'default'}
-                    />
+                    {user.status === 'Active' ? (
+                      <Badge variant="success">Active</Badge>
+                    ) : (
+                      <Badge variant="outline" className="text-muted-foreground">
+                        Inactive
+                      </Badge>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </TableContainer>
+        </Card>
       </motion.div>
     </MainCard>
   );

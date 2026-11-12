@@ -1,79 +1,66 @@
 import React from 'react';
 
-// material-ui
-import Container from '@mui/material/Container';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+// third-party
+import { Card, CardContent } from '@/components/ui/card';
 
-const PrivacyPolicy = () => {
+export const PrivacyPolicy = () => {
   return (
-    <Container maxWidth="md" sx={{ py: 6 }}>
-      <Typography variant="h3" gutterBottom sx={{ fontWeight: 700, mb: 4 }}>
-        Privacy Policy
-      </Typography>
+    <div className="max-w-4xl mx-auto px-4 py-16">
+      <Card className="glass-card p-6 sm:p-10 border-border/80">
+        <CardContent className="space-y-8">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold font-heading mb-2">
+              Privacy Policy
+            </h1>
+            <p className="text-sm text-muted-foreground">Last Updated: September 1, 2024</p>
+          </div>
 
-      <Typography variant="body1" sx={{ mb: 2 }}>
-        Last Updated: September 1, 2023
-      </Typography>
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold font-heading">1. Information We Collect</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              We may collect personal information such as your name, email address, and message
+              details when you:
+            </p>
+            <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 pl-2">
+              <li>Fill out our contact form</li>
+              <li>Subscribe to newsletter updates</li>
+              <li>Register for an account or authenticate on the platform</li>
+            </ul>
+          </div>
 
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h5" gutterBottom sx={{ fontWeight: 600 }}>
-          1. Information We Collect
-        </Typography>
-        <Typography variant="body1" sx={{ mb: 2 }}>
-          We may collect personal information such as your name, email address, and contact details
-          when you:
-        </Typography>
-        <List dense>
-          <ListItem>
-            <ListItemText primary="Fill out our contact form" />
-          </ListItem>
-          <ListItem>
-            <ListItemText primary="Subscribe to our newsletter" />
-          </ListItem>
-          <ListItem>
-            <ListItemText primary="Register for an account" />
-          </ListItem>
-        </List>
-      </Box>
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold font-heading">2. How We Use Your Information</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              We use collected information solely to:
+            </p>
+            <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 pl-2">
+              <li>Provide and maintain portfolio services</li>
+              <li>Respond directly to your inquiries and project proposals</li>
+              <li>Enhance user interface performance and experience</li>
+            </ul>
+          </div>
 
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h5" gutterBottom sx={{ fontWeight: 600 }}>
-          2. How We Use Your Information
-        </Typography>
-        <Typography variant="body1" sx={{ mb: 2 }}>
-          We use the information we collect to:
-        </Typography>
-        <List dense>
-          <ListItem>
-            <ListItemText primary="Provide and maintain our services" />
-          </ListItem>
-          <ListItem>
-            <ListItemText primary="Respond to your inquiries" />
-          </ListItem>
-          <ListItem>
-            <ListItemText primary="Improve user experience" />
-          </ListItem>
-        </List>
-      </Box>
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold font-heading">3. Data Security</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              We implement industry-standard safeguards to protect against unauthorized access,
+              alteration, or disclosure of your information.
+            </p>
+          </div>
 
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h5" gutterBottom sx={{ fontWeight: 600 }}>
-          3. Data Security
-        </Typography>
-        <Typography variant="body1" sx={{ mb: 2 }}>
-          We implement appropriate security measures to protect against unauthorized access,
-          alteration, or destruction of your personal information.
-        </Typography>
-      </Box>
-
-      <Typography variant="body1">
-        For any questions about this Privacy Policy, please contact us at privacy@example.com.
-      </Typography>
-    </Container>
+          <p className="text-sm text-muted-foreground pt-4 border-t border-border">
+            For questions regarding this policy, please reach out to{' '}
+            <a
+              href="mailto:bipin79it@gmail.com"
+              className="text-primary hover:underline font-medium"
+            >
+              bipin79it@gmail.com
+            </a>
+            .
+          </p>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 

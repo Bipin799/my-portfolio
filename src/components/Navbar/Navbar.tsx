@@ -2,205 +2,119 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 // third-party
+import { Button } from '@/components/ui/button';
+import { cn } from 'cn';
 import { motion } from 'framer-motion';
-
-// material-ui
-import { useTheme, useMediaQuery } from '@mui/material';
-import AppBar from '@mui/material/AppBar';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import IconButton from '@mui/material/IconButton';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Stack from '@mui/material/Stack';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-
-// assets
 import {
   Menu as MenuIcon,
+  X as CloseIcon,
   Home as HomeIcon,
-  Person as AboutIcon,
-  Build as SkillsIcon,
-  Collections as GalleryIcon,
-  Email as ContactIcon,
-} from '@mui/icons-material';
+  User as AboutIcon,
+  Wrench as SkillsIcon,
+  Layers as GalleryIcon,
+  Mail as ContactIcon,
+} from 'lucide-react';
 
-const Navbar = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const [anchorEl, setAnchorEl] = useState(null);
+export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const open = Boolean(anchorEl);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleMenuOpen = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = () => {
-    setAnchorEl(null);
-  };
-
   const navItems = [
-    { label: 'Home', path: '/', icon: <HomeIcon /> },
-    { label: 'About', path: '/about', icon: <AboutIcon /> },
-    { label: 'Skills', path: '/skills', icon: <SkillsIcon /> },
-    { label: 'Gallery', path: '/gallery', icon: <GalleryIcon /> },
-    { label: 'Contact', path: '/contact', icon: <ContactIcon /> },
+    { label: 'Home', path: '/', icon: <HomeIcon className="w-4 h-4" /> },
+    { label: 'About', path: '/about', icon: <AboutIcon className="w-4 h-4" /> },
+    { label: 'Skills', path: '/skills', icon: <SkillsIcon className="w-4 h-4" /> },
+    { label: 'Portfolio', path: '/gallery', icon: <GalleryIcon className="w-4 h-4" /> },
+    { label: 'Contact', path: '/contact', icon: <ContactIcon className="w-4 h-4" /> },
   ];
 
   return (
-    <AppBar
-      position="fixed"
-      elevation={scrolled ? 4 : 0}
-      sx={{
-        bgcolor: scrolled ? 'background.paper' : 'transparent',
-        backdropFilter: scrolled ? 'blur(10px)' : 'none',
-        transition: 'all 0.3s ease',
-        py: scrolled ? 0 : 1,
-      }}
+    <header
+      className={cn(
+        'fixed top-0 left-0 right-0 z-40 transition-all duration-300',
+        scrolled ? 'glass-nav py-3' : 'bg-transparent py-5'
+      )}
     >
-      <Container maxWidth="xl">
-        <Toolbar disableGutters>
-          <Stack direction="row" sx={{ flexGrow: 1, alignItems: 'center' }}>
-            <Typography
-              variant="h6"
-              component={Link}
-              to="/"
-              sx={{
-                fontWeight: 800,
-                letterSpacing: 1,
-                textDecoration: 'none',
-                color: 'text.primary',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 1,
-              }}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          <Link
+            to="/"
+            className="font-heading font-extrabold text-xl tracking-wider gradient-brand"
+          >
+            BIPIN
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                to={item.path}
+                className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all font-heading"
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden md:flex items-center gap-3">
+            <Button asChild variant="gradient" size="sm" className="rounded-full px-5">
+              <Link to="/dashboard">Dashboard</Link>
+            </Button>
+          </div>
+
+          {/* Mobile Button */}
+          <div className="md:hidden flex items-center">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="rounded-lg"
             >
-              <motion.span
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                BP
-              </motion.span>
-              <Box
-                component="span"
-                sx={{
-                  width: 8,
-                  height: 8,
-                  bgcolor: 'primary.main',
-                  borderRadius: '50%',
-                  mx: 1,
-                }}
-              />
-              <motion.span
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                Portfolio
-              </motion.span>
-            </Typography>
-          </Stack>
+              {mobileMenuOpen ? (
+                <CloseIcon className="w-5 h-5" />
+              ) : (
+                <MenuIcon className="w-5 h-5" />
+              )}
+            </Button>
+          </div>
+        </div>
+      </div>
 
-          {!isMobile && (
-            <Stack direction="row">
-              {navItems.map((item, index) => (
-                <Button
-                  key={item.label}
-                  component={Link}
-                  to={item.path}
-                  startIcon={item.icon}
-                  sx={{
-                    mx: 1,
-                    color: 'text.primary',
-                    fontWeight: 600,
-                    '&:hover': {
-                      color: 'primary.main',
-                    },
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    {item.label}
-                  </motion.div>
-                </Button>
-              ))}
-            </Stack>
-          )}
-
-          {isMobile && (
-            <>
-              <IconButton
-                size="large"
-                edge="end"
-                color="inherit"
-                aria-label="menu"
-                onClick={handleMenuOpen}
-                sx={{ color: 'text.primary' }}
-              >
-                <MenuIcon />
-              </IconButton>
-              <Menu
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleMenuClose}
-                slotProps={{
-                  paper: {
-                    sx: {
-                      mt: 5,
-                      minWidth: 200,
-                      borderRadius: 2,
-                      boxShadow: theme.shadows[10],
-                    },
-                  },
-                }}
-              >
-                {navItems.map((item) => (
-                  <MenuItem
-                    key={item.label}
-                    component={Link}
-                    to={item.path}
-                    onClick={handleMenuClose}
-                    sx={{
-                      py: 1.5,
-                      px: 3,
-                      '&:hover': {
-                        bgcolor: 'action.hover',
-                      },
-                    }}
-                  >
-                    <Stack direction="row" sx={{ alignItems: 'center' }}>
-                      <Box sx={{ mr: 2, color: 'primary.main' }}>{item.icon}</Box>
-                      {item.label}
-                    </Stack>
-                  </MenuItem>
-                ))}
-              </Menu>
-            </>
-          )}
-        </Toolbar>
-      </Container>
-    </AppBar>
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="md:hidden glass-nav border-t border-border mt-3 px-6 py-4 space-y-2"
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.path}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2 px-3 rounded-lg text-sm font-medium hover:bg-muted text-foreground transition-colors"
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </Link>
+          ))}
+          <div className="pt-2">
+            <Button asChild variant="gradient" size="sm" className="w-full rounded-xl">
+              <Link to="/dashboard">Dashboard</Link>
+            </Button>
+          </div>
+        </motion.div>
+      )}
+    </header>
   );
 };
 

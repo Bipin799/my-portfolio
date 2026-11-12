@@ -2,78 +2,65 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // third-party
+import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-
-// material-ui
-import { useTheme } from '@mui/material';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-
-//--------------------- HeroSection ---------------------
+import { ArrowRight, Play } from 'lucide-react';
 
 export function HeroSection() {
   const navigate = useNavigate();
-  const theme = useTheme();
 
   return (
-    <Stack
-      sx={{
-        minHeight: '90vh',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: `linear-gradient(135deg, ${theme.palette.background.default} 0%, ${theme.palette.action.hover} 100%)`,
-        textAlign: 'center',
-        pt: 10,
-      }}
-    >
-      <Container maxWidth="md">
+    <div className="min-h-[85vh] flex items-center justify-center text-center py-20 px-4">
+      <div className="max-w-4xl mx-auto space-y-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <Typography variant="h2" sx={{ fontWeight: 'bold', color: 'primary.main', mb: 3 }}>
-            Build Faster. Scale Smarter.
-          </Typography>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-heading tracking-tight mb-4">
+            <span className="gradient-brand">Build Faster. Scale Smarter.</span>
+          </h1>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
         >
-          <Typography variant="h5" color="textSecondary" sx={{ mb: 5, lineHeight: 1.6 }}>
-            The all-in-one platform for modern teams. Experience seamless integration, powerful
-            analytics, and unmatched performance.
-          </Typography>
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            The all-in-one platform for modern web engineering. Experience seamless state
+            management, accessible UI primitives, and unmatched frontend performance.
+          </p>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex flex-wrap items-center justify-center gap-4 pt-4"
         >
           <Button
-            variant="contained"
-            size="large"
-            sx={{ px: 5, py: 1.5, fontSize: '1.1rem', borderRadius: 8, mr: 2 }}
+            size="lg"
+            variant="gradient"
+            className="rounded-full px-8 gap-2 font-heading font-bold shadow-lg shadow-teal-500/25"
             onClick={() => navigate('/register')}
           >
             Get Started Free
+            <ArrowRight className="w-5 h-5" />
           </Button>
           <Button
-            variant="outlined"
-            size="large"
-            sx={{ px: 5, py: 1.5, fontSize: '1.1rem', borderRadius: 8 }}
-            onClick={() => navigate('/login')}
+            size="lg"
+            variant="outline"
+            className="rounded-full px-8 gap-2 font-heading font-semibold"
+            onClick={() => navigate('/dashboard')}
           >
-            Login
+            <Play className="w-4 h-4 fill-current" />
+            Live Preview
           </Button>
         </motion.div>
-      </Container>
-    </Stack>
+      </div>
+    </div>
   );
 }
+
+export default HeroSection;

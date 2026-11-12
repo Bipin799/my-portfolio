@@ -1,12 +1,11 @@
 import React, { createContext, useContext, useState, useMemo, useEffect, ReactNode } from 'react';
 
-type ThemeMode = 'light' | 'dark';
-type ColorPreset = 'default' | 'purple' | 'cyan' | 'green' | 'orange' | 'red';
+export type ThemeMode = 'light' | 'dark';
+export type ColorPreset = 'default' | 'purple' | 'cyan' | 'green' | 'orange' | 'red';
+export type ThemeWidth = 'fluid' | 'boxed';
+export type DrawerType = 'default' | 'mini';
 
-type ThemeWidth = 'fluid' | 'boxed';
-type DrawerType = 'default' | 'mini';
-
-interface ThemeContextType {
+export interface ThemeContextType {
   mode: ThemeMode;
   toggleTheme: () => void;
   setMode: (mode: ThemeMode) => void;
@@ -24,7 +23,14 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>(() => {
     const savedMode = localStorage.getItem('themeMode');
-    return savedMode === 'light' || savedMode === 'dark' ? savedMode : 'light';
+    if (savedMode === 'light' || savedMode === 'dark') return savedMode;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    ) {
+      return 'dark';
+    }
+    return 'dark'; // default to modern dark theme for portfolios
   });
 
   const [colorPreset, setColorPreset] = useState<ColorPreset>(() => {
@@ -48,10 +54,16 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem('themeMode', mode);
     document.documentElement.setAttribute('data-color-scheme', mode);
+    if (mode === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
   }, [mode]);
 
   useEffect(() => {
     localStorage.setItem('themeColorPreset', colorPreset);
+    document.documentElement.setAttribute('data-color-preset', colorPreset);
   }, [colorPreset]);
 
   useEffect(() => {
@@ -67,7 +79,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   };
 
   const resetTheme = () => {
-    setMode('light');
+    setMode('dark');
     setColorPreset('default');
     setThemeWidth('boxed');
     setDrawerType('default');

@@ -1,47 +1,24 @@
-import React from 'react';
-
-// material-ui
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-
-//--------------------- FooterSection ---------------------
+import { Link } from 'react-router-dom';
 
 export function FooterSection() {
   return (
-    <Box sx={{ py: 6, bgcolor: 'background.paper', color: 'text.secondary' }}>
-      <Container maxWidth="lg">
-        <Grid container spacing={4}>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <Typography variant="h6" sx={{ color: 'text.primary', fontWeight: 'bold', mb: 2 }}>
-              MyApp
-            </Typography>
-            <Typography variant="body2">
-              © {new Date().getFullYear()} MyApp Inc. All rights reserved.
-            </Typography>
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }} sx={{ textAlign: { md: 'right' } }}>
-            <Typography
-              variant="body2"
-              sx={{
-                cursor: 'pointer',
-                display: 'inline',
-                mr: 3,
-                '&:hover': { color: 'text.primary' },
-              }}
-            >
-              Privacy Policy
-            </Typography>
-            <Typography
-              variant="body2"
-              sx={{ cursor: 'pointer', display: 'inline', '&:hover': { color: 'text.primary' } }}
-            >
-              Terms of Service
-            </Typography>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+    <footer className="py-8 bg-card border-t border-border text-muted-foreground text-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span className="font-heading font-extrabold text-base gradient-brand mr-2">MyApp</span>
+          <span>© {new Date().getFullYear()} MyApp Inc. All rights reserved.</span>
+        </div>
+        <div className="flex items-center gap-6">
+          <Link to="/privacy" className="hover:text-foreground transition-colors">
+            Privacy Policy
+          </Link>
+          <Link to="/terms" className="hover:text-foreground transition-colors">
+            Terms of Service
+          </Link>
+        </div>
+      </div>
+    </footer>
   );
 }
+
+export default FooterSection;

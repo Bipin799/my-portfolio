@@ -1,65 +1,34 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 // third-party
+import resume from '@/assets/resume.pdf';
+import { Github, Linkedin, Twitter } from '@/components/icons/social-icons';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { motion, Variants } from 'framer-motion';
-
-// material-ui
-import { useTheme, useMediaQuery } from '@mui/material';
-import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import Chip from '@mui/material/Chip';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import IconButton from '@mui/material/IconButton';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { Theme } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-
-// projects-imports
-import resume from '../../../assets/resume.pdf';
+import { ArrowRight, Monitor, Cpu, Zap, Download, Mail } from 'lucide-react';
 
 // assets
-import photo from '../../../assets/images/photo.jpg';
-import {
-  Code,
-  Devices,
-  GitHub,
-  LinkedIn,
-  Twitter,
-  Email,
-  Api,
-  Security,
-  Speed,
-  ArrowForward,
-} from '@mui/icons-material';
+import photo from '@/assets/images/photo.jpg';
 
 // --------------------- Data ---------------------
-const skills = [
-  { name: 'React', level: 90 },
-  { name: 'TypeScript', level: 85 },
-  { name: 'Material UI', level: 85 },
-  { name: 'Redux Toolkit', level: 80 },
-];
-
 const services = [
   {
     title: 'Frontend Development',
     description:
       'Building responsive, performant, and accessible web applications using modern React ecosystems.',
-    icon: <Devices fontSize="large" />,
+    icon: <Monitor className="w-8 h-8" />,
   },
   {
     title: 'API Integration',
     description: 'Connecting frontend interfaces with robust backend services and RESTful APIs.',
-    icon: <Api fontSize="large" />,
+    icon: <Cpu className="w-8 h-8" />,
   },
   {
     title: 'Performance Optimization',
     description:
       'Ensuring lightning-fast load times and smooth animations for the best user experience.',
-    icon: <Speed fontSize="large" />,
+    icon: <Zap className="w-8 h-8" />,
   },
 ];
 
@@ -81,380 +50,207 @@ const itemVariants: Variants = {
   },
 };
 
-// --------------------- Components ---------------------
-const getGlassStyles = (theme: Theme) => ({
-  background: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.6)' : 'rgba(255, 255, 255, 0.7)',
-  backdropFilter: 'blur(20px)',
-  WebkitBackdropFilter: 'blur(20px)',
-  border: `1px solid ${
-    theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.5)'
-  }`,
-  boxShadow:
-    theme.palette.mode === 'dark'
-      ? '0 20px 40px -10px rgba(0, 0, 0, 0.5)'
-      : '0 20px 40px -10px rgba(0, 0, 0, 0.05)',
-  borderRadius: 4,
-});
-
 const Home = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const glassStyles = getGlassStyles(theme);
+  const scrollToContact = () => {
+    const el = document.getElementById('contact');
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 2, mb: 12 }}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 mb-16">
       {/* ----------------- HERO SECTION ----------------- */}
-      <Stack
-        component={motion.div as any}
+      <motion.div
         initial="hidden"
         animate="visible"
         variants={containerVariants}
-        direction="column"
-        sx={{
-          alignItems: 'center',
-          ...glassStyles,
-          p: { xs: 4, md: 10 },
-          mb: 12,
-          textAlign: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-          borderRadius: 8,
-        }}
+        className="glass-card rounded-3xl p-8 sm:p-12 md:p-16 mb-20 text-center relative overflow-hidden flex flex-col items-center"
       >
-        {/* Decorative Grid Background */}
-        <Box
-          sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            zIndex: 0,
-            opacity: theme.palette.mode === 'dark' ? 0.05 : 0.03,
-            backgroundImage: `linear-gradient(${theme.palette.text.primary} 1px, transparent 1px), linear-gradient(90deg, ${theme.palette.text.primary} 1px, transparent 1px)`,
-            backgroundSize: '40px 40px',
-            maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)',
+        {/* Subtle Decorative Grid Pattern */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-5 dark:opacity-10"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)',
+            backgroundSize: '32px 32px',
           }}
         />
 
-        {/* Avatar */}
-        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
-          <Box sx={{ position: 'relative', display: 'inline-block', mb: 5 }}>
+        {/* Status Badge */}
+        <motion.div variants={itemVariants} className="relative z-10 mb-6">
+          <Badge
+            variant="outline"
+            className="px-4 py-1.5 gap-2 rounded-full border-primary/30 bg-primary/5 text-primary text-xs font-semibold backdrop-blur-sm"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            Available for new opportunities
+          </Badge>
+        </motion.div>
+
+        {/* Avatar with Animated Glow */}
+        <motion.div variants={itemVariants} className="relative z-10 mb-8">
+          <div className="relative inline-block">
             <motion.div
               animate={{ rotate: 360 }}
-              transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-              style={{
-                position: 'absolute',
-                top: -15,
-                left: -15,
-                right: -15,
-                bottom: -15,
-                borderRadius: '50%',
-                background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                opacity: 0.5,
-                filter: 'blur(20px)',
-                zIndex: 0,
-              }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+              className="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-teal-400 opacity-60 blur-xl"
             />
-            <Avatar
-              alt="Bipin Prajapati"
-              src={photo}
-              sx={{
-                width: { xs: 150, md: 200 },
-                height: { xs: 150, md: 200 },
-                border: `4px solid ${theme.palette.background.paper}`,
-                boxShadow: theme.shadows[10],
-                position: 'relative',
-                zIndex: 1,
-              }}
-              component={motion.div}
+            <motion.img
               whileHover={{ scale: 1.05, rotate: 2 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              src={photo}
+              alt="Bipin Prajapati"
+              className="relative z-10 w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-full object-cover border-4 border-background shadow-2xl"
             />
-          </Box>
+          </div>
         </motion.div>
 
-        {/* Headlines */}
-        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
-          <Typography
-            variant={isMobile ? 'h3' : 'h1'}
-            gutterBottom
-            sx={{
-              fontWeight: 800,
-              background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              mb: 2,
-            }}
-          >
-            Bipin Prajapati
-          </Typography>
+        {/* Name & Titles */}
+        <motion.div variants={itemVariants} className="relative z-10">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-3">
+            <span className="gradient-brand">Bipin Prajapati</span>
+          </h1>
         </motion.div>
 
-        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
-          <Typography
-            variant={isMobile ? 'h6' : 'h5'}
-            color="text.secondary"
-            sx={{ fontWeight: 600, mb: 4, letterSpacing: '2px', textTransform: 'uppercase' }}
-          >
-            Frontend & React Developer
-          </Typography>
+        <motion.div variants={itemVariants} className="relative z-10">
+          <p className="text-sm sm:text-base md:text-lg font-semibold tracking-widest text-muted-foreground uppercase mb-6">
+            Frontend &amp; React Developer
+          </p>
         </motion.div>
 
-        {/* Description */}
-        <motion.div variants={itemVariants} style={{ maxWidth: '750px', zIndex: 1 }}>
-          <Typography
-            variant="body1"
-            sx={{
-              fontSize: { xs: '1rem', md: '1.2rem' },
-              lineHeight: 1.8,
-              color: 'text.primary',
-              mb: 5,
-              opacity: 0.9,
-            }}
-          >
-            I craft responsive, accessible, and highly interactive digital experiences. Specializing
-            in the modern React ecosystem and striking UI design to bring ideas to life.
-          </Typography>
+        {/* Bio */}
+        <motion.div variants={itemVariants} className="relative z-10 max-w-2xl mb-8">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed">
+            I craft responsive, accessible, and high-performance digital experiences. Specializing
+            in the modern React ecosystem, clean component architecture, and striking UI design to
+            bring ideas to life.
+          </p>
         </motion.div>
 
-        {/* Actions */}
-        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
-          <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 3, mb: 6 }}>
+        {/* CTA Buttons */}
+        <motion.div variants={itemVariants} className="relative z-10 mb-8">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Button
-              variant="contained"
-              href={resume}
-              download="Bipin_Prajapati_Resume.pdf"
-              size="large"
-              endIcon={<ArrowForward />}
-              sx={{
-                px: 5,
-                py: 1.8,
-                borderRadius: 8,
-                fontSize: '1.1rem',
-                fontWeight: 700,
-                background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                boxShadow: `0 10px 20px -5px ${theme.palette.primary.main}80`,
-                '&:hover': {
-                  transform: 'translateY(-3px)',
-                  boxShadow: `0 15px 25px -5px ${theme.palette.primary.main}90`,
-                },
-                transition: 'all 0.3s ease',
-              }}
+              asChild
+              variant="gradient"
+              size="lg"
+              className="gap-2 rounded-full shadow-lg shadow-teal-500/25 px-8"
             >
-              Download Resume
+              <a href={resume} download="Bipin_Prajapati_Resume.pdf">
+                <Download className="h-5 w-5" />
+                Download Resume
+              </a>
             </Button>
             <Button
-              variant="outlined"
-              component={Link}
-              to="/contact"
-              size="large"
-              sx={{
-                px: 5,
-                py: 1.8,
-                borderRadius: 8,
-                fontSize: '1.1rem',
-                fontWeight: 700,
-                borderWidth: 2,
-                borderColor: theme.palette.primary.main,
-                color: theme.palette.primary.main,
-                '&:hover': {
-                  borderWidth: 2,
-                  transform: 'translateY(-3px)',
-                  background: `${theme.palette.primary.main}10`,
-                },
-                transition: 'all 0.3s ease',
-              }}
+              variant="outline"
+              size="lg"
+              onClick={scrollToContact}
+              className="gap-2 rounded-full border-2 border-primary/40 text-foreground hover:bg-primary/10 px-8"
             >
+              <Mail className="h-5 w-5 text-primary" />
               Contact Me
             </Button>
-          </Stack>
+          </div>
         </motion.div>
 
-        {/* Socials */}
-        <motion.div variants={itemVariants} style={{ zIndex: 1 }}>
-          <Stack direction="row" sx={{ gap: 2 }}>
+        {/* Social Icons */}
+        <motion.div variants={itemVariants} className="relative z-10">
+          <div className="flex items-center justify-center gap-3">
             {[
-              { icon: <GitHub />, link: 'https://github.com/Bipin799/' },
-              { icon: <LinkedIn />, link: 'https://www.linkedin.com/in/bipin-prajapati-79au' },
-              { icon: <Twitter />, link: 'https://x.com/BipinPra710' },
+              {
+                icon: <Github className="h-5 w-5" />,
+                link: 'https://github.com/Bipin799/',
+                label: 'GitHub',
+              },
+              {
+                icon: <Linkedin className="h-5 w-5" />,
+                link: 'https://www.linkedin.com/in/bipin-prajapati-79au',
+                label: 'LinkedIn',
+              },
+              {
+                icon: <Twitter className="h-5 w-5" />,
+                link: 'https://x.com/BipinPra710',
+                label: 'Twitter',
+              },
             ].map((social, i) => (
-              <IconButton
+              <a
                 key={i}
                 href={social.link}
                 target="_blank"
-                sx={{
-                  bgcolor: 'action.hover',
-                  color: 'text.primary',
-                  p: 2,
-                  '&:hover': {
-                    bgcolor: 'primary.main',
-                    color: 'common.white',
-                    transform: 'translateY(-5px) scale(1.1)',
-                    borderColor: 'transparent',
-                    boxShadow: `0 10px 25px -5px ${theme.palette.primary.main}80`,
-                    '&::before': {
-                      opacity: 1,
-                    },
-                  },
-                  '& svg': {
-                    position: 'relative',
-                    zIndex: 1,
-                    fontSize: '1.8rem',
-                  },
-                  transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                }}
+                rel="noreferrer"
+                aria-label={social.label}
+                className="p-3 rounded-2xl border border-border/70 bg-background/50 hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/25"
               >
                 {social.icon}
-              </IconButton>
+              </a>
             ))}
-          </Stack>
+          </div>
         </motion.div>
-      </Stack>
+      </motion.div>
 
       {/* ----------------- SERVICES SECTION ----------------- */}
-      <Box sx={{ mb: 12 }}>
-        <Typography variant="h3" align="center" sx={{ mb: 8, fontWeight: 800 }}>
-          What I Do
-        </Typography>
-        <Grid container spacing={4}>
+      <div className="mb-20">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+            What I Do
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Comprehensive frontend engineering services built with cutting-edge tools and best
+            practices.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {services.map((service, index) => (
-            <Grid size={{ xs: 12, md: 4 }} key={index}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                style={{ height: '100%' }}
-              >
-                <Stack
-                  direction="column"
-                  sx={{
-                    alignItems: 'center',
-                    ...glassStyles,
-                    p: 5,
-                    height: '100%',
-                    textAlign: 'center',
-                    transition: 'all 0.4s ease',
-                    '&:hover': {
-                      transform: 'translateY(-10px)',
-                      borderColor: 'primary.main',
-                      boxShadow:
-                        theme.palette.mode === 'dark'
-                          ? `0 15px 35px -10px rgba(0,0,0,0.8)`
-                          : `0 15px 35px -10px ${theme.palette.primary.main}40`,
-                    },
-                    '&:hover .icon-box': {
-                      transform: 'scale(1.1) rotate(5deg)',
-                      background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                      color: 'common.white',
-                    },
-                  }}
-                >
-                  <Stack
-                    className="icon-box"
-                    sx={{
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: 80,
-                      height: 80,
-                      mb: 4,
-                      borderRadius: '24px',
-                      color: 'primary.main',
-                      bgcolor:
-                        theme.palette.mode === 'dark'
-                          ? 'rgba(255,255,255,0.05)'
-                          : 'rgba(0,0,0,0.03)',
-                      transition: 'all 0.4s ease',
-                    }}
-                  >
-                    {service.icon}
-                  </Stack>
-                  <Typography variant="h5" sx={{ mb: 2, fontWeight: 700 }}>
-                    {service.title}
-                  </Typography>
-                  <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                    {service.description}
-                  </Typography>
-                </Stack>
-              </motion.div>
-            </Grid>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              whileHover={{ y: -8 }}
+              className="glass-card glass-card-hover rounded-3xl p-8 flex flex-col items-center text-center group"
+            >
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-blue-600 group-hover:to-teal-500 group-hover:text-white transition-all duration-300 shadow-md">
+                {service.icon}
+              </div>
+              <h3 className="text-xl font-bold font-heading mb-3">{service.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{service.description}</p>
+            </motion.div>
           ))}
-        </Grid>
-      </Box>
+        </div>
+      </div>
 
       {/* ----------------- CTA SECTION ----------------- */}
-      <Box sx={{ textAlign: 'center' }}>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <Box
-            sx={{
-              ...glassStyles,
-              p: { xs: 5, md: 10 },
-              position: 'relative',
-              overflow: 'hidden',
-              borderRadius: 8,
-            }}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="glass-card rounded-3xl p-8 sm:p-12 md:p-16 text-center relative overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-teal-500/10 pointer-events-none" />
+        <div className="relative z-10 max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+            Let's Build Something Amazing.
+          </h2>
+          <p className="text-base sm:text-lg text-muted-foreground mb-8">
+            I'm currently available for freelance projects and full-time engineering roles. Let's
+            discuss how I can help bring your ideas to life.
+          </p>
+          <Button
+            size="lg"
+            variant="gradient"
+            onClick={scrollToContact}
+            className="rounded-full px-8 py-6 text-base font-bold shadow-xl shadow-teal-500/25 gap-2"
           >
-            <Box
-              sx={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                zIndex: 0,
-                background: `linear-gradient(45deg, ${theme.palette.primary.main}15, ${theme.palette.secondary.main}15)`,
-              }}
-            />
-            <Box sx={{ position: 'relative', zIndex: 1 }}>
-              <Typography variant="h2" sx={{ mb: 3, fontWeight: 800 }}>
-                Let's Build Something Amazing.
-              </Typography>
-              <Typography
-                variant="body1"
-                sx={{
-                  mb: 6,
-                  maxWidth: 600,
-                  mx: 'auto',
-                  fontSize: '1.2rem',
-                  color: 'text.secondary',
-                }}
-              >
-                I'm currently available for freelance work and full-time positions. Let's discuss
-                how I can help bring your project to life.
-              </Typography>
-              <Button
-                variant="contained"
-                component={Link}
-                to="/contact"
-                size="large"
-                sx={{
-                  px: 8,
-                  py: 2.5,
-                  borderRadius: 8,
-                  fontSize: '1.2rem',
-                  fontWeight: 800,
-                  background: `linear-gradient(45deg, ${theme.palette.primary.main}, ${theme.palette.secondary.main})`,
-                  boxShadow: `0 10px 25px -5px ${theme.palette.primary.main}80`,
-                  '&:hover': {
-                    transform: 'translateY(-4px)',
-                    boxShadow: `0 15px 35px -5px ${theme.palette.primary.main}99`,
-                  },
-                  transition: 'all 0.3s ease',
-                }}
-              >
-                Get In Touch Today
-              </Button>
-            </Box>
-          </Box>
-        </motion.div>
-      </Box>
-    </Container>
+            Get In Touch Today
+            <ArrowRight className="h-5 w-5" />
+          </Button>
+        </div>
+      </motion.div>
+    </div>
   );
 };
 

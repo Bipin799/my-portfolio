@@ -1,68 +1,53 @@
 import React from 'react';
 
-// material-ui
-import Container from '@mui/material/Container';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+// third-party
+import { Card, CardContent } from '@/components/ui/card';
 
-const TermsOfService = () => {
+export const TermsOfService = () => {
   return (
-    <Container maxWidth="md" sx={{ py: 6 }}>
-      <Typography variant="h3" gutterBottom sx={{ fontWeight: 700, mb: 4 }}>
-        Terms of Service
-      </Typography>
+    <div className="max-w-4xl mx-auto px-4 py-16">
+      <Card className="glass-card p-6 sm:p-10 border-border/80">
+        <CardContent className="space-y-8">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold font-heading mb-2">
+              Terms of Service
+            </h1>
+            <p className="text-sm text-muted-foreground">Last Updated: September 1, 2024</p>
+          </div>
 
-      <Typography variant="body1" sx={{ mb: 2 }}>
-        Last Updated: September 1, 2023
-      </Typography>
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold font-heading">1. Acceptance of Terms</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              By accessing and using this website, you agree to be bound by these Terms of Service.
+              If you do not agree, please do not use this site.
+            </p>
+          </div>
 
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h5" gutterBottom sx={{ fontWeight: 600 }}>
-          1. Acceptance of Terms
-        </Typography>
-        <Typography variant="body1" sx={{ mb: 2 }}>
-          By accessing or using this website, you agree to be bound by these Terms of Service.
-        </Typography>
-      </Box>
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold font-heading">2. User Responsibilities</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed">You agree not to:</p>
+            <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 pl-2">
+              <li>Use the site for any unlawful or prohibited purpose</li>
+              <li>Attempt to gain unauthorized access to any system, server, or API</li>
+              <li>Upload or transmit harmful code, viruses, or malicious payloads</li>
+            </ul>
+          </div>
 
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h5" gutterBottom sx={{ fontWeight: 600 }}>
-          2. User Responsibilities
-        </Typography>
-        <Typography variant="body1" sx={{ mb: 2 }}>
-          You agree not to:
-        </Typography>
-        <List dense>
-          <ListItem>
-            <ListItemText primary="Use the website for any unlawful purpose" />
-          </ListItem>
-          <ListItem>
-            <ListItemText primary="Attempt to gain unauthorized access to any part of the website" />
-          </ListItem>
-          <ListItem>
-            <ListItemText primary="Upload or transmit any harmful code" />
-          </ListItem>
-        </List>
-      </Box>
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold font-heading">3. Intellectual Property</h2>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              All project designs, source code samples, and content on this portfolio belong to
+              Bipin Prajapati unless otherwise credited.
+            </p>
+          </div>
 
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h5" gutterBottom sx={{ fontWeight: 600 }}>
-          3. Intellectual Property
-        </Typography>
-        <Typography variant="body1" sx={{ mb: 2 }}>
-          All content on this website is the property of the website owner and protected by
-          copyright laws.
-        </Typography>
-      </Box>
-
-      <Typography variant="body1">
-        We reserve the right to modify these terms at any time. Your continued use of the website
-        constitutes acceptance of the modified terms.
-      </Typography>
-    </Container>
+          <p className="text-sm text-muted-foreground pt-4 border-t border-border">
+            We reserve the right to modify these terms at any time. Continued usage implies
+            acceptance of revised terms.
+          </p>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 

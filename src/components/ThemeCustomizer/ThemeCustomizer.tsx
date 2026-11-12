@@ -1,35 +1,20 @@
 import React, { useState } from 'react';
 
-// material-ui
-import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
-import Fab from '@mui/material/Fab';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import IconButton from '@mui/material/IconButton';
-import Radio from '@mui/material/Radio';
-import RadioGroup from '@mui/material/RadioGroup';
-import Stack from '@mui/material/Stack';
-import Tooltip from '@mui/material/Tooltip';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+// third-party
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useAppTheme, ColorPreset } from '@/contexts/theme-context';
+import { cn } from 'cn';
+import { Settings, Sun, Moon, RotateCcw, X, Check } from 'lucide-react';
 
-// projects-imports
-import { useAppTheme } from '../../contexts/theme-context';
-import { ColorPreset } from '../../theme/palette';
-
-// assets
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
-import RestartAltIcon from '@mui/icons-material/RestartAlt';
-import Settings from '@mui/icons-material/Settings';
-
-const COLOR_OPTIONS: { label: string; value: ColorPreset; color: string }[] = [
-  { label: 'Default (Blue)', value: 'default', color: '#1877F2' },
-  { label: 'Purple', value: 'purple', color: '#8E33FF' },
-  { label: 'Cyan', value: 'cyan', color: '#00B8D9' },
-  { label: 'Green', value: 'green', color: '#22C55E' },
-  { label: 'Orange', value: 'orange', color: '#FFAB00' },
-  { label: 'Red', value: 'red', color: '#FF5630' },
+const COLOR_OPTIONS: { label: string; value: ColorPreset; hex: string }[] = [
+  { label: 'Default (Blue)', value: 'default', hex: '#3b82f6' },
+  { label: 'Purple', value: 'purple', hex: '#a855f7' },
+  { label: 'Cyan', value: 'cyan', hex: '#06b6d4' },
+  { label: 'Green', value: 'green', hex: '#22c55e' },
+  { label: 'Orange', value: 'orange', hex: '#f97316' },
+  { label: 'Red', value: 'red', hex: '#ef4444' },
 ];
 
 interface ToggleOptionProps {
@@ -41,32 +26,19 @@ interface ToggleOptionProps {
 
 function ToggleOption({ label, selected, onClick, icon }: ToggleOptionProps) {
   return (
-    <Stack
-      direction="row"
+    <button
+      type="button"
       onClick={onClick}
-      sx={{
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: 1,
-        p: 2,
-        borderRadius: 2,
-        cursor: 'pointer',
-        border: (theme) => `solid 1px ${theme.palette.divider}`,
-        transition: 'all 0.2s ease',
-        ...(selected && {
-          bgcolor: 'action.selected',
-          borderColor: 'primary.main',
-        }),
-        '&:hover': {
-          bgcolor: 'action.hover',
-        },
-      }}
+      className={cn(
+        'flex flex-1 items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-sm font-medium transition-all duration-200',
+        selected
+          ? 'bg-primary/10 border-primary text-primary shadow-sm'
+          : 'border-border/60 hover:bg-muted/60 text-muted-foreground hover:text-foreground'
+      )}
     >
       {icon}
-      <Typography variant="body2" sx={{ ml: icon ? 1 : 0 }}>
-        {label}
-      </Typography>
-    </Stack>
+      <span>{label}</span>
+    </button>
   );
 }
 
@@ -84,170 +56,175 @@ export function ThemeCustomizer() {
     resetTheme,
   } = useAppTheme();
 
-  const toggleDrawer = () => {
-    setOpen(!open);
-  };
-
   return (
     <>
-      <Fab
-        color="primary"
-        aria-label="settings"
-        onClick={toggleDrawer}
-        sx={{
-          position: 'fixed',
-          bottom: 24,
-          right: 24,
-          zIndex: 1000,
-          boxShadow: (theme) => theme.shadows[10],
-        }}
-      >
-        <Settings
-          sx={{
-            animation: 'spin 4s linear infinite',
-            '@keyframes spin': {
-              '0%': { transform: 'rotate(0deg)' },
-              '100%': { transform: 'rotate(360deg)' },
-            },
-          }}
+      {/* Floating Settings Button */}
+      <div className="fixed bottom-6 right-6 z-40">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              size="icon"
+              onClick={() => setOpen(true)}
+              className="h-12 w-12 rounded-full shadow-xl bg-primary hover:bg-primary/90 text-primary-foreground transition-transform hover:scale-105 active:scale-95"
+            >
+              <Settings className="h-6 w-6 animate-spin [animation-duration:8s]" />
+              <span className="sr-only">Settings</span>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="left">Customize Theme</TooltipContent>
+        </Tooltip>
+      </div>
+
+      {/* Backdrop */}
+      {open && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity"
+          onClick={() => setOpen(false)}
         />
-      </Fab>
+      )}
 
-      <Drawer
-        anchor="right"
-        open={open}
-        onClose={toggleDrawer}
-        sx={{
-          '& .MuiDrawer-paper': {
-            width: 280,
-            p: 3,
-            borderTopLeftRadius: 24,
-            borderBottomLeftRadius: 24,
-          },
-        }}
+      {/* Slide-out Drawer */}
+      <div
+        className={cn(
+          'fixed inset-y-0 right-0 z-50 w-80 max-w-full bg-background/95 backdrop-blur-2xl border-l border-border p-6 shadow-2xl flex flex-col justify-between transition-transform duration-300 ease-in-out',
+          open ? 'translate-x-0' : 'translate-x-full'
+        )}
       >
-        <Stack
-          direction="row"
-          sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 3 }}
-        >
-          <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-            Settings
-          </Typography>
-          <Tooltip title="Reset settings">
-            <IconButton onClick={resetTheme} color="primary">
-              <RestartAltIcon />
-            </IconButton>
-          </Tooltip>
-        </Stack>
+        <div className="flex-1 overflow-y-auto pr-1">
+          {/* Header */}
+          <div className="flex items-center justify-between pb-4">
+            <div>
+              <h3 className="font-heading text-lg font-bold">Theme Settings</h3>
+              <p className="text-xs text-muted-foreground">Customize your portfolio appearance</p>
+            </div>
+            <div className="flex items-center gap-1">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                    onClick={resetTheme}
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Reset settings</TooltipContent>
+              </Tooltip>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                onClick={() => setOpen(false)}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
 
-        <Divider sx={{ mb: 3 }} />
+          <Separator className="my-3" />
 
-        {/* Mode Toggle */}
-        <Typography variant="subtitle2" sx={{ mb: 2, color: 'text.secondary' }}>
-          Mode
-        </Typography>
-        <Stack direction="row" spacing={2} sx={{ mb: 4 }}>
-          <ToggleOption
-            label="Light"
-            selected={mode === 'light'}
-            onClick={() => mode !== 'light' && toggleTheme()}
-            icon={<LightModeIcon color={mode === 'light' ? 'primary' : 'inherit'} />}
-          />
-          <ToggleOption
-            label="Dark"
-            selected={mode === 'dark'}
-            onClick={() => mode !== 'dark' && toggleTheme()}
-            icon={<DarkModeIcon color={mode === 'dark' ? 'primary' : 'inherit'} />}
-          />
-        </Stack>
-
-        <Divider sx={{ mb: 3 }} />
-
-        {/* Color Presets */}
-        <Typography variant="subtitle2" sx={{ mb: 2, color: 'text.secondary' }}>
-          Primary Color
-        </Typography>
-        <RadioGroup
-          row
-          value={colorPreset}
-          onChange={(e) => setColorPreset(e.target.value as ColorPreset)}
-          sx={{ gap: 2 }}
-        >
-          {COLOR_OPTIONS.map((option) => (
-            <Tooltip key={option.value} title={option.label} placement="top">
-              <FormControlLabel
-                value={option.value}
-                control={
-                  <Radio
-                    sx={{
-                      display: 'none',
-                    }}
-                  />
-                }
-                label=""
-                sx={{
-                  m: 0,
-                  width: 40,
-                  height: 40,
-                  borderRadius: '50%',
-                  bgcolor: option.color,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  border: (theme) =>
-                    colorPreset === option.value
-                      ? `solid 4px ${theme.palette.background.paper}`
-                      : 'none',
-                  boxShadow: () =>
-                    colorPreset === option.value ? `0 0 0 2px ${option.color}` : 'none',
-                  transition: 'all 0.2s ease',
-                  '&:hover': {
-                    transform: 'scale(1.1)',
-                  },
-                }}
+          {/* Mode */}
+          <div className="space-y-3 py-2">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Color Mode
+            </label>
+            <div className="flex gap-2">
+              <ToggleOption
+                label="Light"
+                selected={mode === 'light'}
+                onClick={() => mode !== 'light' && toggleTheme()}
+                icon={<Sun className="h-4 w-4" />}
               />
-            </Tooltip>
-          ))}
-        </RadioGroup>
+              <ToggleOption
+                label="Dark"
+                selected={mode === 'dark'}
+                onClick={() => mode !== 'dark' && toggleTheme()}
+                icon={<Moon className="h-4 w-4" />}
+              />
+            </div>
+          </div>
 
-        <Divider sx={{ mb: 3, mt: 4 }} />
+          <Separator className="my-3" />
 
-        {/* Theme Width Toggle */}
-        <Typography variant="subtitle2" sx={{ mb: 2, color: 'text.secondary' }}>
-          Layout Width
-        </Typography>
-        <Stack direction="row" spacing={2} sx={{ mb: 4 }}>
-          <ToggleOption
-            label="Fluid"
-            selected={themeWidth === 'fluid'}
-            onClick={() => setThemeWidth('fluid')}
-          />
-          <ToggleOption
-            label="Boxed"
-            selected={themeWidth === 'boxed'}
-            onClick={() => setThemeWidth('boxed')}
-          />
-        </Stack>
+          {/* Color Presets */}
+          <div className="space-y-3 py-2">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Primary Color
+            </label>
+            <div className="grid grid-cols-3 gap-2.5">
+              {COLOR_OPTIONS.map((option) => {
+                const isSelected = colorPreset === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => setColorPreset(option.value)}
+                    className={cn(
+                      'flex items-center gap-2 p-2 rounded-xl border text-xs font-medium transition-all',
+                      isSelected
+                        ? 'border-primary bg-primary/10 shadow-sm'
+                        : 'border-border/60 hover:bg-muted/60'
+                    )}
+                  >
+                    <span
+                      className="h-4 w-4 rounded-full flex items-center justify-center shrink-0 shadow-sm"
+                      style={{ backgroundColor: option.hex }}
+                    >
+                      {isSelected && <Check className="h-2.5 w-2.5 text-white" />}
+                    </span>
+                    <span className="truncate">{option.label.split(' ')[0]}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-        <Divider sx={{ mb: 3, mt: 4 }} />
+          <Separator className="my-3" />
 
-        {/* Sidebar Drawer Toggle */}
-        <Typography variant="subtitle2" sx={{ mb: 2, color: 'text.secondary' }}>
-          Sidebar Drawer
-        </Typography>
-        <Stack direction="row" spacing={2} sx={{ mb: 4 }}>
-          <ToggleOption
-            label="Default"
-            selected={drawerType === 'default'}
-            onClick={() => setDrawerType('default')}
-          />
-          <ToggleOption
-            label="Mini"
-            selected={drawerType === 'mini'}
-            onClick={() => setDrawerType('mini')}
-          />
-        </Stack>
-      </Drawer>
+          {/* Layout Width */}
+          <div className="space-y-3 py-2">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Layout Width
+            </label>
+            <div className="flex gap-2">
+              <ToggleOption
+                label="Boxed"
+                selected={themeWidth === 'boxed'}
+                onClick={() => setThemeWidth('boxed')}
+              />
+              <ToggleOption
+                label="Fluid"
+                selected={themeWidth === 'fluid'}
+                onClick={() => setThemeWidth('fluid')}
+              />
+            </div>
+          </div>
+
+          <Separator className="my-3" />
+
+          {/* Sidebar Drawer */}
+          <div className="space-y-3 py-2">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Sidebar Drawer
+            </label>
+            <div className="flex gap-2">
+              <ToggleOption
+                label="Default"
+                selected={drawerType === 'default'}
+                onClick={() => setDrawerType('default')}
+              />
+              <ToggleOption
+                label="Mini"
+                selected={drawerType === 'mini'}
+                onClick={() => setDrawerType('mini')}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
+
+export default ThemeCustomizer;

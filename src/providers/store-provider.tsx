@@ -1,8 +1,8 @@
 import React, { ReactNode } from 'react';
 import { Provider } from 'react-redux';
 
-// projects-imports
-import { store } from '../store/store';
+// third-party
+import { store } from '@/store/store';
 
 //--------------------- StoreProvider ---------------------
 

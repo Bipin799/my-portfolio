@@ -2,21 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
 // third-party
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { useAuth } from '@/hooks/use-auth';
 import { motion } from 'framer-motion';
-
-// material-ui
-import Button from '@mui/material/Button';
-import CircularProgress from '@mui/material/CircularProgress';
-import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-
-// projects-imports
-import { useAuth } from '../../../hooks/use-auth';
-
-//--------------------- Login ---------------------
+import { Loader2, Lock, Mail, ArrowLeft } from 'lucide-react';
 
 export function Login() {
   const { login, loading, error, isAuthenticated } = useAuth();
@@ -24,7 +15,6 @@ export function Login() {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
-  // If already authenticated, go to dashboard
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard');
@@ -37,100 +27,107 @@ export function Login() {
   };
 
   return (
-    <Stack
-      direction="column"
-      sx={{
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '100vh',
-        bgcolor: 'background.default',
-        p: 2,
-      }}
-    >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4 }}
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-background">
+      {/* Background Glow */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Return to Portfolio Link */}
+      <Link
+        to="/"
+        className="absolute top-6 left-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors p-2 rounded-xl hover:bg-muted/50"
       >
-        <Paper
-          sx={{
-            p: 5,
-            borderRadius: 3,
-            maxWidth: 450,
-            width: '100%',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
-          }}
-        >
-          <Typography variant="h4" sx={{ fontWeight: 'bold', textAlign: 'center', mb: 1 }}>
-            Welcome Back
-          </Typography>
-          <Typography color="textSecondary" sx={{ textAlign: 'center', mb: 4 }}>
-            Sign in to continue to your dashboard
-          </Typography>
+        <ArrowLeft className="w-4 h-4" />
+        Back to Portfolio
+      </Link>
 
-          {error && (
-            <Box
-              sx={{
-                bgcolor: 'error.light',
-                color: 'error.main',
-                p: 2,
-                borderRadius: 1,
-                mb: 3,
-                textAlign: 'center',
-              }}
-            >
-              <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3 }}
+        className="w-full max-w-md relative z-10"
+      >
+        <Card className="glass-card shadow-2xl border-border/80">
+          <CardHeader className="text-center pb-6">
+            <CardTitle className="text-3xl font-extrabold font-heading">
+              <span className="gradient-brand">Welcome Back</span>
+            </CardTitle>
+            <CardDescription className="text-muted-foreground mt-1">
+              Sign in to manage and view your dashboard
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            {error && (
+              <div className="mb-4 p-3 rounded-xl bg-destructive/15 border border-destructive/30 text-destructive text-sm font-medium text-center">
                 {error}
-              </Typography>
-            </Box>
-          )}
+              </div>
+            )}
 
-          <form onSubmit={handleSubmit}>
-            <TextField
-              fullWidth
-              label="Email Address"
-              type="email"
-              margin="normal"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <TextField
-              fullWidth
-              label="Password"
-              type="password"
-              margin="normal"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <Button
-              type="submit"
-              fullWidth
-              variant="contained"
-              size="large"
-              disabled={loading}
-              sx={{ mt: 3, mb: 2, py: 1.5, fontWeight: 'bold' }}
-            >
-              {loading ? <CircularProgress size={24} color="inherit" /> : 'Login'}
-            </Button>
-          </form>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-muted-foreground absolute left-3.5 top-3.5" />
+                  <Input
+                    type="email"
+                    required
+                    placeholder="admin@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+              </div>
 
-          <Typography variant="body2" sx={{ textAlign: 'center', mt: 2 }}>
-            Don't have an account?{' '}
-            <Link to="/register" style={{ color: 'inherit', textDecoration: 'none' }}>
-              <Typography
-                component="span"
-                color="primary.main"
-                sx={{ '&:hover': { textDecoration: 'underline' } }}
-              >
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-muted-foreground absolute left-3.5 top-3.5" />
+                  <Input
+                    type="password"
+                    required
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <Button
+                  type="submit"
+                  variant="gradient"
+                  disabled={loading}
+                  className="w-full h-11 text-base font-bold shadow-md shadow-primary/25 rounded-xl gap-2"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Authenticating...
+                    </>
+                  ) : (
+                    'Sign In'
+                  )}
+                </Button>
+              </div>
+            </form>
+
+            <p className="text-center text-sm text-muted-foreground mt-6">
+              Don't have an account?{' '}
+              <Link to="/register" className="text-primary font-semibold hover:underline">
                 Create one
-              </Typography>
-            </Link>
-          </Typography>
-        </Paper>
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
       </motion.div>
-    </Stack>
+    </div>
   );
 }
 

@@ -2,51 +2,43 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // third-party
+import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-
-// material-ui
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-
-//--------------------- CtaSection ---------------------
+import { ArrowRight } from 'lucide-react';
 
 export function CtaSection() {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{ py: 12, bgcolor: 'primary.main', color: 'common.white', textAlign: 'center' }}>
-      <Container maxWidth="md">
+    <div className="py-20 bg-primary text-primary-foreground text-center relative overflow-hidden">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          className="space-y-6"
         >
-          <Typography variant="h3" sx={{ fontWeight: 'bold', mb: 3 }}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading tracking-tight">
             Ready to get started?
-          </Typography>
-          <Typography variant="h6" sx={{ mb: 5, opacity: 0.9 }}>
-            Join thousands of users and elevate your productivity today.
-          </Typography>
-          <Button
-            variant="contained"
-            size="large"
-            sx={{
-              bgcolor: 'common.white',
-              color: 'primary.main',
-              px: 6,
-              py: 1.5,
-              fontSize: '1.2rem',
-              borderRadius: 8,
-              '&:hover': { bgcolor: 'grey.100' },
-            }}
-            onClick={() => navigate('/register')}
-          >
-            Create Free Account
-          </Button>
+          </h2>
+          <p className="text-base sm:text-lg opacity-90 max-w-xl mx-auto">
+            Join thousands of developers and elevate your digital experience today.
+          </p>
+          <div className="pt-2">
+            <Button
+              size="lg"
+              variant="secondary"
+              className="rounded-full px-8 font-heading font-bold gap-2 text-foreground shadow-xl"
+              onClick={() => navigate('/register')}
+            >
+              Create Free Account
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
         </motion.div>
-      </Container>
-    </Box>
+      </div>
+    </div>
   );
 }
+
+export default CtaSection;

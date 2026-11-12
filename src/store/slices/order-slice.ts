@@ -1,9 +1,7 @@
 // third-party
+import { Order } from '@/features/order/types';
+import { orderApi } from '@/services/api/order-api';
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
-
-// projects-imports
-import { Order } from '../../features/order/types';
-import { orderApi } from '../../services/api/order-api';
 
 interface OrderState {
   orders: Order[];

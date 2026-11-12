@@ -1,26 +1,28 @@
 import React, { ReactNode } from 'react';
 
-// material-ui
-import Container from '@mui/material/Container';
-import Box, { BoxProps } from '@mui/material/Box';
+// third-party
+import { useAppTheme } from '@/contexts/theme-context';
+import { cn } from 'cn';
 
-// projects-imports
-import { useAppTheme } from '../../contexts/theme-context';
-
-export interface MainCardProps extends BoxProps {
+export interface MainCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
 }
 
-export function MainCard({ children, ...other }: MainCardProps) {
+export function MainCard({ children, className, ...other }: MainCardProps) {
   const { themeWidth } = useAppTheme();
 
   return (
-    <Container
-      maxWidth={themeWidth === 'fluid' ? false : 'xl'}
-      disableGutters={themeWidth === 'fluid'}
-      sx={{ transition: 'all 0.3s ease-in-out' }}
+    <div
+      className={cn(
+        'w-full transition-all duration-300',
+        themeWidth === 'fluid' ? 'px-4 sm:px-6' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
+        className
+      )}
+      {...other}
     >
-      <Box {...other}>{children}</Box>
-    </Container>
+      {children}
+    </div>
   );
 }
+
+export default MainCard;

@@ -1,60 +1,81 @@
 import React from 'react';
 
 // third-party
+import { MainCard } from '@/components/MainCard';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Switch } from '@/components/ui/switch';
+import { useAppTheme } from '@/contexts/theme-context';
 import { motion } from 'framer-motion';
 
-// material-ui
-import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
+export const Settings = () => {
+  const { mode, toggleTheme } = useAppTheme();
 
-// projects-imports
-import { MainCard } from '../../../components/MainCard';
-
-const Settings = () => {
   return (
-    <MainCard sx={{ maxWidth: '600px', minHeight: '100vh', p: { xs: 2, md: 4 } }}>
-      <Typography variant="h4" sx={{ mb: 3, fontWeight: 'bold' }}>
-        Settings
-      </Typography>
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
-        <Paper sx={{ p: 4, borderRadius: 3, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-          <Typography variant="h6" gutterBottom>
-            Preferences
-          </Typography>
-          <FormControlLabel
-            control={<Switch defaultChecked />}
-            label="Email Notifications"
-            sx={{ display: 'block', mb: 2 }}
-          />
-          <FormControlLabel
-            control={<Switch />}
-            label="Dark Mode"
-            sx={{ display: 'block', mb: 3 }}
-          />
+    <MainCard className="max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-3xl font-extrabold font-heading tracking-tight">Settings</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          Manage your account preferences and notification controls.
+        </p>
+      </div>
 
-          <Divider sx={{ my: 3 }} />
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <Card className="glass-card border-border/70 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-lg font-bold font-heading">
+              Application Preferences
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <label className="text-sm font-semibold text-foreground">Email Notifications</label>
+                <p className="text-xs text-muted-foreground">
+                  Receive digest summaries and alert updates.
+                </p>
+              </div>
+              <Switch defaultChecked />
+            </div>
 
-          <Typography variant="h6" gutterBottom>
-            Account Security
-          </Typography>
-          <Button variant="outlined" color="primary" sx={{ mt: 1 }}>
-            Change Password
-          </Button>
+            <Separator />
 
-          <Divider sx={{ my: 3 }} />
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <label className="text-sm font-semibold text-foreground">Dark Theme Mode</label>
+                <p className="text-xs text-muted-foreground">
+                  Toggle application light or dark visual aesthetic.
+                </p>
+              </div>
+              <Switch checked={mode === 'dark'} onCheckedChange={toggleTheme} />
+            </div>
 
-          <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-            <Button variant="contained" color="primary">
-              Save Changes
-            </Button>
-          </Stack>
-        </Paper>
+            <Separator />
+
+            <div className="space-y-3">
+              <label className="text-sm font-semibold text-foreground">Account Security</label>
+              <p className="text-xs text-muted-foreground">
+                Update password and configure two-factor authentication.
+              </p>
+              <Button variant="outline" size="sm" className="rounded-xl">
+                Change Password
+              </Button>
+            </div>
+
+            <Separator />
+
+            <div className="flex justify-end pt-2">
+              <Button variant="gradient" className="rounded-xl px-6">
+                Save Changes
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </motion.div>
     </MainCard>
   );

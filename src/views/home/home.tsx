@@ -1,7 +1,7 @@
 import React from 'react';
 
-// projects-imports
-import { useAuth } from '../../hooks/use-auth';
+// third-party
+import { useAuth } from '@/hooks/use-auth';
 
 //--------------------- Home ---------------------
 

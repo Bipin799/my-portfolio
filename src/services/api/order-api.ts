@@ -1,5 +1,5 @@
-// projects-imports
-import { Order } from '../../features/order/types';
+// third-party
+import { Order } from '@/features/order/types';
 
 const MOCK_ORDERS: Order[] = [
   {

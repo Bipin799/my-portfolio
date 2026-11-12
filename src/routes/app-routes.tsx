@@ -1,10 +1,12 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
+// third-party
+import Login from '@/views/auth/login/login';
+import Register from '@/views/auth/register/register';
+import LandingView from '@/views/landing/index';
+
 // projects-imports
-import Login from '../views/auth/login/login';
-import Register from '../views/auth/register/register';
-import LandingView from '../views/landing/index';
 import { ProtectedRoutes } from './protected-route';
 
 //--------------------- AppRoutes ---------------------

@@ -1,86 +1,79 @@
 import React from 'react';
 
 // third-party
+import { MainCard } from '@/components/MainCard';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
 
-// material-ui
-import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import Grid from '@mui/material/Grid';
-import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-
-// projects-imports
-import { MainCard } from '../../../components/MainCard';
-
-const Profile = () => {
+export const Profile = () => {
   return (
-    <MainCard sx={{ maxWidth: '800px', mx: 'auto', minHeight: '100vh', p: { xs: 2, md: 4 } }}>
+    <MainCard className="max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-3xl font-extrabold font-heading tracking-tight">User Profile</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          Review and update your personal contact and identity information.
+        </p>
+      </div>
+
       <motion.div
-        initial={{ y: -20, opacity: 0 }}
+        initial={{ y: -10, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.4 }}
       >
-        <Paper
-          sx={{
-            p: 4,
-            borderRadius: 3,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
-            textAlign: 'center',
-            mb: 4,
-          }}
-        >
-          <Avatar
-            sx={{
-              width: 100,
-              height: 100,
-              mx: 'auto',
-              mb: 2,
-              bgcolor: 'primary.main',
-              fontSize: '2.5rem',
-            }}
-          >
-            A
+        <Card className="glass-card text-center p-8 border-border/70 shadow-sm flex flex-col items-center">
+          <Avatar className="w-24 h-24 mb-4 ring-4 ring-primary/20">
+            <AvatarFallback className="bg-primary text-primary-foreground font-extrabold text-3xl">
+              B
+            </AvatarFallback>
           </Avatar>
-          <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
-            Admin User
-          </Typography>
-          <Typography color="textSecondary">bipin79it@gmail.com</Typography>
-        </Paper>
+          <h2 className="text-xl font-bold font-heading">Bipin Prajapati</h2>
+          <p className="text-sm text-muted-foreground">bipin79it@gmail.com</p>
+          <span className="mt-2 text-xs font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+            Frontend Engineer
+          </span>
+        </Card>
       </motion.div>
 
       <motion.div
-        initial={{ y: 20, opacity: 0 }}
+        initial={{ y: 15, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
+        transition={{ duration: 0.4, delay: 0.1 }}
       >
-        <Paper sx={{ p: 4, borderRadius: 3, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-          <Typography variant="h6" gutterBottom>
-            Edit Profile
-          </Typography>
-          <Grid container spacing={3}>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth label="First Name" defaultValue="Admin" margin="normal" />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth label="Last Name" defaultValue="User" margin="normal" />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <TextField
-                fullWidth
-                label="Email"
-                defaultValue="bipin79it@gmail.com"
-                margin="normal"
-              />
-            </Grid>
-          </Grid>
-          <Stack direction="row" sx={{ justifyContent: 'flex-end', mt: 3 }}>
-            <Button variant="contained">Update Profile</Button>
-          </Stack>
-        </Paper>
+        <Card className="glass-card border-border/70 shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-lg font-bold font-heading">Personal Details</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold uppercase text-muted-foreground">
+                  First Name
+                </label>
+                <Input defaultValue="Bipin" />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold uppercase text-muted-foreground">
+                  Last Name
+                </label>
+                <Input defaultValue="Prajapati" />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase text-muted-foreground">Email</label>
+              <Input type="email" defaultValue="bipin79it@gmail.com" />
+            </div>
+
+            <div className="flex justify-end pt-3">
+              <Button variant="gradient" className="rounded-xl px-6">
+                Update Profile
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </motion.div>
     </MainCard>
   );

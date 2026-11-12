@@ -1,213 +1,133 @@
 import React from 'react';
 
 // third-party
+import { Github, Linkedin } from '@/components/icons/social-icons';
+import { Separator } from '@/components/ui/separator';
 import { motion } from 'framer-motion';
+import { Mail, Phone, Heart, Code2, MessageCircle } from 'lucide-react';
 
-// material-ui
-import { useTheme } from '@mui/material';
-import Container from '@mui/material/Container';
-import Divider from '@mui/material/Divider';
-import Grid from '@mui/material/Grid';
-import IconButton from '@mui/material/IconButton';
-import Link from '@mui/material/Link';
-import Stack from '@mui/material/Stack';
-import Tooltip from '@mui/material/Tooltip';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-
-// assets
-import {
-  Facebook,
-  Instagram,
-  WhatsApp,
-  Email,
-  GitHub,
-  LinkedIn,
-  Code,
-  Favorite,
-} from '@mui/icons-material';
-
-const Footer = () => {
-  const theme = useTheme();
+export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     {
-      icon: <Facebook />,
-      label: 'Facebook',
-      href: 'https://www.facebook.com/share/15mszAFrQW/',
-      color: '#1877F2',
-    },
-    {
-      icon: <Instagram />,
-      label: 'Instagram',
-      href: 'https://www.instagram.com/bipin.prajapati__?igsh=Y2hiM20wdXFscnM4',
-      color: '#E4405F',
-    },
-    {
-      icon: <WhatsApp />,
+      icon: <MessageCircle className="w-4 h-4" />,
       label: 'WhatsApp',
       href: 'https://wa.me/7990081209',
-      color: '#25D366',
     },
     {
-      icon: <Email />,
+      icon: <Mail className="w-4 h-4" />,
       label: 'Email',
       href: 'mailto:bipin79it@gmail.com',
-      color: '#EA4335',
     },
     {
-      icon: <GitHub />,
+      icon: <Github className="w-4 h-4" />,
       label: 'GitHub',
       href: 'https://github.com/Bipin799/',
-      color: '#181717',
     },
     {
-      icon: <LinkedIn />,
+      icon: <Linkedin className="w-4 h-4" />,
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/bipin-prajapati-79au',
-      color: '#0A66C2',
     },
   ];
 
-  const footerLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Projects', href: '/gallery' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Contact', href: '/contact' },
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
+  const quickLinks = [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Portfolio', href: '#gallery' },
+    { label: 'Contact', href: '#contact' },
   ];
 
   return (
-    <Box
-      component="footer"
-      sx={{
-        backgroundColor: theme.palette.mode === 'dark' ? 'background.paper' : 'primary.dark',
-        color: 'text.primary',
-        py: 6,
-        mt: 'auto',
-        borderTop: `1px solid ${theme.palette.divider}`,
-      }}
-    >
-      <Container maxWidth="lg">
-        <Grid container spacing={4}>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
-              Bipin
-            </Typography>
-            <Typography variant="body2" sx={{ mb: 2 }}>
-              Frontend Developer specializing in React, JavaScript, and modern web technologies.
-              Creating beautiful, responsive, and user-friendly web applications.
-            </Typography>
-            <Stack direction="row" sx={{ gap: 1 }}>
+    <footer className="border-t border-border/80 bg-background/80 backdrop-blur-md pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
+          {/* Brand Info */}
+          <div className="md:col-span-5 space-y-4">
+            <h3 className="font-heading font-extrabold text-2xl tracking-wide bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-400 bg-clip-text text-transparent">
+              BIPIN PRAJAPATI
+            </h3>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
+              Frontend Engineer specializing in React, TypeScript, and modern styling architectures.
+              Crafting accessible, fluid, and scalable user interfaces.
+            </p>
+            <div className="flex items-center gap-2 pt-2">
               {socialLinks.map((social, index) => (
-                <Tooltip key={index} title={social.label} arrow>
-                  <motion.div whileHover={{ y: -2 }}>
-                    <IconButton
-                      aria-label={social.label}
-                      component={Link}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      sx={{
-                        color: 'text.primary',
-                        '&:hover': {
-                          backgroundColor: social.color,
-                          color: 'common.white',
-                        },
-                      }}
-                    >
-                      {social.icon}
-                    </IconButton>
-                  </motion.div>
-                </Tooltip>
+                <motion.a
+                  key={index}
+                  whileHover={{ y: -3 }}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  className="p-2.5 rounded-xl border border-border/70 bg-card hover:bg-primary hover:text-white hover:border-primary transition-all duration-200"
+                >
+                  {social.icon}
+                </motion.a>
               ))}
-            </Stack>
-          </Grid>
+            </div>
+          </div>
 
-          <Grid size={{ xs: 6, md: 2 }}>
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
-              Quick Links
-            </Typography>
-            {footerLinks.slice(0, 3).map((link, index) => (
-              <Link
-                key={index}
-                href={link.href}
-                color="inherit"
-                underline="hover"
-                sx={{
-                  display: 'block',
-                  mb: 1,
-                  transition: 'all 0.3s ease',
-                  '&:hover': {
-                    color: 'primary.main',
-                    transform: 'translateX(4px)',
-                  },
-                }}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </Grid>
+          {/* Quick Links */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-foreground">
+              Navigation
+            </h4>
+            <ul className="space-y-2">
+              {quickLinks.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors font-medium"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <Grid size={{ xs: 6, md: 2 }}>
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
-              Legal
-            </Typography>
-            {footerLinks.slice(3).map((link, index) => (
-              <Link
-                key={index}
-                href={link.href}
-                color="inherit"
-                underline="hover"
-                sx={{
-                  display: 'block',
-                  mb: 1,
-                  transition: 'all 0.3s ease',
-                  '&:hover': {
-                    color: 'primary.main',
-                    transform: 'translateX(4px)',
-                  },
-                }}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </Grid>
+          {/* Contact Details */}
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-foreground">
+              Direct Contact
+            </h4>
+            <div className="space-y-2.5 text-sm text-muted-foreground">
+              <p className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-primary shrink-0" />
+                <a href="mailto:bipin79it@gmail.com" className="hover:text-foreground">
+                  bipin79it@gmail.com
+                </a>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-primary shrink-0" />
+                <a href="tel:+918238699119" className="hover:text-foreground">
+                  +91 8238699119
+                </a>
+              </p>
+              <p className="text-xs text-muted-foreground/80 pt-1">
+                Based in Ankleshwar / Surat, Gujarat, India
+              </p>
+            </div>
+          </div>
+        </div>
 
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Typography variant="h6" gutterBottom sx={{ fontWeight: 700 }}>
-              Get In Touch
-            </Typography>
-            <Typography variant="body2" sx={{ mb: 1 }}>
-              <Email sx={{ verticalAlign: 'middle', mr: 1 }} />
-              bipin79it@gmail.com
-            </Typography>
-            <Typography variant="body2" sx={{ mb: 1 }}>
-              <WhatsApp sx={{ verticalAlign: 'middle', mr: 1 }} />
-              +91 7990081209
-            </Typography>
-            <Typography variant="body2">Based in India</Typography>
-          </Grid>
-        </Grid>
+        <Separator className="my-6" />
 
-        <Divider sx={{ my: 4, borderColor: 'divider' }} />
-
-        <Stack sx={{ alignItems: 'center', gap: 0.5 }}>
-          <Typography variant="body2" align="center">
-            © {currentYear} Bipin. All rights reserved.
-          </Typography>
-          <Typography variant="body2" align="center" sx={{ mt: 1 }}>
-            Made with <Favorite fontSize="small" color="error" /> and <Code fontSize="small" />{' '}
-            using React & Material-UI
-          </Typography>
-          <Typography variant="caption" align="center" sx={{ display: 'block', mt: 1 }}>
-            Version {import.meta.env.VITE_APP_VERSION || '1.0.0'}
-          </Typography>
-        </Stack>
-      </Container>
-    </Box>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground pt-4">
+          <p>Â© {currentYear} Bipin Prajapati. All rights reserved.</p>
+          <div className="flex items-center gap-1.5">
+            <span>Built with</span>
+            <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline" />
+            <span>and</span>
+            <Code2 className="w-3.5 h-3.5 text-primary inline" />
+            <span>using React, Vite, Tailwind CSS &amp; shadcn/ui</span>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 };
 

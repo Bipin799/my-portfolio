@@ -1,9 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 
-// projects-imports
-import { authApi } from '../services/api/auth-api';
-import { loginStart, loginSuccess, loginFailure, logout } from '../store/slices/auth-slice';
-import { RootState, AppDispatch } from '../store/store';
+// third-party
+import { authApi } from '@/services/api/auth-api';
+import { loginStart, loginSuccess, loginFailure, logout } from '@/store/slices/auth-slice';
+import { RootState, AppDispatch } from '@/store/store';
 
 export const useAuth = () => {
   const dispatch = useDispatch<AppDispatch>();

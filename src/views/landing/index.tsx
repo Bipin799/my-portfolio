@@ -1,39 +1,17 @@
-import React from 'react';
-
 // third-party
+import Footer from '@/components/Footer/Footer';
+import { LandingNavbar } from '@/components/common/header/landing-navbar';
+import About from '@/sections/landing/About/About';
+import Contact from '@/sections/landing/Contact/Contact';
+import Gallery from '@/sections/landing/Gallery/Gallery';
+import Home from '@/sections/landing/Home/Home';
+import Skills from '@/sections/landing/Skills/Skills';
 import { motion } from 'framer-motion';
-
-// material-ui
-import { useTheme } from '@mui/material';
-import Box from '@mui/material/Box';
-
-// projects-imports
-import { LandingNavbar } from '../../components/common/header/landing-navbar';
-import About from '../../sections/landing/About/About';
-import Contact from '../../sections/landing/Contact/Contact';
-import Gallery from '../../sections/landing/Gallery/Gallery';
-import Home from '../../sections/landing/Home/Home';
-import Skills from '../../sections/landing/Skills/Skills';
 
 //--------------------- Background Blobs ---------------------
 const BackgroundBlobs = () => {
-  const theme = useTheme();
   return (
-    <Box
-      sx={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        overflow: 'hidden',
-        zIndex: -1,
-        background:
-          theme.palette.mode === 'dark'
-            ? `radial-gradient(circle at 50% 50%, ${theme.palette.background.default} 0%, ${theme.palette.common.black} 100%)`
-            : `radial-gradient(circle at 50% 50%, ${theme.palette.common.white} 0%, ${theme.palette.background.default} 100%)`,
-      }}
-    >
+    <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-radial-gradient">
       {/* Top Left Primary Blob */}
       <motion.div
         animate={{
@@ -47,17 +25,7 @@ const BackgroundBlobs = () => {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        style={{
-          position: 'absolute',
-          top: '-15%',
-          left: '-10%',
-          width: '50vw',
-          height: '50vw',
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${theme.palette.primary.main} 0%, transparent 70%)`,
-          opacity: theme.palette.mode === 'dark' ? 0.15 : 0.08,
-          filter: 'blur(80px)',
-        }}
+        className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-br from-primary/20 via-blue-500/10 to-transparent blur-3xl opacity-70 dark:opacity-40"
       />
 
       {/* Bottom Right Secondary Blob */}
@@ -73,92 +41,63 @@ const BackgroundBlobs = () => {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        style={{
-          position: 'absolute',
-          bottom: '-20%',
-          right: '-10%',
-          width: '60vw',
-          height: '60vw',
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${theme.palette.secondary.main} 0%, transparent 70%)`,
-          opacity: theme.palette.mode === 'dark' ? 0.15 : 0.08,
-          filter: 'blur(100px)',
-        }}
+        className="absolute -bottom-[20%] -right-[10%] w-[65vw] h-[65vw] rounded-full bg-gradient-to-tl from-teal-500/20 via-emerald-500/10 to-transparent blur-3xl opacity-70 dark:opacity-40"
       />
 
       {/* Center Accent Blob */}
       <motion.div
         animate={{
-          scale: [1, 1.5, 1],
-          x: ['0%', '20%', '-20%', '0%'],
-          y: ['0%', '-20%', '20%', '0%'],
+          scale: [1, 1.4, 1],
+          x: ['0%', '15%', '-15%', '0%'],
+          y: ['0%', '-15%', '15%', '0%'],
         }}
         transition={{
           duration: 30,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        style={{
-          position: 'absolute',
-          top: '30%',
-          left: '30%',
-          width: '40vw',
-          height: '40vw',
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${theme.palette.info.main} 0%, transparent 70%)`,
-          opacity: theme.palette.mode === 'dark' ? 0.1 : 0.05,
-          filter: 'blur(120px)',
-        }}
+        className="absolute top-[30%] left-[30%] w-[40vw] h-[40vw] rounded-full bg-gradient-to-tr from-indigo-500/15 via-purple-500/10 to-transparent blur-3xl opacity-60 dark:opacity-30"
       />
-    </Box>
+    </div>
   );
 };
 
 //--------------------- LandingView ---------------------
-
 export function LandingView() {
   return (
-    <Box sx={{ overflowX: 'hidden', position: 'relative', minHeight: '100vh' }}>
+    <div className="overflow-x-hidden relative min-h-screen">
       <BackgroundBlobs />
       <LandingNavbar />
 
-      <Box id="home" sx={{ pt: { xs: 12, md: 16 } }}>
-        <Home />
-      </Box>
+      <main>
+        <section id="home" className="pt-24 md:pt-32 pb-16">
+          <Home />
+        </section>
 
-      {/* Decorative Divider */}
-      <Box
-        sx={{
-          width: '100%',
-          height: '1px',
-          background: 'linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.2), transparent)',
-        }}
-      />
+        {/* Decorative Divider */}
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-300 dark:via-slate-800 to-transparent" />
 
-      <Box id="about" sx={{ pt: 12, pb: 6 }}>
-        <About />
-      </Box>
+        <section id="about" className="py-20">
+          <About />
+        </section>
 
-      <Box id="skills" sx={{ pt: 12, pb: 6 }}>
-        <Skills />
-      </Box>
+        <section id="skills" className="py-20">
+          <Skills />
+        </section>
 
-      <Box
-        sx={{
-          width: '100%',
-          height: '1px',
-          background: 'linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.2), transparent)',
-        }}
-      />
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-300 dark:via-slate-800 to-transparent" />
 
-      <Box id="gallery" sx={{ pt: 12, pb: 6 }}>
-        <Gallery />
-      </Box>
+        <section id="gallery" className="py-20">
+          <Gallery />
+        </section>
 
-      <Box id="contact" sx={{ pt: 12, pb: 12 }}>
-        <Contact />
-      </Box>
-    </Box>
+        <section id="contact" className="py-20">
+          <Contact />
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
 
