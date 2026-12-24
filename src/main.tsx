@@ -1,0 +1,13 @@
+import React from 'react';
+
+//--------------------- Main ---------------------
+
+export function Main() {
+  return (
+    <div>
+      <h1>Main Component</h1>
+    </div>
+  );
+}
+
+export default Main;

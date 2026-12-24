@@ -1,74 +1,73 @@
-<<<<<<< HEAD
-# Getting Started with Create React App
+# Bipin Prajapati — Portfolio & Workspace
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React frontend portfolio and dashboard built with React 19, TypeScript, Vite, Tailwind CSS v4, Base UI primitives, Redux Toolkit, and React Router.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 24 (or a Vite 8-compatible supported Node.js release)
+- npm
+- A backend implementing the API contract below for login, registration, orders, and users
 
-### `npm start`
+## Getting started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Install dependencies:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+   ```bash
+   npm ci
+   ```
 
-### `npm test`
+2. Create a local environment file:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+   ```bash
+   cp .env.example .env
+   ```
 
-### `npm run build`
+3. Set `VITE_API_BASE_URL` to your backend API base URL. The default `/api` assumes the frontend and backend are served from the same origin or that the development server is configured to proxy `/api`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+4. Start the frontend:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```bash
+   npm start
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+5. Create a production build:
 
-### `npm run eject`
+   ```bash
+   npm run build
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Backend API contract
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This repository contains the frontend only. It does not include a backend, database, user store, or server-side authentication implementation. The dashboard requires a backend for real data.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The frontend expects these endpoints relative to `VITE_API_BASE_URL`:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Method | Endpoint | Expected response |
+| --- | --- | --- |
+| POST | `/auth/login` | `{ "user": { "id": "…", "name": "…", "email": "…" } }` |
+| POST | `/auth/register` | Successful response when the account is created |
+| GET | `/auth/me` | `{ "user": { "id": "…", "name": "…", "email": "…" } }` |
+| POST | `/auth/logout` | Successful response after invalidating the session |
+| GET | `/orders` | An array of orders or `{ "orders": [...] }` |
+| GET | `/users` | An array of users or `{ "users": [...] }` |
 
-## Learn More
+### Authentication security
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- The backend must set and clear an `HttpOnly`, `Secure`, appropriately `SameSite` session cookie.
+- The frontend sends requests with credentials enabled and does not store access tokens or passwords in `localStorage`.
+- For cross-origin deployments, configure the backend CORS allowlist for the exact frontend origin and enable credentialed requests. Do not use wildcard origins with credentials.
+- Protect state-changing cookie-authenticated endpoints against CSRF using an appropriate same-site policy and/or CSRF token.
+- The backend must validate credentials, enforce authorization on protected resources, hash passwords, and rate-limit authentication endpoints. Frontend route guards are not server-side authorization.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Dashboard data
 
-### Code Splitting
+Orders and users are fetched from the API. The analytics screen is explicitly a UI preview until a real analytics endpoint is implemented; its chart values are illustrative and must not be treated as production metrics.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Quality checks
 
-### Analyzing the Bundle Size
+```bash
+npm run lint
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-=======
-# my-portfolio
->>>>>>> c674e4540677e4971efa558267d96c970cac27a4
+GitHub Actions runs linting and the production build on pushes and pull requests targeting both `dev` and `master`.
