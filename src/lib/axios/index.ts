@@ -1,18 +1,14 @@
-// third-party
 import axios from 'axios';
 
+import { appEnv } from '@/config/env';
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api',
-  timeout: 10000,
+  baseURL: appEnv.apiBaseUrl,
+  timeout: 15000,
   headers: {
+    Accept: 'application/json',
     'Content-Type': 'application/json',
   },
-});
-
-apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token && config.headers) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
+  // Authentication is handled by a server-set HttpOnly cookie.
+  withCredentials: true,
 });
