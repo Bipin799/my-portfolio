@@ -25,7 +25,7 @@ const itemVariants = {
 
 const experience = [
   {
-    role: 'React JS Developer',
+    role: 'React JS Intern',
     company: 'IT Idol Technologies - Valsad',
     period: 'Jun 2024 - Apr 2025',
     description: 'Worked on admin-template interfaces using React. Focused on UI implementation, reusable components, responsive layouts, and frontend state management with Redux. Collaborated on improving and maintaining existing screens.',

@@ -9,7 +9,7 @@ import { Mail, Phone, Heart, Code2, MessageCircle } from 'lucide-react';
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
   const socialLinks = [
-    { icon: <MessageCircle className="w-4 h-4" />, label: 'WhatsApp', href: 'https://wa.me/918238699119' },
+    { icon: <MessageCircle className="w-4 h-4" />, label: 'WhatsApp', href: 'https://wa.me/7990081209' },
     { icon: <Mail className="w-4 h-4" />, label: 'Email', href: 'mailto:bipin79it@gmail.com' },
     { icon: <Github className="w-4 h-4" />, label: 'GitHub', href: 'https://github.com/Bipin799/' },
     { icon: <Linkedin className="w-4 h-4" />, label: 'LinkedIn', href: 'https://www.linkedin.com/in/bipin-prajapati-79au' },
