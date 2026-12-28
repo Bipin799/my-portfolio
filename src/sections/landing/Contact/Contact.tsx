@@ -9,8 +9,18 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 
 const contactInfo = [
-  { icon: <Mail className="w-5 h-5" />, title: 'Email', value: 'bipin79it@gmail.com', link: 'mailto:bipin79it@gmail.com' },
-  { icon: <Phone className="w-5 h-5" />, title: 'Phone', value: '+91 8238699119', link: 'tel:+918238699119' },
+  {
+    icon: <Mail className="w-5 h-5" />,
+    title: 'Email',
+    value: 'bipin79it@gmail.com',
+    link: 'mailto:bipin79it@gmail.com',
+  },
+  {
+    icon: <Phone className="w-5 h-5" />,
+    title: 'Phone',
+    value: '+91 8238699119',
+    link: 'tel:+918238699119',
+  },
   { icon: <MapPin className="w-5 h-5" />, title: 'Location', value: 'Gujarat, India' },
 ];
 
@@ -60,17 +70,28 @@ export const Contact = () => {
                         {info.icon}
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{info.title}</p>
-                        <p className="text-sm sm:text-base font-bold text-foreground">{info.value}</p>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          {info.title}
+                        </p>
+                        <p className="text-sm sm:text-base font-bold text-foreground">
+                          {info.value}
+                        </p>
                       </div>
                     </>
                   );
                   return info.link ? (
-                    <a key={info.title} href={info.link} className="flex items-center gap-4 p-4 rounded-2xl glass-card glass-card-hover border border-border/70">
+                    <a
+                      key={info.title}
+                      href={info.link}
+                      className="flex items-center gap-4 p-4 rounded-2xl glass-card glass-card-hover border border-border/70"
+                    >
                       {content}
                     </a>
                   ) : (
-                    <div key={info.title} className="flex items-center gap-4 p-4 rounded-2xl glass-card border border-border/70">
+                    <div
+                      key={info.title}
+                      className="flex items-center gap-4 p-4 rounded-2xl glass-card border border-border/70"
+                    >
                       {content}
                     </div>
                   );
@@ -79,15 +100,35 @@ export const Contact = () => {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Connect Across Channels</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                Connect Across Channels
+              </p>
               <div className="flex items-center gap-3">
                 {[
-                  { icon: <Github className="w-5 h-5" />, link: 'https://github.com/Bipin799/', label: 'GitHub' },
-                  { icon: <Linkedin className="w-5 h-5" />, link: 'https://www.linkedin.com/in/bipin-prajapati-79au', label: 'LinkedIn' },
-                  { icon: <Twitter className="w-5 h-5" />, link: 'https://x.com/BipinPra710', label: 'Twitter' },
+                  {
+                    icon: <Github className="w-5 h-5" />,
+                    link: 'https://github.com/Bipin799/',
+                    label: 'GitHub',
+                  },
+                  {
+                    icon: <Linkedin className="w-5 h-5" />,
+                    link: 'https://www.linkedin.com/in/bipin-prajapati-79au',
+                    label: 'LinkedIn',
+                  },
+                  {
+                    icon: <Twitter className="w-5 h-5" />,
+                    link: 'https://x.com/BipinPra710',
+                    label: 'Twitter',
+                  },
                 ].map((social) => (
-                  <a key={social.label} href={social.link} target="_blank" rel="noopener noreferrer" aria-label={social.label}
-                    className="p-3 rounded-xl border border-border/70 bg-background/50 hover:bg-primary hover:text-white transition-colors">
+                  <a
+                    key={social.label}
+                    href={social.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="p-3 rounded-xl border border-border/70 bg-background/50 hover:bg-primary hover:text-white transition-colors"
+                  >
                     {social.icon}
                   </a>
                 ))}
@@ -99,28 +140,86 @@ export const Contact = () => {
             <div className="glass-card rounded-2xl p-6 sm:p-8 border border-border/70">
               <h3 className="text-2xl font-bold font-heading mb-2">Send Me a Message</h3>
               <p className="text-sm text-muted-foreground mb-6">
-                This form opens your default email app with the message filled in. You can review it before sending.
+                This form opens your default email app with the message filled in. You can review it
+                before sending.
               </p>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-name" className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Your Name</label>
-                    <Input id="contact-name" name="name" value={formData.name} onChange={handleChange} autoComplete="name" placeholder="Your name" required />
+                    <label
+                      htmlFor="contact-name"
+                      className="text-xs font-semibold text-muted-foreground uppercase tracking-wide"
+                    >
+                      Your Name
+                    </label>
+                    <Input
+                      id="contact-name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      autoComplete="name"
+                      placeholder="Your name"
+                      required
+                    />
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-email" className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Your Email</label>
-                    <Input id="contact-email" name="email" type="email" value={formData.email} onChange={handleChange} autoComplete="email" placeholder="you@example.com" required />
+                    <label
+                      htmlFor="contact-email"
+                      className="text-xs font-semibold text-muted-foreground uppercase tracking-wide"
+                    >
+                      Your Email
+                    </label>
+                    <Input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
                   </div>
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-subject" className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Subject</label>
-                  <Input id="contact-subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Job opportunity / Project inquiry" required />
+                  <label
+                    htmlFor="contact-subject"
+                    className="text-xs font-semibold text-muted-foreground uppercase tracking-wide"
+                  >
+                    Subject
+                  </label>
+                  <Input
+                    id="contact-subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    placeholder="Job opportunity / Project inquiry"
+                    required
+                  />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-message" className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Message</label>
-                  <Textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} rows={5} placeholder="Write your message..." required />
+                  <label
+                    htmlFor="contact-message"
+                    className="text-xs font-semibold text-muted-foreground uppercase tracking-wide"
+                  >
+                    Message
+                  </label>
+                  <Textarea
+                    id="contact-message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={5}
+                    placeholder="Write your message..."
+                    required
+                  />
                 </div>
-                <Button type="submit" variant="gradient" size="lg" className="w-full sm:w-auto px-8 gap-2 font-heading font-bold rounded-xl">
+                <Button
+                  type="submit"
+                  variant="gradient"
+                  size="lg"
+                  className="w-full sm:w-auto px-8 gap-2 font-heading font-bold rounded-xl"
+                >
                   <Send className="w-5 h-5" /> Open Email App
                 </Button>
               </form>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+// third-party
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -25,7 +26,9 @@ export function Register() {
       await authApi.register({ name: name.trim(), email: email.trim(), password });
       navigate('/login', { replace: true, state: { registrationComplete: true } });
     } catch (requestError) {
-      setError(getApiErrorMessage(requestError, 'Unable to create your account. Please try again.'));
+      setError(
+        getApiErrorMessage(requestError, 'Unable to create your account. Please try again.')
+      );
     } finally {
       setLoading(false);
     }
@@ -61,41 +64,105 @@ export function Register() {
           </CardHeader>
 
           <CardContent>
-            {error && <p className="mb-4 rounded-xl bg-destructive/15 p-3 text-center text-sm text-destructive" role="alert">{error}</p>}
+            {error && (
+              <p
+                className="mb-4 rounded-xl bg-destructive/15 p-3 text-center text-sm text-destructive"
+                role="alert"
+              >
+                {error}
+              </p>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="register-name" className="text-xs font-semibold uppercase text-muted-foreground">Full Name</label>
+                <label
+                  htmlFor="register-name"
+                  className="text-xs font-semibold uppercase text-muted-foreground"
+                >
+                  Full Name
+                </label>
                 <div className="relative">
                   <User className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
-                  <Input id="register-name" autoComplete="name" required minLength={2} value={name} onChange={(event) => setName(event.target.value)} placeholder="Your full name" className="pl-10" />
+                  <Input
+                    id="register-name"
+                    autoComplete="name"
+                    required
+                    minLength={2}
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    placeholder="Your full name"
+                    className="pl-10"
+                  />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="register-email" className="text-xs font-semibold uppercase text-muted-foreground">Email Address</label>
+                <label
+                  htmlFor="register-email"
+                  className="text-xs font-semibold uppercase text-muted-foreground"
+                >
+                  Email Address
+                </label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
-                  <Input id="register-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="pl-10" />
+                  <Input
+                    id="register-email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="you@example.com"
+                    className="pl-10"
+                  />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="register-password" className="text-xs font-semibold uppercase text-muted-foreground">Password</label>
+                <label
+                  htmlFor="register-password"
+                  className="text-xs font-semibold uppercase text-muted-foreground"
+                >
+                  Password
+                </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
-                  <Input id="register-password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" className="pl-10" />
+                  <Input
+                    id="register-password"
+                    type="password"
+                    autoComplete="new-password"
+                    required
+                    minLength={8}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    placeholder="At least 8 characters"
+                    className="pl-10"
+                  />
                 </div>
               </div>
 
-              <Button type="submit" variant="gradient" disabled={loading} className="h-11 w-full gap-2 rounded-xl text-base font-bold shadow-md shadow-primary/25">
-                {loading ? <><Loader2 className="h-4 w-4 animate-spin" />Creating Account...</> : 'Register'}
+              <Button
+                type="submit"
+                variant="gradient"
+                disabled={loading}
+                className="h-11 w-full gap-2 rounded-xl text-base font-bold shadow-md shadow-primary/25"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Creating Account...
+                  </>
+                ) : (
+                  'Register'
+                )}
               </Button>
             </form>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Already have an account?{' '}
-              <Link to="/login" className="font-semibold text-primary hover:underline">Sign In</Link>
+              <Link to="/login" className="font-semibold text-primary hover:underline">
+                Sign In
+              </Link>
             </p>
           </CardContent>
         </Card>

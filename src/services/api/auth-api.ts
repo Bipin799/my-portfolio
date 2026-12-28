@@ -1,7 +1,7 @@
-import axios from 'axios';
-
-import { apiClient } from '@/lib/axios';
+// third-party
 import type { AuthUser, LoginCredentials, RegisterPayload } from '@/features/auth/types';
+import { apiClient } from '@/lib/axios';
+import axios from 'axios';
 
 interface AuthResponse {
   user: AuthUser;

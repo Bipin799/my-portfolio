@@ -2,16 +2,16 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 // third-party
+import { DashboardLayout } from '@/components/layout/dashboard-layout/dashboard-layout';
 import Login from '@/views/auth/login/login';
 import Register from '@/views/auth/register/register';
-import LandingView from '@/views/landing/index';
-import { DashboardLayout } from '@/components/layout/dashboard-layout/dashboard-layout';
 import Analytics from '@/views/dashboard/analytics/analytics';
 import ComponentsView from '@/views/dashboard/components/components-view';
 import Dashboard from '@/views/dashboard/dashboard/dashboard';
 import Profile from '@/views/dashboard/profile/profile';
 import Settings from '@/views/dashboard/settings/settings';
 import Users from '@/views/dashboard/users/users';
+import LandingView from '@/views/landing/index';
 
 // projects-imports
 import { ProtectedRoutes } from './protected-route';

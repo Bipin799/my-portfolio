@@ -1,5 +1,6 @@
-import { apiClient } from '@/lib/axios';
+// third-party
 import type { Order } from '@/features/order/types';
+import { apiClient } from '@/lib/axios';
 
 interface OrdersResponse {
   orders: Order[];

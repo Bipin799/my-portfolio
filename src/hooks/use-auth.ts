@@ -1,6 +1,8 @@
 import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+// third-party
+import type { LoginCredentials } from '@/features/auth/types';
 import { authApi, getApiErrorMessage } from '@/services/api/auth-api';
 import {
   clearAuthError,
@@ -11,7 +13,6 @@ import {
   sessionCheckFailure,
   sessionCheckSuccess,
 } from '@/store/slices/auth-slice';
-import type { LoginCredentials } from '@/features/auth/types';
 import type { AppDispatch, RootState } from '@/store/store';
 
 export const useAuth = () => {

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 
+// projects-imports
 import { ThemeCustomizer } from './components/ThemeCustomizer';
 import { TooltipProvider } from './components/ui/tooltip';
 import { AppThemeProvider } from './contexts/theme-context';

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 
+// third-party
 import { useAuth } from '@/hooks/use-auth';
 
 export function ProtectedRoutes() {
@@ -18,7 +19,10 @@ export function ProtectedRoutes() {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-3 p-6 text-center">
         <p className="text-sm text-destructive">{error}</p>
-        <button className="text-sm font-semibold text-primary underline" onClick={() => window.location.reload()}>
+        <button
+          className="text-sm font-semibold text-primary underline"
+          onClick={() => window.location.reload()}
+        >
           Try again
         </button>
       </main>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+// third-party
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -69,7 +70,10 @@ export function Login() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="login-email" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <label
+                  htmlFor="login-email"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                >
                   Email Address
                 </label>
                 <div className="relative">
@@ -91,7 +95,10 @@ export function Login() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="login-password" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <label
+                  htmlFor="login-password"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                >
                   Password
                 </label>
                 <div className="relative">

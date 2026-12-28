@@ -1,6 +1,6 @@
-import axios from 'axios';
-
+// third-party
 import { appEnv } from '@/config/env';
+import axios from 'axios';
 
 export const apiClient = axios.create({
   baseURL: appEnv.apiBaseUrl,
