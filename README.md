@@ -42,14 +42,14 @@ This repository contains the frontend only. It does not include a backend, datab
 
 The frontend expects these endpoints relative to `VITE_API_BASE_URL`:
 
-| Method | Endpoint | Expected response |
-| --- | --- | --- |
-| POST | `/auth/login` | `{ "user": { "id": "…", "name": "…", "email": "…" } }` |
-| POST | `/auth/register` | Successful response when the account is created |
-| GET | `/auth/me` | `{ "user": { "id": "…", "name": "…", "email": "…" } }` |
-| POST | `/auth/logout` | Successful response after invalidating the session |
-| GET | `/orders` | An array of orders or `{ "orders": [...] }` |
-| GET | `/users` | An array of users or `{ "users": [...] }` |
+| Method | Endpoint         | Expected response                                      |
+| ------ | ---------------- | ------------------------------------------------------ |
+| POST   | `/auth/login`    | `{ "user": { "id": "…", "name": "…", "email": "…" } }` |
+| POST   | `/auth/register` | Successful response when the account is created        |
+| GET    | `/auth/me`       | `{ "user": { "id": "…", "name": "…", "email": "…" } }` |
+| POST   | `/auth/logout`   | Successful response after invalidating the session     |
+| GET    | `/orders`        | An array of orders or `{ "orders": [...] }`            |
+| GET    | `/users`         | An array of users or `{ "users": [...] }`              |
 
 ### Authentication security
 
@@ -70,4 +70,4 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions runs linting and the production build on pushes and pull requests targeting both `dev` and `master`.
+GitHub Actions runs linting and the production build on pushes and pull requests targeting both `dev` and `master`
