@@ -76,7 +76,7 @@ const Home = () => {
         <motion.div variants={itemVariants} className="relative z-10 mb-7">
           <motion.img
             whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
-            src={photo}
+            src={typeof photo === 'string' ? photo : photo.src}
             alt="Portrait of Bipin Prajapati"
             className="relative z-10 w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full object-cover border-4 border-background shadow-2xl"
           />

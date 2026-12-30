@@ -1,6 +1,11 @@
 node_modules
 build
 dist
+.next
+out
+.vercel
+next-env.d.ts
 coverage
 *.log
 .env
+.env.*

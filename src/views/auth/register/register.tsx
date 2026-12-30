@@ -1,5 +1,6 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 
 // third-party
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,8 @@ import { Input } from '@/components/ui/input';
 import { authApi, getApiErrorMessage } from '@/services/api/auth-api';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Loader2, Lock, Mail, User } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export function Register() {
   const [name, setName] = useState('');
@@ -15,7 +18,7 @@ export function Register() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -24,7 +27,7 @@ export function Register() {
 
     try {
       await authApi.register({ name: name.trim(), email: email.trim(), password });
-      navigate('/login', { replace: true, state: { registrationComplete: true } });
+      router.replace('/login?registered=1');
     } catch (requestError) {
       setError(
         getApiErrorMessage(requestError, 'Unable to create your account. Please try again.')
@@ -40,7 +43,7 @@ export function Register() {
       <div className="pointer-events-none absolute bottom-1/4 left-1/4 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl" />
 
       <Link
-        to="/"
+        href="/"
         className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-xl p-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
@@ -160,7 +163,7 @@ export function Register() {
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Already have an account?{' '}
-              <Link to="/login" className="font-semibold text-primary hover:underline">
+              <Link href="/login" className="font-semibold text-primary hover:underline">
                 Sign In
               </Link>
             </p>

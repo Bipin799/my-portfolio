@@ -19,7 +19,12 @@ const projects = [
     description:
       'A responsive login interface focused on clear form layout, input hierarchy, and reusable UI elements.',
     tags: ['React', 'TypeScript', 'Responsive UI'],
-    images: [{ src: login, alt: 'Authentication interface screenshot' }],
+    images: [
+      {
+        src: typeof login === 'string' ? login : login.src,
+        alt: 'Authentication interface screenshot',
+      },
+    ],
   },
   {
     id: 'user-management',
@@ -27,7 +32,12 @@ const projects = [
     description:
       'An admin-style user management screen demonstrating data presentation, table layout, and reusable interface components.',
     tags: ['React', 'Redux Toolkit', 'TypeScript', 'Admin UI'],
-    images: [{ src: edit_user, alt: 'User management dashboard screenshot' }],
+    images: [
+      {
+        src: typeof edit_user === 'string' ? edit_user : edit_user.src,
+        alt: 'User management dashboard screenshot',
+      },
+    ],
   },
 ];
 

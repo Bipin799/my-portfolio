@@ -1,13 +1,15 @@
+'use client';
+
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 
 // third-party
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export function CtaSection() {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return (
     <div className="py-20 bg-primary text-primary-foreground text-center relative overflow-hidden">
@@ -29,7 +31,7 @@ export function CtaSection() {
               size="lg"
               variant="secondary"
               className="rounded-full px-8 font-heading font-bold gap-2 text-foreground shadow-xl"
-              onClick={() => navigate('/register')}
+              onClick={() => router.push('/register')}
             >
               Create Free Account
               <ArrowRight className="w-4 h-4" />
