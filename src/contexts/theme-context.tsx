@@ -20,9 +20,18 @@ export interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const getStorageItem = (key: string): string | null => {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>(() => {
-    const savedMode = localStorage.getItem('themeMode');
+    const savedMode = getStorageItem('themeMode');
     if (savedMode === 'light' || savedMode === 'dark') return savedMode;
     if (
       typeof window !== 'undefined' &&
@@ -34,7 +43,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   });
 
   const [colorPreset, setColorPreset] = useState<ColorPreset>(() => {
-    const savedColor = localStorage.getItem('themeColorPreset');
+    const savedColor = getStorageItem('themeColorPreset');
     const validColors: ColorPreset[] = ['default', 'purple', 'cyan', 'green', 'orange', 'red'];
     return validColors.includes(savedColor as ColorPreset)
       ? (savedColor as ColorPreset)
@@ -42,12 +51,12 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   });
 
   const [themeWidth, setThemeWidth] = useState<ThemeWidth>(() => {
-    const savedWidth = localStorage.getItem('themeWidth');
+    const savedWidth = getStorageItem('themeWidth');
     return savedWidth === 'fluid' || savedWidth === 'boxed' ? savedWidth : 'boxed';
   });
 
   const [drawerType, setDrawerType] = useState<DrawerType>(() => {
-    const savedDrawer = localStorage.getItem('drawerType');
+    const savedDrawer = getStorageItem('drawerType');
     return savedDrawer === 'mini' || savedDrawer === 'default' ? savedDrawer : 'default';
   });
 

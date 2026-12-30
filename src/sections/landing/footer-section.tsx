@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+// third-party
+import Link from 'next/link';
 
 export function FooterSection() {
   return (
@@ -9,10 +10,10 @@ export function FooterSection() {
           <span>© {new Date().getFullYear()} MyApp Inc. All rights reserved.</span>
         </div>
         <div className="flex items-center gap-6">
-          <Link to="/privacy" className="hover:text-foreground transition-colors">
+          <Link href="/privacy" className="hover:text-foreground transition-colors">
             Privacy Policy
           </Link>
-          <Link to="/terms" className="hover:text-foreground transition-colors">
+          <Link href="/terms" className="hover:text-foreground transition-colors">
             Terms of Service
           </Link>
         </div>

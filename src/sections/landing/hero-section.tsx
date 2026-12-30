@@ -1,13 +1,15 @@
+'use client';
+
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 
 // third-party
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { ArrowRight, Play } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export function HeroSection() {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center text-center py-20 px-4">
@@ -43,7 +45,7 @@ export function HeroSection() {
             size="lg"
             variant="gradient"
             className="rounded-full px-8 gap-2 font-heading font-bold shadow-lg shadow-teal-500/25"
-            onClick={() => navigate('/register')}
+            onClick={() => router.push('/register')}
           >
             Get Started Free
             <ArrowRight className="w-5 h-5" />
@@ -52,7 +54,7 @@ export function HeroSection() {
             size="lg"
             variant="outline"
             className="rounded-full px-8 gap-2 font-heading font-semibold"
-            onClick={() => navigate('/dashboard')}
+            onClick={() => router.push('/dashboard')}
           >
             <Play className="w-4 h-4 fill-current" />
             Live Preview

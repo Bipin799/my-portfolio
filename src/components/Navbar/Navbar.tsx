@@ -1,5 +1,6 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 
 // third-party
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import {
   Layers as GalleryIcon,
   Mail as ContactIcon,
 } from 'lucide-react';
+import Link from 'next/link';
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -45,7 +47,7 @@ export const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <Link
-            to="/"
+            href="/"
             className="font-heading font-extrabold text-xl tracking-wider gradient-brand"
           >
             BIPIN
@@ -56,7 +58,7 @@ export const Navbar = () => {
             {navItems.map((item) => (
               <Link
                 key={item.label}
-                to={item.path}
+                href={item.path}
                 className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all font-heading"
               >
                 {item.icon}
@@ -67,7 +69,7 @@ export const Navbar = () => {
 
           <div className="hidden md:flex items-center gap-3">
             <Button asChild variant="gradient" size="sm" className="rounded-full px-5">
-              <Link to="/dashboard">Dashboard</Link>
+              <Link href="/dashboard">Dashboard</Link>
             </Button>
           </div>
 
@@ -99,7 +101,7 @@ export const Navbar = () => {
           {navItems.map((item) => (
             <Link
               key={item.label}
-              to={item.path}
+              href={item.path}
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2.5 py-2 px-3 rounded-lg text-sm font-medium hover:bg-muted text-foreground transition-colors"
             >
@@ -109,7 +111,7 @@ export const Navbar = () => {
           ))}
           <div className="pt-2">
             <Button asChild variant="gradient" size="sm" className="w-full rounded-xl">
-              <Link to="/dashboard">Dashboard</Link>
+              <Link href="/dashboard">Dashboard</Link>
             </Button>
           </div>
         </motion.div>

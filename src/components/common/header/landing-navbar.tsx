@@ -1,5 +1,6 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 // third-party
 import { Github, Linkedin } from '@/components/icons/social-icons';
@@ -7,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from 'cn';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Menu, X, ArrowUpRight } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 // assets
 import logo from '@/logo.svg';
@@ -23,7 +25,7 @@ export function LandingNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -50,7 +52,7 @@ export function LandingNavbar() {
 
   const handleDashboardClick = () => {
     setMobileMenuOpen(false);
-    navigate('/dashboard');
+    router.push('/dashboard');
   };
 
   return (
@@ -98,7 +100,7 @@ export function LandingNavbar() {
           >
             <motion.img
               whileHover={{ scale: 1.04 }}
-              src={logo}
+              src={typeof logo === 'string' ? logo : logo.src}
               alt=""
               aria-hidden="true"
               className={cn('transition-all duration-300', scrolled ? 'h-8 w-8' : 'h-9 w-9')}

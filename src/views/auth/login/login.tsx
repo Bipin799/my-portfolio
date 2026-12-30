@@ -1,5 +1,6 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 
 // third-party
 import { Button } from '@/components/ui/button';
@@ -8,24 +9,26 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/use-auth';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Loader2, Lock, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export function Login() {
   const { login, loading, error, isAuthenticated, clearError } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/dashboard', { replace: true });
+      router.replace('/dashboard');
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, router]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const success = await login({ email: email.trim(), password });
     if (success) {
-      navigate('/dashboard', { replace: true });
+      router.replace('/dashboard');
     }
   };
 
@@ -35,7 +38,7 @@ export function Login() {
       <div className="pointer-events-none absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl" />
 
       <Link
-        to="/"
+        href="/"
         className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-xl p-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
@@ -138,7 +141,7 @@ export function Login() {
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Don&apos;t have an account?{' '}
-              <Link to="/register" className="font-semibold text-primary hover:underline">
+              <Link href="/register" className="font-semibold text-primary hover:underline">
                 Create one
               </Link>
             </p>

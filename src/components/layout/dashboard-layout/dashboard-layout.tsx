@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
+'use client';
+
+import React, { useState, type ReactNode } from 'react';
 
 // third-party
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -22,6 +23,8 @@ import {
   ChevronRight,
   Layers,
 } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 
 const menuItems = [
   { text: 'Overview', icon: <LayoutDashboard className="w-5 h-5" />, path: '/dashboard' },
@@ -31,11 +34,11 @@ const menuItems = [
   { text: 'Settings', icon: <Settings className="w-5 h-5" />, path: '/dashboard/settings' },
 ];
 
-export function DashboardLayout() {
+export function DashboardLayout({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
+  const pathname = usePathname();
   const { performLogout } = useAuth();
   const { drawerType, setDrawerType } = useAppTheme();
 
@@ -47,7 +50,7 @@ export function DashboardLayout() {
   };
 
   const handleNavigate = (path: string) => {
-    navigate(path);
+    router.push(path);
     setMobileOpen(false);
   };
 
@@ -129,7 +132,7 @@ export function DashboardLayout() {
           {/* Links */}
           <nav className="p-3 space-y-1">
             {menuItems.map((item) => {
-              const active = location.pathname === item.path;
+              const active = pathname === item.path;
               return (
                 <button
                   key={item.text}
@@ -158,7 +161,7 @@ export function DashboardLayout() {
         {/* Sidebar Footer */}
         <div className="p-3 border-t border-border space-y-1">
           <Link
-            to="/"
+            href="/"
             className={cn(
               'w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:bg-muted/70 hover:text-foreground transition-all',
               isMini && 'sm:justify-center sm:px-0'
@@ -188,7 +191,7 @@ export function DashboardLayout() {
         <header className="hidden sm:flex items-center justify-between h-16 px-6 bg-card/60 backdrop-blur-md border-b border-border sticky top-0 z-10">
           <div>
             <h2 className="font-heading font-bold text-lg capitalize">
-              {location.pathname.split('/').filter(Boolean).pop() || 'Overview'}
+              {pathname.split('/').filter(Boolean).pop() || 'Overview'}
             </h2>
           </div>
 
@@ -214,7 +217,7 @@ export function DashboardLayout() {
                 <button
                   onClick={() => {
                     setUserDropdownOpen(false);
-                    navigate('/dashboard/profile');
+                    router.push('/dashboard/profile');
                   }}
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-lg hover:bg-muted text-foreground transition-colors"
                 >
@@ -235,9 +238,7 @@ export function DashboardLayout() {
         </header>
 
         {/* Page Content */}
-        <main className="p-4 sm:p-6 lg:p-8 flex-1">
-          <Outlet />
-        </main>
+        <main className="p-4 sm:p-6 lg:p-8 flex-1">{children}</main>
       </div>
     </div>
   );
